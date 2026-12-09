@@ -34,3 +34,16 @@ the current changes have been reviewed and committed by the team.
   team-provided project access and FlutterFire configuration at milestone 3.
 - Firebase and platform plugins are dependencies only at this stage; Firebase
   initialization is intentionally deferred until milestone 3.
+
+## Milestone 3 Progress
+
+- Firebase emulator configuration, demo-project startup, Firestore rules,
+  Storage rules, Firestore indexes, and TypeScript Functions scaffolding are
+  implemented.
+- JDK 21 was installed for emulator compatibility. The configured emulator
+  Firestore port was moved from 8080 to 18080 because port 8080 is occupied.
+- Local emulator startup and the authenticated `ping` function loaded
+  successfully with `firebase-tools 15.38.1`.
+- A real Firebase project, `firebase_options.dart`, Google platform
+  configuration files, and a team `.firebaserc` remain external setup and must
+  be generated through authorized FlutterFire/Firebase commands.

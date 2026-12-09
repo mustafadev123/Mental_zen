@@ -33,6 +33,20 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Firebase private configuration and credentials
+.firebase/
+.firebaserc
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+functions/.runtimeconfig.json
+functions/service-account*.json
+functions/.env
+functions/.env.*
+!functions/.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+
 # Symbolication related
 app.*.symbols
 

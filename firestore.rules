@@ -1,0 +1,107 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isValidUserProfile() {
+      return request.resource.data.keys().hasOnly(['displayName', 'createdAt', 'updatedAt'])
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp
+        && (!request.resource.data.keys().hasAny(['displayName'])
+          || request.resource.data.displayName is string);
+    }
+
+    function isValidMood() {
+      return request.resource.data.keys().hasOnly([
+          'score', 'localDate', 'utcTimestamp', 'timezone', 'tags',
+          'encryptedNote', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.score is int
+        && request.resource.data.score >= 1
+        && request.resource.data.score <= 5
+        && request.resource.data.localDate is string
+        && request.resource.data.utcTimestamp is timestamp
+        && request.resource.data.timezone is string
+        && request.resource.data.tags is list
+        && request.resource.data.tags.size() <= 5
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    function isValidEntry() {
+      return request.resource.data.keys().hasOnly([
+          'ciphertext', 'nonce', 'authenticationTag', 'encryptionVersion',
+          'tags', 'localDate', 'moodScore', 'createdAt', 'updatedAt', 'version'
+        ])
+        && request.resource.data.ciphertext is string
+        && request.resource.data.nonce is string
+        && request.resource.data.authenticationTag is string
+        && request.resource.data.encryptionVersion is int
+        && request.resource.data.tags is list
+        && request.resource.data.tags.size() <= 20
+        && request.resource.data.localDate is string
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.version is int
+        && request.resource.data.version >= 1;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && isValidUserProfile();
+      allow update: if isOwner(uid) && isValidUserProfile();
+      allow delete: if false;
+
+      match /entries/{entryId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isValidEntry();
+        allow delete: if isOwner(uid);
+      }
+
+      match /moods/{dateId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isValidMood()
+          && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+        allow delete: if isOwner(uid);
+      }
+
+      match /insights/{insightId} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+
+      match /reminderLog/{logId} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+
+      match /settings/reminders {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly([
+            'goal', 'times', 'frequency', 'timezone', 'quietHours',
+            'enabled', 'updatedAt'
+          ]);
+        allow delete: if isOwner(uid);
+      }
+
+      match /savedResources/{resourceId} {
+        allow read: if isOwner(uid);
+        allow create, delete: if isOwner(uid);
+        allow update: if false;
+      }
+    }
+
+    match /resources/{resourceId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+  }
+}
