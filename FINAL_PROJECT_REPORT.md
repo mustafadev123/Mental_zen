@@ -11,6 +11,7 @@
 - Wellness resource catalog
 - Reminder policy foundation
 - Functional local mood check-in and encrypted journal screens
+- Integrated Firebase-aware main entrypoint and real email/password auth UI
 - Unit and widget tests
 - CI and development documentation
 
@@ -26,6 +27,7 @@
 
 - Flutter analyze passed.
 - Edge coverage expanded to 30 explicit tests, all passing.
+- Main integration added one login-form test; 31 tests pass.
 - Web build passed.
 - TypeScript Functions build passed.
 - Firebase demo emulator suite started and loaded the ping function.
