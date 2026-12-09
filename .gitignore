@@ -44,6 +44,8 @@ functions/service-account*.json
 functions/.env
 functions/.env.*
 !functions/.env.example
+functions/node_modules/
+functions/lib/
 **/google-services.json
 **/GoogleService-Info.plist
 
