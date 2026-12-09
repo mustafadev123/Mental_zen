@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../core/theme/app_theme.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
+  const WelcomeScreen({super.key, this.onContinue});
+
+  final VoidCallback? onContinue;
 
   @override
   Widget build(BuildContext context) {
@@ -69,6 +71,15 @@ class WelcomeScreen extends StatelessWidget {
                           fontSize: constraints.maxWidth >= 600 ? 20 : 16,
                         ),
                       ),
+                      const SizedBox(height: 40),
+                      if (onContinue != null)
+                        FilledButton(
+                          onPressed: onContinue,
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size(220, 52),
+                          ),
+                          child: const Text('Enter Mental Zen'),
+                        ),
                     ],
                   ),
                 ),

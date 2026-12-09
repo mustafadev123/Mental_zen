@@ -29,4 +29,21 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Welcome continue opens responsive app navigation', (
+    WidgetTester tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(const MentalZenApp());
+    await tester.tap(find.text('Enter Mental Zen'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('Journal'), findsOneWidget);
+    expect(find.text('Insights'), findsOneWidget);
+    expect(find.text('Resources'), findsOneWidget);
+    expect(find.byTooltip('Profile and privacy'), findsOneWidget);
+  });
 }
