@@ -1,27 +1,46 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
+import 'core/config/app_environment.dart';
 import 'features/app_shell/app_shell.dart';
 import 'features/auth/presentation/auth_gate.dart';
 import 'screens/welcome_screen.dart';
 
-const bool firebaseConfigured = bool.fromEnvironment(
-  'MENTAL_ZEN_FIREBASE_CONFIGURED',
-  defaultValue: false,
-);
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  if (firebaseConfigured) {
-    try {
-      await Firebase.initializeApp();
-    } catch (_) {
-      runApp(const ProviderScope(child: FirebaseErrorApp()));
-      return;
-    }
+  try {
+    await Firebase.initializeApp(
+      options: AppEnvironment.production
+          ? null
+          : AppEnvironment.demoOptions,
+    );
+  } catch (_) {
+    runApp(const ProviderScope(child: FirebaseErrorApp()));
+    return;
+  }
+
+  if (!AppEnvironment.production) {
+    final host = AppEnvironment.emulatorHost;
+    await FirebaseAuth.instance.useAuthEmulator(host, AppEnvironment.authEmulatorPort);
+    FirebaseFirestore.instance.useFirestoreEmulator(
+      host,
+      AppEnvironment.firestoreEmulatorPort,
+    );
+    await FirebaseStorage.instance.useStorageEmulator(
+      host,
+      AppEnvironment.storageEmulatorPort,
+    );
+    FirebaseFunctions.instance.useFunctionsEmulator(
+      host,
+      AppEnvironment.functionsEmulatorPort,
+    );
   }
 
   runApp(const ProviderScope(child: MentalZenApp()));

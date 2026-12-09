@@ -4,11 +4,11 @@ import 'package:mental_zen/features/auth/presentation/auth_gate.dart';
 import 'package:mental_zen/features/auth/presentation/login_screen.dart';
 
 void main() {
-  testWidgets('Firebase setup state is shown instead of private access', (
+  testWidgets('Firebase setup state explains missing production setup', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(home: AuthGate(child: const Text('Private screen'))),
+      const MaterialApp(home: FirebaseSetupScreen()),
     );
 
     expect(find.text('Firebase setup required'), findsOneWidget);
