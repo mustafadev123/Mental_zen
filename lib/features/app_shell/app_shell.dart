@@ -1,7 +1,17 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../data/services/resource_catalog.dart';
+import '../../data/repositories/shared_preferences_mood_repository.dart';
+import '../../data/repositories/shared_preferences_journal_repository.dart';
+import '../../core/security/journal_encryption.dart';
+import '../../domain/models/mood_check_in.dart';
+import '../../domain/models/journal_entry.dart';
+import '../../domain/services/mood_validator.dart';
 
 class MainNavigationShell extends StatefulWidget {
   const MainNavigationShell({super.key});
@@ -146,31 +156,303 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
   }
 }
 
-class _TodayPage extends StatelessWidget {
+class _TodayPage extends StatefulWidget {
   const _TodayPage();
 
   @override
+  State<_TodayPage> createState() => _TodayPageState();
+}
+
+class _TodayPageState extends State<_TodayPage> {
+  int _score = 3;
+  final _noteController = TextEditingController();
+  final _tags = <String>{};
+  final _tagOptions = const ['sleep', 'work', 'family', 'exercise', 'studies'];
+  String? _message;
+  bool _loading = true;
+  SharedPreferencesMoodRepository? _repository;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final preferences = SharedPreferencesAsync();
+    final repository = SharedPreferencesMoodRepository(preferences);
+    final today = DateTime.now();
+    final saved = await repository.getByDate(MoodValidator.dateId(today));
+    if (!mounted) return;
+    setState(() {
+      _repository = repository;
+      _loading = false;
+      if (saved != null) {
+        _score = saved.score;
+        _noteController.text = saved.note ?? '';
+        _tags
+          ..clear()
+          ..addAll(saved.tags);
+      }
+    });
+  }
+
+  Future<void> _save() async {
+    final today = DateTime.now();
+    final checkIn = MoodCheckIn(
+      score: _score,
+      localDate: MoodValidator.dateId(today),
+      utcTimestamp: DateTime.now().toUtc(),
+      timezone: 'Local',
+      tags: _tags.toList(),
+      note: _noteController.text.trim().isEmpty
+          ? null
+          : _noteController.text.trim(),
+    );
+    final error = MoodValidator.validate(checkIn);
+    if (error != null) {
+      setState(() => _message = error);
+      return;
+    }
+    await _repository?.save(checkIn);
+    if (!mounted) return;
+    setState(() => _message = 'Today\'s mood check-in saved.');
+  }
+
+  @override
+  void dispose() {
+    _noteController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const _ResponsivePage(
-      child: _StatusCard(
-        icon: Icons.self_improvement_rounded,
-        title: 'Welcome back',
-        body: 'Mood check-in, encrypted journal, and personalized prompts become available after account setup.',
+    if (_loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return _ResponsivePage(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'How are you feeling today?',
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: List.generate(5, (index) {
+              final score = index + 1;
+              return ChoiceChip(
+                selected: _score == score,
+                label: Text('$score'),
+                onSelected: (_) => setState(() => _score = score),
+              );
+            }),
+          ),
+          const SizedBox(height: 20),
+          Text('Tags', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final tag in _tagOptions)
+                FilterChip(
+                  label: Text(tag),
+                  selected: _tags.contains(tag),
+                  onSelected: (selected) {
+                    setState(() {
+                      if (selected) {
+                        if (_tags.length < 5) _tags.add(tag);
+                      } else {
+                        _tags.remove(tag);
+                      }
+                    });
+                  },
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          TextField(
+            controller: _noteController,
+            maxLength: 280,
+            maxLines: 4,
+            decoration: const InputDecoration(
+              labelText: 'Optional private note',
+              alignLabelWithHint: true,
+            ),
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: _save,
+            child: const Text('Save today\'s check-in'),
+          ),
+          if (_message != null) ...[
+            const SizedBox(height: 12),
+            Text(_message!, textAlign: TextAlign.center),
+          ],
+        ],
       ),
     );
   }
 }
 
-class _JournalPage extends StatelessWidget {
+class _JournalPage extends StatefulWidget {
   const _JournalPage();
 
   @override
+  State<_JournalPage> createState() => _JournalPageState();
+}
+
+class _JournalPageState extends State<_JournalPage> {
+  final _controller = TextEditingController();
+  final _encryption = JournalEncryptionService();
+  late final SharedPreferencesJournalRepository _repository;
+  Timer? _autosave;
+  List<JournalEntry> _entries = [];
+  String _status = 'Ready';
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    _repository = SharedPreferencesJournalRepository(SharedPreferencesAsync());
+    final entries = await _repository.getAll();
+    if (!mounted) return;
+    setState(() {
+      _entries = entries;
+      _loading = false;
+    });
+  }
+
+  void _scheduleAutosave() {
+    _autosave?.cancel();
+    setState(() => _status = 'Unsaved');
+    _autosave = Timer(const Duration(seconds: 5), _save);
+  }
+
+  Future<void> _save() async {
+    if (_controller.text.trim().isEmpty) {
+      setState(() => _status = 'Nothing to save');
+      return;
+    }
+    setState(() => _status = 'Saving...');
+    try {
+      final encrypted = await _encryption.encrypt(_controller.text);
+      final now = DateTime.now();
+      final entry = JournalEntry(
+        id: const Uuid().v4(),
+        ciphertext: encrypted.ciphertext,
+        nonce: encrypted.nonce,
+        authenticationTag: encrypted.authenticationTag,
+        encryptionVersion: encrypted.encryptionVersion,
+        tags: const [],
+        localDate: MoodValidator.dateId(now),
+        createdAt: now,
+        updatedAt: now,
+        version: 1,
+      );
+      await _repository.save(entry);
+      if (!mounted) return;
+      setState(() {
+        _entries = [entry, ..._entries];
+        _controller.clear();
+        _status = 'Saved';
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _status = 'Save failed – Retry');
+    }
+  }
+
+  Future<void> _delete(JournalEntry entry) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete journal entry?'),
+        content: const Text('This action cannot be undone.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await _repository.delete(entry.id);
+    if (!mounted) return;
+    setState(() => _entries.removeWhere((item) => item.id == entry.id));
+  }
+
+  @override
+  void dispose() {
+    _autosave?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const _ResponsivePage(
-      child: _StatusCard(
-        icon: Icons.lock_outline_rounded,
-        title: 'Private journal',
-        body: 'Journal entries will appear here after authentication and encryption setup are complete.',
+    if (_loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return _ResponsivePage(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'Private journal',
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _controller,
+            maxLength: 10000,
+            maxLines: 8,
+            onChanged: (_) => _scheduleAutosave(),
+            decoration: const InputDecoration(
+              labelText: 'Write privately',
+              alignLabelWithHint: true,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(_status, textAlign: TextAlign.center),
+          const SizedBox(height: 8),
+          FilledButton(onPressed: _save, child: const Text('Save entry')),
+          const SizedBox(height: 24),
+          if (_entries.isEmpty)
+            const _StatusCard(
+              icon: Icons.lock_outline_rounded,
+              title: 'No entries yet',
+              body: 'Saved journal entries are encrypted before local persistence.',
+            )
+          else
+            for (final entry in _entries)
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.lock_rounded),
+                  title: Text(entry.localDate),
+                  subtitle: Text(
+                    'Encrypted entry • ${entry.updatedAt.toLocal().toString().split('.').first}',
+                  ),
+                  trailing: IconButton(
+                    tooltip: 'Delete entry',
+                    onPressed: () => _delete(entry),
+                    icon: const Icon(Icons.delete_outline),
+                  ),
+                ),
+              ),
+        ],
       ),
     );
   }
