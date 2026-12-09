@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../data/services/resource_catalog.dart';
+
 class MainNavigationShell extends StatefulWidget {
   const MainNavigationShell({super.key});
 
@@ -204,29 +206,24 @@ class _ResourcesPage extends StatelessWidget {
             body: 'If you are in immediate danger, call or text 988 in the US or contact local emergency services.',
           ),
           const SizedBox(height: 16),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.phone_outlined),
-              title: const Text('Call or text 988'),
-              subtitle: const Text('US Suicide & Crisis Lifeline'),
-              trailing: const Icon(Icons.open_in_new_rounded),
-              onTap: () => launchUrl(Uri.parse('https://988lifeline.org/')),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.air_rounded),
-              title: const Text('Grounding and breathing'),
-              subtitle: const Text('NIMH stress management resources'),
-              trailing: const Icon(Icons.open_in_new_rounded),
-              onTap: () => launchUrl(
-                Uri.parse(
-                  'https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health',
+          for (final resource in ResourceCatalog.entries) ...[
+            Card(
+              child: ListTile(
+                leading: Icon(
+                  resource.category == 'Crisis'
+                      ? Icons.phone_outlined
+                      : resource.category == 'Sleep'
+                      ? Icons.nightlight_outlined
+                      : Icons.air_rounded,
                 ),
+                title: Text(resource.title),
+                subtitle: Text(resource.summary),
+                trailing: const Icon(Icons.open_in_new_rounded),
+                onTap: () => launchUrl(Uri.parse(resource.url)),
               ),
             ),
-          ),
+            const SizedBox(height: 16),
+          ],
         ],
       ),
     );
