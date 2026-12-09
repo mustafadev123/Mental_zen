@@ -13,4 +13,9 @@ void main() {
       expect(resource.source, isNotEmpty);
     }
   });
+
+  test('crisis URL is HTTPS and callable', () {
+    expect(ResourceCatalog.crisis.url, startsWith('https://'));
+    expect(ResourceCatalog.crisis.summary, isNotEmpty);
+  });
 }

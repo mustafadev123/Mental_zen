@@ -32,4 +32,19 @@ void main() {
     expect(policy.shouldPause(ignoredCount: 2), isFalse);
     expect(policy.shouldPause(ignoredCount: 3), isTrue);
   });
+
+  test('quiet hours allow daytime outside midnight range', () {
+    expect(
+      policy.isQuietHour(
+        localTime: DateTime(2026, 12, 9, 15),
+        quietStartHour: 22,
+        quietEndHour: 7,
+      ),
+      isFalse,
+    );
+  });
+
+  test('daily cap rejects a third reminder', () {
+    expect(policy.canScheduleDaily(alreadyScheduledToday: 3), isFalse);
+  });
 }

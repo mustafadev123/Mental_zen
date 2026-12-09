@@ -30,4 +30,12 @@ void main() {
 
     expect(() => service.decrypt(tampered), throwsA(isA<Exception>()));
   });
+
+  test('AES-GCM ciphertext differs for repeated plaintext', () async {
+    FlutterSecureStorage.setMockInitialValues({});
+    final service = JournalEncryptionService();
+    final first = await service.encrypt('Repeated plaintext');
+    final second = await service.encrypt('Repeated plaintext');
+    expect(first.ciphertext, isNot(second.ciphertext));
+  });
 }

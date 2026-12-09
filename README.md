@@ -13,6 +13,7 @@ Hackers for CSC 6360 - Mobile Application Development.
 - 988, NIMH, and NIH wellness resources
 - Quiet-hours and reminder policy foundations
 - Firebase emulator configuration and owner-only security rules
+- Functional local mood check-in and encrypted journal screens
 
 ## Technology
 

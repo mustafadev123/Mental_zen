@@ -44,4 +44,34 @@ void main() {
   test('local crisis safety check does not overmatch ordinary text', () {
     expect(CrisisSafety.containsCrisisPhrase('I had a calm day'), isFalse);
   });
+
+  test('future check-ins are excluded', () {
+    final future = checkIn(10, 5);
+    final prompt = const ReflectivePromptEngine().analyze([
+      future,
+    ], DateTime(2026, 12, 9));
+    expect(prompt.basis, contains('0 of 7'));
+  });
+
+  test('scores outside five-point scale are ignored', () {
+    final invalid = MoodCheckIn(
+      score: 9,
+      localDate: '2026-12-09',
+      utcTimestamp: DateTime.utc(2026, 12, 9),
+      timezone: 'UTC',
+    );
+    final prompt = const ReflectivePromptEngine().analyze([
+      invalid,
+    ], DateTime(2026, 12, 9));
+    expect(prompt.basis, contains('0 of 7'));
+  });
+
+  test('steady fallback has a non-causal question', () {
+    final history = List.generate(7, (index) => checkIn(index + 1, 3));
+    final prompt = const ReflectivePromptEngine().analyze(
+      history,
+      DateTime(2026, 12, 9),
+    );
+    expect(prompt.question, isNot(contains('caused')));
+  });
 }
