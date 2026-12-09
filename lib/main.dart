@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
 import 'features/app_shell/app_shell.dart';
+import 'features/auth/presentation/auth_gate.dart';
 import 'screens/welcome_screen.dart';
 
 void main() {
@@ -28,7 +29,7 @@ class MentalZenApp extends StatelessWidget {
   void _openApplication() {
     _navigatorKey.currentState?.push(
       MaterialPageRoute<void>(
-        builder: (context) => const MainNavigationShell(),
+        builder: (context) => const AuthGate(child: MainNavigationShell()),
       ),
     );
   }
