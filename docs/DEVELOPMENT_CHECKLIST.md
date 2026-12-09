@@ -5,9 +5,7 @@ commit approval after each milestone; do not begin the next milestone until
 the current changes have been reviewed and committed by the team.
 
 - [x] 1. Initialize Mental Zen Flutter project and establish the welcome screen.
-      Implementation and validation are complete; team review and commit are
-      pending.
-- [ ] 2. Add feature-appropriate dependencies and establish clean architecture.
+- [x] 2. Add feature-appropriate dependencies and establish clean architecture.
 - [ ] 3. Configure Firebase services, local emulators, and security rules.
 - [ ] 4. Implement the responsive Material 3 theme and application navigation.
 - [ ] 5. Implement authentication and first-run onboarding.
@@ -34,3 +32,5 @@ the current changes have been reviewed and committed by the team.
   the initial audit.
 - Firebase configuration is not present; Firebase-dependent setup will require
   team-provided project access and FlutterFire configuration at milestone 3.
+- Firebase and platform plugins are dependencies only at this stage; Firebase
+  initialization is intentionally deferred until milestone 3.
