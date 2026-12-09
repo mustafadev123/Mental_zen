@@ -9,6 +9,10 @@ the current changes have been reviewed and committed by the team.
 - [ ] 3. Configure Firebase services, local emulators, and security rules.
 - [x] 4. Implement the responsive Material 3 theme and application navigation.
 - [ ] 5. Implement authentication and first-run onboarding.
+      Firebase account forms require a real project configuration. An explicit
+      account-required boundary is implemented; live provider flows remain
+      blocked until team authorization.
+- [ ] 5. Implement authentication and first-run onboarding.
 - [ ] 6. Implement optional biometric/PIN app lock and lifecycle behavior.
 - [ ] 7. Implement daily mood check-ins and date/timezone handling.
 - [ ] 8. Implement AES-GCM encrypted journal CRUD.
