@@ -17,9 +17,7 @@ Future<void> main() async {
 
   try {
     await Firebase.initializeApp(
-      options: AppEnvironment.production
-          ? null
-          : AppEnvironment.demoOptions,
+      options: AppEnvironment.production ? null : AppEnvironment.demoOptions,
     );
   } catch (_) {
     runApp(const ProviderScope(child: FirebaseErrorApp()));
@@ -28,7 +26,10 @@ Future<void> main() async {
 
   if (!AppEnvironment.production) {
     final host = AppEnvironment.emulatorHost;
-    await FirebaseAuth.instance.useAuthEmulator(host, AppEnvironment.authEmulatorPort);
+    await FirebaseAuth.instance.useAuthEmulator(
+      host,
+      AppEnvironment.authEmulatorPort,
+    );
     FirebaseFirestore.instance.useFirestoreEmulator(
       host,
       AppEnvironment.firestoreEmulatorPort,

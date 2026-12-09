@@ -34,9 +34,7 @@ abstract final class AppTheme {
       cardTheme: CardThemeData(
         color: surface,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -51,10 +49,7 @@ abstract final class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(
-            color: periwinkle,
-            width: 1.5,
-          ),
+          borderSide: const BorderSide(color: periwinkle, width: 1.5),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(

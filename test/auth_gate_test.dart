@@ -7,9 +7,7 @@ void main() {
   testWidgets('Firebase setup state explains missing production setup', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: FirebaseSetupScreen()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: FirebaseSetupScreen()));
 
     expect(find.text('Firebase setup required'), findsOneWidget);
     expect(find.text('Private screen'), findsNothing);

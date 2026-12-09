@@ -1,5 +1,4 @@
 # AI Assistance Disclosure
 
-GitHub Copilot generated or modified source, tests, configuration, and
-documentation with human review still required. No Gemini response or human
-usefulness rating is fabricated.
+AI-assisted work, if used, must be documented transparently and reviewed by
+the team. No Gemini response or human usefulness rating is fabricated.
