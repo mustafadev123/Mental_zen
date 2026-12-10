@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/theme/app_theme.dart';
 import 'core/config/app_environment.dart';
 import 'core/routing/app_routes.dart';
+import 'features/app_lock/presentation/app_lock_gate.dart';
 import 'features/app_shell/app_shell.dart';
 import 'features/auth/presentation/auth_gate.dart';
 import 'firebase_options.dart';
@@ -61,6 +62,9 @@ class MentalZenApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       onGenerateRoute: AppRoutes.onGenerateRoute,
+      // App lock sits above the navigator so it also covers pushed screens.
+      builder: (context, child) =>
+          AppLockGate(child: child ?? const SizedBox.shrink()),
       // Navigation map: start at Sign In (or onboarding on first run), then
       // Today. The gate swaps screens as the auth state changes.
       home: const AuthGate(child: MainNavigationShell()),

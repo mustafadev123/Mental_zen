@@ -47,3 +47,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // AppCompat launch theme is required by local_auth (biometric prompt).
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}
