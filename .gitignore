@@ -35,7 +35,6 @@ migrate_working_dir/
 
 # Firebase private configuration and credentials
 .firebase/
-.firebaserc
 firebase-debug.log*
 firestore-debug.log*
 ui-debug.log*

@@ -11,13 +11,16 @@ import 'core/config/app_environment.dart';
 import 'core/routing/app_routes.dart';
 import 'features/app_shell/app_shell.dart';
 import 'features/auth/presentation/auth_gate.dart';
+import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   try {
     await Firebase.initializeApp(
-      options: AppEnvironment.production ? null : AppEnvironment.demoOptions,
+      options: AppEnvironment.production
+          ? DefaultFirebaseOptions.currentPlatform
+          : AppEnvironment.demoOptions,
     );
   } catch (_) {
     runApp(const ProviderScope(child: FirebaseErrorApp()));
