@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers/core_providers.dart';
 import '../../../core/providers/repository_providers.dart';
+import '../../../core/providers/telemetry_providers.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/tag_editor.dart';
@@ -17,6 +18,7 @@ import '../../../domain/repositories/save_outcome.dart';
 import '../../../domain/services/clock.dart';
 import '../../../domain/services/journal_validator.dart';
 import '../../../domain/services/recovered_draft.dart';
+import '../../../domain/services/telemetry.dart';
 import '../../mood/presentation/mood_style.dart';
 
 enum SaveStatus { idle, unsaved, saving, saved, savedOffline, failed }
@@ -182,6 +184,7 @@ class _JournalEditorScreenState extends ConsumerState<JournalEditorScreen> {
       repository: ref.read(journalRepositoryProvider),
       clock: ref.read(clockProvider),
       today: ref.read(todayIdProvider),
+      analytics: ref.read(analyticsProvider),
     );
     final moodOfDay = ref
         .read(checkInForDayProvider(_localDate ?? deps.today))
@@ -220,6 +223,7 @@ class _JournalEditorScreenState extends ConsumerState<JournalEditorScreen> {
       if (id == null) {
         final newId = deps.repository.newId();
         outcome = await deps.repository.create(newId, draft);
+        deps.analytics.log(AppEvent.journalEntryCreated);
         _id = newId;
         _version = 1;
         if (mounted) _listenRemote(newId);
@@ -565,11 +569,13 @@ class _SaveDeps {
     required this.repository,
     required this.clock,
     required this.today,
+    required this.analytics,
   });
 
   final JournalRepository repository;
   final Clock clock;
   final String today;
+  final AppAnalytics analytics;
 }
 
 /// Autosave status (Saving, Saved, Saved offline, …) as a pill.

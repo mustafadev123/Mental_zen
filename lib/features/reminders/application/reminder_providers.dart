@@ -2,12 +2,14 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/core_providers.dart';
+import '../../../core/providers/telemetry_providers.dart';
 import '../../../data/repositories/firestore_reminder_repository.dart';
 import '../../../data/services/firebase_push_notifications.dart';
 import '../../../domain/models/reminder_settings.dart';
 import '../../../domain/repositories/reminder_repository.dart';
 import '../../../domain/repositories/save_outcome.dart';
 import '../../../domain/services/push_notifications.dart';
+import '../../../domain/services/telemetry.dart';
 import '../../auth/application/auth_providers.dart';
 
 final pushNotificationsProvider = Provider<PushNotifications>(
@@ -59,6 +61,7 @@ Future<NotificationPermission> registerThisDevice(
 Future<({SaveOutcome outcome, NotificationPermission? permission})>
 saveReminderSettings(WidgetRef ref, ReminderSettings settings) async {
   final outcome = await ref.read(reminderRepositoryProvider).save(settings);
+  ref.read(analyticsProvider).log(AppEvent.remindersUpdated);
   if (!settings.enabled) return (outcome: outcome, permission: null);
   final permission = await registerThisDevice(ref, settings);
   return (outcome: outcome, permission: permission);

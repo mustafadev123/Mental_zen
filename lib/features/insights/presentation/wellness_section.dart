@@ -187,6 +187,16 @@ class _ModelArea extends ConsumerWidget {
             analysis.reason == WellnessAbstainReason.noClearPattern);
 
     final cards = state.cards;
+    if (!ref.watch(modelSwitchedOnProvider)) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Text(
+          'The AI model is switched off for now. On-device insights keep '
+          'working.',
+          style: textTheme.bodySmall?.copyWith(color: AppTheme.secondaryText),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(top: 16),
       child: Column(

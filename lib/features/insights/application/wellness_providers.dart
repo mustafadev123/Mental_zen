@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/core_providers.dart';
 import '../../../core/providers/repository_providers.dart';
+import '../../../core/providers/telemetry_providers.dart';
 import '../../../data/services/firebase_wellness_model_client.dart';
 import '../../../domain/models/user_profile.dart';
 import '../../../domain/models/wellness_insight.dart';
+import '../../../domain/services/telemetry.dart';
 import '../../../domain/services/wellness/vader.dart';
 import '../../../domain/services/wellness/wellness_analyzer.dart';
 import '../../../domain/services/wellness/wellness_model.dart';
@@ -18,8 +20,19 @@ final vaderProvider = FutureProvider<Vader>(
   ),
 );
 
-final wellnessAnalyzerProvider = FutureProvider<WellnessAnalyzer>(
-  (ref) async => WellnessAnalyzer(await ref.watch(vaderProvider.future)),
+/// Thresholds come from Remote Config (defaults: the evaluated values).
+final wellnessAnalyzerProvider = FutureProvider<WellnessAnalyzer>((ref) async {
+  final config = ref.watch(currentAppConfigProvider);
+  return WellnessAnalyzer(
+    await ref.watch(vaderProvider.future),
+    minScore: config.wellnessMinScore,
+    minEntries: config.wellnessMinEntries,
+  );
+});
+
+/// Remote Config kill switch for Analyzer B (the server has its own).
+final modelSwitchedOnProvider = Provider<bool>(
+  (ref) => ref.watch(currentAppConfigProvider).insightsModelEnabled,
 );
 
 final wellnessModelClientProvider = Provider<WellnessModelClient>(
@@ -100,7 +113,11 @@ class ModelInsights extends Notifier<ModelInsightsState> {
   }
 
   Future<void> run() async {
-    if (state.running || !ref.read(aiConsentProvider).modelActive) return;
+    if (state.running ||
+        !ref.read(aiConsentProvider).modelActive ||
+        !ref.read(modelSwitchedOnProvider)) {
+      return;
+    }
     final analyzer = await ref.read(wellnessAnalyzerProvider.future);
     final entries = ref.read(wellnessEntriesProvider).value ?? const [];
     final selection = analyzer.select(entries, ref.read(clockProvider).now());
@@ -110,6 +127,7 @@ class ModelInsights extends Notifier<ModelInsightsState> {
     }
     if (selection.entries.length < analyzer.minEntries) return;
     final request = WellnessModelRequest.build(selection.entries);
+    ref.read(analyticsProvider).log(AppEvent.wellnessModelRequested);
     state = ModelInsightsState(
       running: true,
       sent: request.entries.length,

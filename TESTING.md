@@ -1,12 +1,52 @@
 # Testing
 
+## Commands
+
 ```powershell
+dart format --output=none --set-exit-if-changed lib test tool
 flutter analyze
-flutter test
-flutter test test/domain test/core test/auth_gate_test.dart test/widget_test.dart
 flutter test --coverage
+
+# Firestore rules and Functions (needs Java 21 and Node 22)
+npm --prefix firestore-tests ci
+npm --prefix functions ci
+npm --prefix functions run build
+firebase emulators:exec --project demo-mental-zen --only firestore "npm --prefix firestore-tests test && npm --prefix functions test"
+
+# Evaluations (offline and deterministic)
+dart run tool/evaluate_prompts.dart
+dart run tool/evaluate_wellness.dart
 ```
 
-The suite covers welcome and protected navigation, mood validation, AES-GCM
-round trips and tampering, nonce uniqueness, reflective prompt abstention,
-crisis safety, resource catalog, and reminder policy.
+## Suites
+
+| Suite | Where | What it covers |
+|---|---|---|
+| Domain unit tests | `test/domain`, `test/domain/wellness` | Mood validation and day keys, prompt engine rules and boundaries, safety filter, crisis detector, reminder policy and quiet hours, VADER parity, redactor, wellness analyzer, data export, telemetry config |
+| Core and data | `test/core`, `test/data` | AES-GCM round trip, tampering and nonce uniqueness; key vault (create, restore, wrong passphrase, start over); repositories against fakes |
+| Widget and flow tests | `test/features/*` | Sign-in and onboarding with passphrase, restore and start over, app lock, check-in sheet, journal autosave and conflicts, insights and the wellness kill switch, resources and crisis, reminders, export and delete-all dialogs |
+| Tool tests | `test/tool` | The wellness evaluation helpers |
+| Firestore rules | `firestore-tests/rules.test.js` | 36 tests: owner-only access, field validation, server-only collections, profile delete, key backup format |
+| Functions | `functions/test` | 40 tests: reminder policy and scheduler (with a simulated sender), the scheduler against the emulator, insight safety filters, cascade delete against the emulator (full delete, retry after a partial failure, a malformed uid) |
+
+The Flutter tests use fakes from `test/support/fakes.dart` (in-memory repositories, `FakeKeyVault`, `FakeAnalytics`) and need no emulator or network.
+
+## Evaluations
+
+- `tool/evaluate_prompts.dart` scores the prompt engine and a fixed-prompt baseline on 23 frozen held-out scenarios and writes `evaluation/prompts/report.md`.
+- `tool/evaluate_wellness.dart` scores Wellness Insights on 150 synthetic entries and on seeded histories, and writes `evaluation/wellness/report.md`.
+- Analyzer B's results need `node functions/eval/run-model-eval.js` with an OpenAI key in `functions/.secret.local`.
+
+Results and their limits are discussed in [AI_FEATURE.md](AI_FEATURE.md).
+
+## Manual checks
+
+- `npm --prefix functions run reminders:run -- --at 2026-12-01T09:00:00Z` runs one scheduler pass against the emulator and prints what it would send.
+- The demo walk-through is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+
+## CI
+
+[.github/workflows/flutter-ci.yml](.github/workflows/flutter-ci.yml) runs on every push and pull request. It has two jobs:
+
+1. **flutter:** format check, analyze, tests with coverage (the lcov report is uploaded), and both evaluation tools.
+2. **functions-and-rules:** the TypeScript build, then the rules and Functions tests inside the Firestore emulator.

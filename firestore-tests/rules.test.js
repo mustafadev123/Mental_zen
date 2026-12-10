@@ -254,11 +254,12 @@ describe('profile and server-owned data', () => {
     aiConsent: { prompts: true, insights: false },
   });
 
-  test('profile schema is enforced and it cannot be deleted by clients', async () => {
+  test('profile schema is enforced; only the owner can delete it', async () => {
     const alice = db('alice');
     await assertSucceeds(setDoc(doc(alice, 'users/alice'), profile()));
     await assertFails(setDoc(doc(alice, 'users/alice'), { ...profile(), role: 'admin' }));
-    await assertFails(deleteDoc(doc(alice, 'users/alice')));
+    await assertFails(deleteDoc(doc(db('bob'), 'users/alice')));
+    await assertSucceeds(deleteDoc(doc(alice, 'users/alice')));
   });
 
   test('clients cannot write the reminder log', async () => {
@@ -412,7 +413,7 @@ describe('reminder settings and log', () => {
     );
   });
 
-  test('the reminder log is read-only to clients', async () => {
+  test('clients cannot write the reminder log, only delete their own', async () => {
     await env.withSecurityRulesDisabled(async (ctx) => {
       await setDoc(doc(ctx.firestore(), 'users/alice/reminderLog/2026-12-09_0900'), {
         action: 'sent',
@@ -424,7 +425,41 @@ describe('reminder settings and log', () => {
     await assertFails(
       updateDoc(doc(alice, 'users/alice/reminderLog/2026-12-09_0900'), { action: 'suppressed' }),
     );
-    await assertFails(deleteDoc(doc(alice, 'users/alice/reminderLog/2026-12-09_0900')));
+    await assertFails(deleteDoc(doc(db('bob'), 'users/alice/reminderLog/2026-12-09_0900')));
+    await assertSucceeds(deleteDoc(doc(alice, 'users/alice/reminderLog/2026-12-09_0900')));
+  });
+});
+
+describe('recovery key backup', () => {
+  const path = 'users/alice/settings/keyBackup';
+  const backup = (overrides = {}) => ({
+    kdf: 'PBKDF2-HMAC-SHA256',
+    algorithm: 'AES-256-GCM',
+    iterations: 150000,
+    salt: 'AAAAAAAAAAAAAAAAAAAAAA==', // 16 bytes
+    iv: IV,
+    wrappedKey: 'A'.repeat(64), // 48 bytes: 32-byte key + 16-byte tag
+    updatedAt: serverTimestamp(),
+    ...overrides,
+  });
+
+  test('the owner can store, replace, read and delete the wrapped key', async () => {
+    const alice = db('alice');
+    await assertSucceeds(setDoc(doc(alice, path), backup()));
+    await assertSucceeds(setDoc(doc(alice, path), backup({ iterations: 200000 })));
+    await assertSucceeds(getDoc(doc(alice, path)));
+    await assertFails(getDoc(doc(db('bob'), path)));
+    await assertFails(setDoc(doc(db('bob'), path), backup()));
+    await assertSucceeds(deleteDoc(doc(alice, path)));
+  });
+
+  test('only a wrapped 256-bit key with strong PBKDF2 settings is accepted', async () => {
+    const alice = db('alice');
+    await assertFails(setDoc(doc(alice, path), backup({ rawKey: 'A'.repeat(44) })));
+    await assertFails(setDoc(doc(alice, path), backup({ iterations: 1000 })));
+    await assertFails(setDoc(doc(alice, path), backup({ wrappedKey: 'short' })));
+    await assertFails(setDoc(doc(alice, path), backup({ kdf: 'none' })));
+    await assertFails(setDoc(doc(alice, path), backup({ updatedAt: Timestamp.fromMillis(0) })));
   });
 });
 

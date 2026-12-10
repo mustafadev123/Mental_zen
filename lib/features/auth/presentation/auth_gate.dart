@@ -3,12 +3,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers/core_providers.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../domain/services/key_vault.dart';
+import '../../privacy/application/key_providers.dart';
+import '../../privacy/presentation/passphrase_screens.dart';
 import '../application/auth_providers.dart';
 import 'onboarding_screen.dart';
 import 'sign_in_screen.dart';
 
 /// Routes between Sign In, first-run onboarding and the app:
-/// signed out → Sign In; signed in without a profile → onboarding;
+/// signed out → Sign In; signed in without a profile → onboarding; a
+/// device without the journal key but with a passphrase backup → restore;
 /// otherwise → [child].
 class AuthGate extends ConsumerWidget {
   const AuthGate({super.key, required this.child});
@@ -33,9 +37,31 @@ class AuthGate extends ConsumerWidget {
           error: (_, _) => AuthenticationErrorScreen(
             onRetry: () => ref.invalidate(userProfileProvider),
           ),
-          data: (value) => value == null ? const OnboardingScreen() : child,
+          data: (value) =>
+              value == null ? const OnboardingScreen() : _KeyGate(child: child),
         );
       },
+    );
+  }
+}
+
+class _KeyGate extends ConsumerWidget {
+  const _KeyGate({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final status = ref.watch(keyStatusProvider);
+    return status.when(
+      // Keep showing the app while the status reloads after a change.
+      skipLoadingOnReload: true,
+      loading: () => const LoadingScreen(),
+      error: (_, _) => AuthenticationErrorScreen(
+        onRetry: () => ref.invalidate(keyStatusProvider),
+      ),
+      data: (value) =>
+          value == KeyStatus.needsRestore ? const RestoreKeyScreen() : child,
     );
   }
 }

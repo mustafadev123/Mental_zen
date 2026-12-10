@@ -12,4 +12,8 @@ abstract interface class MoodRepository {
   Future<SaveOutcome> save(MoodCheckIn checkIn);
 
   Future<void> delete(String localDate);
+
+  /// Every check-in with its note decrypted (for the data export), oldest
+  /// first. Notes that cannot be decrypted here are left out.
+  Future<List<MoodCheckIn>> exportAll();
 }

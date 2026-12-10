@@ -47,6 +47,14 @@ class FirestoreMoodRepository implements MoodRepository {
   }
 
   @override
+  Future<List<MoodCheckIn>> exportAll() async {
+    final query = await _moods.orderBy('localDate').get();
+    return Future.wait(
+      query.docs.map((doc) => _fromSnapshot(doc, decryptNote: true)),
+    );
+  }
+
+  @override
   Future<SaveOutcome> save(MoodCheckIn checkIn) async {
     final doc = _moods.doc(checkIn.localDate);
     final note = checkIn.note?.trim();

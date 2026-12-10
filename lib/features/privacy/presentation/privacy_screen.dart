@@ -4,11 +4,18 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/widgets/responsive_page.dart';
 import '../../../core/widgets/status_card.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../domain/repositories/account_repository.dart';
 import '../../../domain/services/app_lock_policy.dart';
+import '../../../domain/services/key_vault.dart';
+import '../../auth/application/auth_providers.dart';
 import '../../app_lock/application/app_lock_controller.dart';
 import '../../app_lock/presentation/pin_setup_screen.dart';
 import '../../insights/application/wellness_providers.dart';
 import '../../today/application/prompt_providers.dart';
+import '../application/key_providers.dart';
+import '../application/privacy_providers.dart';
+import 'passphrase_screens.dart';
 
 /// Screen 8: Privacy and Data. AI consent, security, export and delete.
 class PrivacyScreen extends StatelessWidget {
@@ -33,6 +40,8 @@ class PrivacyScreen extends StatelessWidget {
             _AiSection(),
             SizedBox(height: 16),
             _SecuritySection(),
+            SizedBox(height: 16),
+            _DataSection(),
           ],
         ),
       ),
@@ -106,6 +115,7 @@ class _SecuritySection extends ConsumerWidget {
                     ? controller.setBiometricsEnabled
                     : null,
               ),
+            const _RecoveryTile(),
           ],
         ),
       ),
@@ -256,6 +266,252 @@ class _AiSectionState extends ConsumerState<_AiSection> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Recovery passphrase: set one (accounts from before key recovery) or
+/// change it.
+class _RecoveryTile extends ConsumerWidget {
+  const _RecoveryTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final status = ref.watch(keyStatusProvider).value;
+    final missing = status == KeyStatus.noBackup;
+    return ListTile(
+      leading: Icon(
+        missing ? Icons.key_off_outlined : Icons.key_outlined,
+        color: missing ? AppTheme.warning : null,
+      ),
+      title: Text(
+        missing ? 'Set a recovery passphrase' : 'Change recovery passphrase',
+      ),
+      subtitle: Text(
+        missing
+            ? 'Without one, a new phone cannot read your entries'
+            : 'Restores your entries on a new phone',
+      ),
+      enabled: status != null,
+      onTap: () async {
+        final saved = await Navigator.of(context).push<bool>(
+          MaterialPageRoute(builder: (_) => const SetPassphraseScreen()),
+        );
+        if (saved == true && context.mounted) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              const SnackBar(content: Text('Recovery passphrase saved.')),
+            );
+        }
+      },
+    );
+  }
+}
+
+/// Export as JSON and "Delete all data" (typed DELETE).
+class _DataSection extends ConsumerStatefulWidget {
+  const _DataSection();
+
+  @override
+  ConsumerState<_DataSection> createState() => _DataSectionState();
+}
+
+class _DataSectionState extends ConsumerState<_DataSection> {
+  bool _exporting = false;
+  bool _deleting = false;
+
+  void _toast(String message, {SnackBarAction? action}) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message), action: action));
+  }
+
+  Future<void> _export() async {
+    setState(() => _exporting = true);
+    try {
+      final summary = await exportMyData(ref);
+      if (!mounted) return;
+      final unreadable = summary.unreadable == 0
+          ? ''
+          : ' ${summary.unreadable} couldn\'t be decrypted on this device.';
+      _toast(
+        'Export ready: ${summary.entries} entries and '
+        '${summary.checkIns} check-ins.$unreadable',
+      );
+    } catch (_) {
+      if (mounted) {
+        _toast(
+          'Couldn\'t export your data.',
+          action: SnackBarAction(label: 'Retry', onPressed: _export),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  Future<void> _delete() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (_) => const DeleteAllDialog(),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _deleting = true);
+    try {
+      await deleteAllMyData(ref);
+      // Signed out: the gate shows Sign In.
+    } on RecentLoginRequired {
+      if (!mounted) return;
+      setState(() => _deleting = false);
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: const Text('Sign in again first'),
+          content: const Text(
+            'For your security, deleting an account needs a recent sign-in. '
+            'Sign out, sign back in, then choose Delete all data again.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Not now'),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop();
+                ref.read(authRepositoryProvider).signOut();
+              },
+              child: const Text('Sign out'),
+            ),
+          ],
+        ),
+      );
+    } catch (_) {
+      if (mounted) {
+        _toast(
+          'Couldn\'t delete everything. It\'s safe to try again.',
+          action: SnackBarAction(label: 'Retry', onPressed: _delete),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _deleting = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final busy = _exporting || _deleting;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+              child: Text('Your data', style: textTheme.titleMedium),
+            ),
+            ListTile(
+              enabled: !busy,
+              leading: _exporting
+                  ? const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.download_outlined),
+              title: Text(_exporting ? 'Exporting…' : 'Export as JSON'),
+              subtitle: const Text(
+                'Entries, check-ins, insights and settings, decrypted on '
+                'this device',
+              ),
+              onTap: _export,
+            ),
+            ListTile(
+              enabled: !busy,
+              leading: _deleting
+                  ? const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(
+                      Icons.delete_forever_outlined,
+                      color: AppTheme.error,
+                    ),
+              title: Text(
+                _deleting ? 'Deleting…' : 'Delete all data',
+                style: const TextStyle(color: AppTheme.error),
+              ),
+              subtitle: const Text(
+                'Every entry, check-in and setting, and your account',
+              ),
+              onTap: _delete,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Typed confirmation: the button only works once DELETE is typed.
+class DeleteAllDialog extends StatefulWidget {
+  const DeleteAllDialog({super.key});
+
+  @override
+  State<DeleteAllDialog> createState() => _DeleteAllDialogState();
+}
+
+class _DeleteAllDialogState extends State<DeleteAllDialog> {
+  final _typed = TextEditingController();
+
+  @override
+  void dispose() {
+    _typed.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ready = _typed.text.trim() == 'DELETE';
+    return AlertDialog(
+      title: const Text('Delete all data?'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'This permanently deletes every journal entry, check-in, '
+            'insight, saved resource and reminder, and your account. It '
+            'cannot be undone. Export first if you want a copy.',
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _typed,
+            autofocus: true,
+            autocorrect: false,
+            textCapitalization: TextCapitalization.characters,
+            decoration: const InputDecoration(
+              labelText: 'Type DELETE to confirm',
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: AppTheme.error),
+          onPressed: ready ? () => Navigator.of(context).pop(true) : null,
+          child: const Text('Delete everything'),
+        ),
+      ],
     );
   }
 }

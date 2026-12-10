@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/core_providers.dart';
+import '../../../core/providers/telemetry_providers.dart';
+import '../../../domain/services/telemetry.dart';
 import '../../../core/providers/repository_providers.dart';
 import '../../../domain/models/reflective_prompt.dart';
 import '../../../domain/repositories/save_outcome.dart';
@@ -71,6 +73,7 @@ Future<SaveOutcome> recordPromptFeedback(
   ReflectivePrompt prompt,
   PromptFeedback feedback,
 ) {
+  ref.read(analyticsProvider).log(AppEvent.promptFeedbackGiven);
   return ref
       .read(insightRepositoryProvider)
       .recordFeedback(prompt, feedback, localDate: ref.read(todayIdProvider));

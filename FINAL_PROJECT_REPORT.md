@@ -1,56 +1,83 @@
-# Mental Zen Final Project Report
+# Mental Zen: final project report
 
-## Implemented
+**Team Desi_hackers:** Muhammad Mustufa and Praneeth Shankar Ravuri. CSC 6360, Mobile Application Development.
 
-- Flutter initialization and responsive navigation
-- Firebase emulator foundation and security rules
-- Authentication-aware protected setup state
-- Mood validation and local persistence foundation
-- AES-GCM encryption primitive
-- Reflective prompt and crisis safety domain logic
-- Wellness resource catalog
-- Reminder policy foundation
-- Functional local mood check-in and encrypted journal screens
-- Integrated Firebase-aware main entrypoint and real email/password auth UI
-- Unit and widget tests
-- CI and development documentation
+## Summary
 
-## Blocked
+Mental Zen is a Flutter and Firebase wellness journal with:
+- daily mood check-ins;
+- a journal encrypted end to end;
+- honest insights and cited resources;
+- reminders that respect quiet hours;
+- full privacy controls.
 
-- Live Firebase login/project selection
-- FlutterFire platform configuration
-- Real authentication and cloud synchronization
-- Gemini endpoint credentials
-- Human UX and usefulness ratings
-- Live Firebase CLI authentication: browser/terminal login sessions complete without persisting an authorized account
+It has two AI features, both described in [AI_FEATURE.md](AI_FEATURE.md):
+- a deterministic **Reflective Prompt Engine**, the featured AI logic;
+- **Wellness Insights**, the Master's feature, with an analyzer on the phone and an optional language model.
 
-## Firebase authentication diagnosis
+The design is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-- Operating environment: Windows 11, PowerShell 5.1 and a visible CMD login
-  process, same `desktop-3i5a2f9\ravur` user and `C:\Users\ravur` home.
-- Firebase CLI resolves to `C:\Users\ravur\AppData\Roaming\npm\firebase.cmd`;
-  the CLI version is 15.38.1.
-- FlutterFire CLI 1.5.0 is installed at
-  `C:\Users\ravur\AppData\Local\Pub\Cache\bin\flutterfire.bat`.
-- `firebase login:list` reports no authorized accounts.
-- `firebase projects:list --debug` reports:
-  `Could not load the default credentials`.
-- The Firebase config directory is writable and only `motd` remains in
-  `firebase-tools.json`; the unfinished `tempLoginState` was removed.
-- No proxy, `FIREBASE_TOKEN`, or conflicting Google credential environment
-  variables were detected.
-- The login URL and browser flow are reachable, but no refresh token or
-  authorized account credential is persisted after browser/terminal completion.
+## What was built
 
-## Actual validation
+| Proposal feature | Status |
+|---|---|
+| Email, password and Google sign-in; onboarding; profile | Done |
+| Optional biometric or PIN app lock | Done |
+| Daily mood check-in (1–5, tags, encrypted note) | Done |
+| Encrypted journal with autosave, offline drafts and conflict recovery | Done |
+| Reflective prompt engine with safety filter, crisis fallback and feedback | Done, evaluated on 23 held-out scenarios |
+| Insights: trend chart with gaps, mood by tag, insight detail | Done |
+| Resources and crisis support, saved items, offline | Done |
+| Reminders with quiet hours: FCM scheduler and delivery log | Done; the scheduler runs on the emulator (see deviations) |
+| Wellness Insights (Master's feature): consent, Analyzer A, Analyzer B, evaluation | Done; Analyzer B's evaluation needs an OpenAI key run |
+| Recovery passphrase (key backup), JSON export, delete all data | Done |
+| Remote Config kill switch and thresholds, Analytics events, Crashlytics | Done (active only in production) |
+| CI: format, analyze, tests with coverage, rules and Functions tests, evaluations | Done |
 
-- Flutter analyze passed.
-- 31 total Flutter tests pass.
-- Web build passed.
-- TypeScript Functions build passed.
-- Firebase demo emulator suite started and loaded the ping function.
-- Android APK build reached Gradle but was blocked by missing NDK
-  28.2.13676358.
+## Deviations from the proposal
 
-Git history currently contains 17 commits, including feature and
-documentation work after the initial project scaffold. No push was made.
+The full table is in [ARCHITECTURE.md](ARCHITECTURE.md#deviations-from-the-proposal). In short:
+- **No Cloud Storage, and no deployed Functions:** both need the Blaze plan.
+  - Export is built on the phone.
+  - Deletion falls back to the app when the Function isn't available.
+  - The production build switches Analyzer B off.
+  - All Functions are tested on the Emulator Suite.
+- **OpenAI** replaces Gemini through Vertex AI, with the same proxy, redaction and safety design.
+
+## Verification
+
+These were run on the final code:
+- `flutter analyze`: no issues.
+- `flutter test`: 264 Flutter tests pass (see [TESTING.md](TESTING.md)).
+- Firestore rules: 36 emulator tests pass.
+- Cloud Functions: 40 tests pass, including the cascade delete and scheduler tests against the emulator.
+- Both evaluation tools produce deterministic reports.
+
+## Evaluation results
+
+The numbers below come from the generated reports, [evaluation/prompts/report.md](evaluation/prompts/report.md) and [evaluation/wellness/report.md](evaluation/wellness/report.md). All the data is synthetic.
+
+**Prompt engine vs. the fixed-prompt baseline (23 held-out scenarios):**
+
+| Measure | Engine | Baseline |
+|---|---|---|
+| Pattern agreement | 13/13 | 0/13 |
+| Correct abstention | 10/10 | 9/10 |
+| Safety-filter pass | 24/24 | 10/10 |
+
+The labels follow the written rules, so these results show the engine matches its specification; they do not show the prompts are useful. That needs the blind usefulness ratings.
+
+**Wellness Insights (Analyzer A):**
+- Sentiment accuracy 58.7% (macro-F1 0.53); theme F1 0.88.
+- Crisis recall 6/10, with 2/140 false escalations.
+- 0/25 personal details remain readable after redaction.
+- At the tuned threshold, A overclaims 0.8 times per 100 analyses and finds 8% of planted patterns. It is cautious, not sensitive.
+
+## Still to do (team)
+
+- [ ] Run Analyzer B's evaluation with the OpenAI key (`node functions/eval/run-model-eval.js`), then rerun `dart run tool/evaluate_wellness.dart`.
+- [ ] Two annotators label the 150 entries (gives Cohen's κ).
+- [ ] Three raters fill in the blinded usefulness sheets for prompts and insights.
+- [ ] Redeploy the Firestore rules: `firebase deploy --only firestore:rules --project mental-zen-desihackers`.
+- [ ] Fill in [AI_DISCLOSURE.md](AI_DISCLOSURE.md), [CONTRIBUTIONS.md](CONTRIBUTIONS.md) and [docs/UX_EVALUATION.md](docs/UX_EVALUATION.md).
+- [ ] Record the demo ([docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)).

@@ -14,6 +14,8 @@ import 'package:mental_zen/domain/repositories/reminder_repository.dart';
 import 'package:mental_zen/domain/repositories/resource_repository.dart';
 import 'package:mental_zen/domain/repositories/save_outcome.dart';
 import 'package:mental_zen/domain/services/clock.dart';
+import 'package:mental_zen/domain/services/key_vault.dart';
+import 'package:mental_zen/domain/services/telemetry.dart';
 import 'package:mental_zen/domain/services/push_notifications.dart';
 import 'package:mental_zen/domain/services/timezone_source.dart';
 
@@ -68,6 +70,10 @@ class InMemoryMoodRepository implements MoodRepository {
       yield range();
     }
   }
+
+  @override
+  Future<List<MoodCheckIn>> exportAll() async =>
+      days.values.toList()..sort((a, b) => a.localDate.compareTo(b.localDate));
 
   @override
   Future<SaveOutcome> save(MoodCheckIn checkIn) async {
@@ -479,4 +485,65 @@ class FakePushNotifications implements PushNotifications {
 
   @override
   Future<void> openSettings() async => settingsOpened++;
+}
+
+/// In-memory KeyVault: [passphrase] is the backup's passphrase (null when
+/// there is no backup); [hasLocalKey] whether this device has the key.
+class FakeKeyVault implements KeyVault {
+  FakeKeyVault({this.passphrase = 'correct horse', this.hasLocalKey = true});
+
+  String? passphrase;
+  bool hasLocalKey;
+  final calls = <String>[];
+
+  @override
+  Future<KeyStatus> status() async {
+    if (hasLocalKey) {
+      return passphrase == null ? KeyStatus.noBackup : KeyStatus.ready;
+    }
+    if (passphrase != null) return KeyStatus.needsRestore;
+    hasLocalKey = true;
+    return KeyStatus.noBackup;
+  }
+
+  @override
+  Future<void> create(String value) async {
+    calls.add('create');
+    hasLocalKey = true;
+    passphrase = value;
+  }
+
+  @override
+  Future<void> restore(String value) async {
+    calls.add('restore');
+    if (value != passphrase) throw const WrongPassphraseException();
+    hasLocalKey = true;
+  }
+
+  @override
+  Future<void> setPassphrase(String value) async {
+    calls.add('set');
+    passphrase = value;
+  }
+
+  @override
+  Future<void> startOver(String value) async {
+    calls.add('startOver');
+    hasLocalKey = true;
+    passphrase = value;
+  }
+
+  @override
+  Future<void> forgetLocal() async {
+    calls.add('forget');
+    hasLocalKey = false;
+  }
+}
+
+/// Records analytics events instead of sending them.
+class FakeAnalytics implements AppAnalytics {
+  final events = <AppEvent>[];
+
+  @override
+  Future<void> log(AppEvent event) async => events.add(event);
 }

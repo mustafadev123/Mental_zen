@@ -1,4 +1,4 @@
-name: Flutter CI
+name: CI
 
 on:
   push:
@@ -6,13 +6,53 @@ on:
 
 jobs:
   flutter:
-    runs-on: windows-latest
+    name: Flutter (format, analyze, tests, coverage, evaluations)
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.4
+          cache: true
       - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: dart format --output=none --set-exit-if-changed lib test tool
       - run: flutter analyze
       - run: flutter test --coverage
+      - name: Coverage summary
+        run: |
+          total=$(grep -c '^DA:' coverage/lcov.info)
+          hit=$(grep '^DA:' coverage/lcov.info | grep -vc ',0$')
+          pct=$(awk -v h="$hit" -v t="$total" 'BEGIN { printf "%.1f", 100*h/t }')
+          echo "Line coverage: $pct% ($hit of $total lines)"
+          echo "### Line coverage: $pct% ($hit of $total lines)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: coverage/lcov.info
+      # The evaluations are deterministic and need no network: they must run.
+      - run: dart run tool/evaluate_prompts.dart
+      - run: dart run tool/evaluate_wellness.dart
+
+  functions-and-rules:
+    name: Cloud Functions and security rules (Emulator Suite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci --prefix functions
+      - run: npm ci --prefix firestore-tests
+      - run: npm --prefix functions run build
+      # Unit tests, plus emulator tests (scheduler, cascade delete) and the
+      # rules tests against the Firestore emulator. demo-* projects never
+      # touch real Firebase.
+      - run: >-
+          npx --yes firebase-tools@latest emulators:exec
+          --project demo-mental-zen --only firestore
+          "npm --prefix firestore-tests test && npm --prefix functions test"

@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mental_zen/core/providers/core_providers.dart';
 import 'package:mental_zen/core/providers/repository_providers.dart';
+import 'package:mental_zen/core/providers/telemetry_providers.dart';
+import 'package:mental_zen/domain/models/app_config.dart';
 import 'package:mental_zen/core/routing/app_routes.dart';
 import 'package:mental_zen/core/theme/app_theme.dart';
 import 'package:mental_zen/data/services/bundled_resources.dart';
@@ -16,6 +18,7 @@ import 'package:mental_zen/domain/services/wellness/wellness_model.dart';
 import 'package:mental_zen/features/auth/application/auth_providers.dart';
 import 'package:mental_zen/features/insights/application/wellness_providers.dart';
 import 'package:mental_zen/features/insights/presentation/wellness_section.dart';
+import 'package:mental_zen/features/privacy/application/key_providers.dart';
 import 'package:mental_zen/features/privacy/presentation/privacy_screen.dart';
 import 'package:mental_zen/features/resources/presentation/crisis_support_card.dart';
 
@@ -91,6 +94,7 @@ Future<void> _pump(
   Widget? home,
   Size size = const Size(420, 2400),
   double textScale = 1,
+  bool modelEnabled = true,
 }) async {
   tester.view
     ..physicalSize = size
@@ -111,6 +115,10 @@ Future<void> _pump(
         vaderProvider.overrideWith((ref) async => _vader),
         wellnessModelClientProvider.overrideWithValue(world.model),
         timezoneSourceProvider.overrideWithValue(const FixedTimezone()),
+        keyVaultProvider.overrideWithValue(FakeKeyVault()),
+        currentAppConfigProvider.overrideWithValue(
+          AppConfig(insightsModelEnabled: modelEnabled),
+        ),
       ],
       child: MaterialApp(
         theme: AppTheme.dark,
@@ -302,6 +310,17 @@ void main() {
       ..examsAndWalks();
     await _pump(tester, world, size: const Size(320, 640), textScale: 2);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the Remote Config kill switch hides the AI model', (
+    tester,
+  ) async {
+    final world = _World(const AiConsent(insights: true, insightsModel: true))
+      ..examsAndWalks();
+    await _pump(tester, world, modelEnabled: false);
+    expect(find.text('Ask the AI model'), findsNothing);
+    expect(find.textContaining('switched off for now'), findsOneWidget);
+    expect(world.model.sent, isNull);
   });
 
   group('Privacy and data', () {

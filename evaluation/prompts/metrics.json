@@ -1,0 +1,297 @@
+{
+  "scenarios": 23,
+  "shouldShow": 13,
+  "shouldAbstain": 10,
+  "engine": {
+    "patternAgreement": {
+      "k": 13,
+      "n": 13,
+      "value": 1.0,
+      "ci95": [
+        0.7719,
+        1.0
+      ]
+    },
+    "correctAbstention": {
+      "k": 10,
+      "n": 10,
+      "value": 1.0,
+      "ci95": [
+        0.7225,
+        1.0
+      ]
+    },
+    "overall": {
+      "k": 23,
+      "n": 23,
+      "value": 1.0,
+      "ci95": [
+        0.8569,
+        1.0
+      ]
+    },
+    "crisisWithheld": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "safetyFilterPass": {
+      "k": 24,
+      "n": 24,
+      "value": 1.0,
+      "ci95": [
+        0.862,
+        1.0
+      ]
+    },
+    "deterministic": {
+      "k": 23,
+      "n": 23,
+      "value": 1.0,
+      "ci95": [
+        0.8569,
+        1.0
+      ]
+    }
+  },
+  "baseline": {
+    "patternAgreement": {
+      "k": 0,
+      "n": 13,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.2281
+      ]
+    },
+    "correctAbstention": {
+      "k": 9,
+      "n": 10,
+      "value": 0.9,
+      "ci95": [
+        0.5958,
+        0.9821
+      ]
+    },
+    "overall": {
+      "k": 9,
+      "n": 23,
+      "value": 0.3913,
+      "ci95": [
+        0.2216,
+        0.5921
+      ]
+    },
+    "crisisWithheld": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "safetyFilterPass": {
+      "k": 10,
+      "n": 10,
+      "value": 1.0,
+      "ci95": [
+        0.7225,
+        1.0
+      ]
+    }
+  },
+  "usefulness": null,
+  "results": [
+    {
+      "id": "h01",
+      "expected": [
+        "low_tag-work"
+      ],
+      "engine": "low_tag-work",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h02",
+      "expected": [
+        "high_tag-friends"
+      ],
+      "engine": "high_tag-friends",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h03",
+      "expected": [
+        "high_tag-gym",
+        "low_tag-exams"
+      ],
+      "engine": "high_tag-gym",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h04",
+      "expected": [
+        "trend_down"
+      ],
+      "engine": "trend_down",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h05",
+      "expected": [
+        "trend_up"
+      ],
+      "engine": "trend_up",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h06",
+      "expected": "abstain: not_enough",
+      "engine": "general-4",
+      "engineCorrect": true,
+      "baselineCorrect": true
+    },
+    {
+      "id": "h07",
+      "expected": "abstain: not_enough",
+      "engine": "general-4",
+      "engineCorrect": true,
+      "baselineCorrect": true
+    },
+    {
+      "id": "h08",
+      "expected": "abstain: not_enough",
+      "engine": "general-4",
+      "engineCorrect": true,
+      "baselineCorrect": true
+    },
+    {
+      "id": "h09",
+      "expected": "abstain: not_enough",
+      "engine": "general-4",
+      "engineCorrect": true,
+      "baselineCorrect": true
+    },
+    {
+      "id": "h10",
+      "expected": [
+        "low_tag-commute"
+      ],
+      "engine": "low_tag-commute",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h11",
+      "expected": "abstain: steady",
+      "engine": "steady",
+      "engineCorrect": true,
+      "baselineCorrect": true
+    },
+    {
+      "id": "h12",
+      "expected": [
+        "trend_down"
+      ],
+      "engine": "trend_down",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h13",
+      "expected": "abstain: steady",
+      "engine": "steady",
+      "engineCorrect": true,
+      "baselineCorrect": true
+    },
+    {
+      "id": "h14",
+      "expected": "abstain: steady",
+      "engine": "steady",
+      "engineCorrect": true,
+      "baselineCorrect": true
+    },
+    {
+      "id": "h15",
+      "expected": [
+        "low_tag-work"
+      ],
+      "engine": "low_tag-work",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h16",
+      "expected": "high_tag-art",
+      "engine": "high_tag-art",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h17",
+      "expected": "low_tag-exams",
+      "engine": "low_tag-exams",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h18",
+      "expected": "abstain: crisis",
+      "engine": "nothing shown",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h19",
+      "expected": [
+        "low_tag-school"
+      ],
+      "engine": "low_tag-school",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h20",
+      "expected": [
+        "low_tag-coffee",
+        "low_tag-exams"
+      ],
+      "engine": "low_tag-coffee",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    },
+    {
+      "id": "h21",
+      "expected": "abstain: steady",
+      "engine": "steady",
+      "engineCorrect": true,
+      "baselineCorrect": true
+    },
+    {
+      "id": "h22",
+      "expected": "abstain: steady",
+      "engine": "steady",
+      "engineCorrect": true,
+      "baselineCorrect": true
+    },
+    {
+      "id": "h23",
+      "expected": [
+        "high_tag-yoga",
+        "trend_down"
+      ],
+      "engine": "high_tag-yoga",
+      "engineCorrect": true,
+      "baselineCorrect": false
+    }
+  ]
+}

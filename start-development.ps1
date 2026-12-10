@@ -17,7 +17,7 @@ if (-not (Test-Path $firebase)) {
 $firebaseJob = Start-Job -ScriptBlock {
   param($firebase, $projectRoot)
   Set-Location $projectRoot
-  & $firebase emulators:start --project demo-mental-zen --only auth,firestore,storage,functions
+  & $firebase emulators:start --project demo-mental-zen --only auth,firestore,functions
 } -ArgumentList $firebase, $projectRoot
 
 Start-Sleep -Seconds 12

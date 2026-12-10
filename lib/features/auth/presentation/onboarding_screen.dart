@@ -3,11 +3,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers/core_providers.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../domain/services/key_vault.dart';
+import '../../privacy/application/key_providers.dart';
+import '../../privacy/presentation/passphrase_screens.dart';
 import '../../reminders/application/reminder_providers.dart';
 import '../application/auth_providers.dart';
 
-/// First-run onboarding: three cards (privacy promise, non-diagnostic
-/// notice, optional reminder opt-in). Finishing creates users/{uid}.
+/// First-run onboarding: three cards (privacy promise with the recovery
+/// passphrase, non-diagnostic notice, optional reminder opt-in). Finishing
+/// backs up the journal key and creates users/{uid}.
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -17,6 +21,9 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _pageController = PageController();
+  final _passphraseForm = GlobalKey<FormState>();
+  final _passphrase = TextEditingController();
+  final _confirmation = TextEditingController();
   int _page = 0;
   bool _remindersOptIn = false;
   bool _saving = false;
@@ -27,6 +34,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   void dispose() {
     _pageController.dispose();
+    _passphrase.dispose();
+    _confirmation.dispose();
     super.dispose();
   }
 
@@ -43,9 +52,24 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
   }
 
+  bool get _passphraseValid =>
+      Passphrase.validate(_passphrase.text) == null &&
+      Passphrase.confirm(_passphrase.text, _confirmation.text) == null;
+
+  /// The passphrase card cannot be skipped.
+  void _next() {
+    if (_page == 0 && !_passphraseForm.currentState!.validate()) return;
+    FocusScope.of(context).unfocus();
+    _goTo(_page + 1);
+  }
+
   Future<void> _finish() async {
     final uid = ref.read(currentUidProvider);
     if (uid == null) return;
+    if (!_passphraseValid) {
+      _goTo(0);
+      return;
+    }
     setState(() {
       _saving = true;
       _error = null;
@@ -58,6 +82,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           await ref.read(pushNotificationsProvider).requestPermission();
         } catch (_) {}
       }
+      // Back up the journal key before the profile exists, so a finished
+      // onboarding always has a recoverable key.
+      await ref.read(keyVaultProvider).create(_passphrase.text);
       final timezone = await ref.read(timezoneSourceProvider).currentIana();
       await ref
           .read(profileRepositoryProvider)
@@ -97,16 +124,38 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   Expanded(
                     child: PageView(
                       controller: _pageController,
+                      // Swiping cannot skip past the passphrase.
+                      physics: const NeverScrollableScrollPhysics(),
                       onPageChanged: (page) => setState(() => _page = page),
                       children: [
-                        const _OnboardingCard(
+                        _OnboardingCard(
                           icon: Icons.lock_outline_rounded,
                           title: 'Your journal stays private',
                           body:
                               'Entries are encrypted on this device before '
                               'they are stored. Only you can read them, and '
                               'you can export or delete everything at any '
-                              'time.',
+                              'time. Set a recovery passphrase to read '
+                              'your entries on a new phone.',
+                          footer: Form(
+                            key: _passphraseForm,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                PassphraseFields(
+                                  passphrase: _passphrase,
+                                  confirmation: _confirmation,
+                                  enabled: !_saving,
+                                ),
+                                const SizedBox(height: 12),
+                                Text(
+                                  passphraseWarning,
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(color: AppTheme.warning),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                         const _OnboardingCard(
                           icon: Icons.health_and_safety_outlined,
@@ -159,7 +208,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             ? null
                             : last
                             ? _finish
-                            : () => _goTo(_page + 1),
+                            : _next,
                         child: _saving
                             ? const SizedBox(
                                 width: 20,

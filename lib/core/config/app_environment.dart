@@ -20,7 +20,16 @@ abstract final class AppEnvironment {
     storageBucket: '$demoProjectId.appspot.com',
   );
 
+  /// Override for a physical phone, e.g. with adb reverse:
+  ///   adb reverse tcp:9099 tcp:9099 (and 18080, 5001), then
+  ///   flutter run --dart-define=EMULATOR_HOST=127.0.0.1
+  /// or the computer's LAN address.
+  static const String emulatorHostOverride = String.fromEnvironment(
+    'EMULATOR_HOST',
+  );
+
   static String get emulatorHost {
+    if (emulatorHostOverride.isNotEmpty) return emulatorHostOverride;
     if (kIsWeb) return '127.0.0.1';
     if (Platform.isAndroid) return '10.0.2.2';
     return '127.0.0.1';

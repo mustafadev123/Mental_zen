@@ -10,7 +10,9 @@
     "build:watch": "tsc --watch",
     "serve": "npm run build && firebase emulators:start --only functions",
     "test": "jest --runInBand",
-    "lint": "eslint --ext .ts src"
+    "lint": "eslint --ext .ts src",
+    "reminders:run": "npm run build && node scripts/run-reminders.js",
+    "eval:model": "npm run build && node eval/run-model-eval.js"
   },
   "dependencies": {
     "firebase-admin": "^13.6.0",

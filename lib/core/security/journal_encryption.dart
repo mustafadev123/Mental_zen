@@ -1,24 +1,23 @@
 import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../domain/services/text_cipher.dart';
+import 'journal_key_vault.dart';
 
 /// AES-256-GCM with a per-account key kept in platform secure storage. The
-/// key never leaves the device (recovery-passphrase wrapping is added with
-/// Privacy and Data).
+/// raw key never leaves the device; only a passphrase-wrapped copy is
+/// backed up (see [JournalKeyVault]).
 class AesGcmTextCipher implements TextCipher {
-  AesGcmTextCipher({required this.uid, FlutterSecureStorage? secureStorage})
-    : _secureStorage = secureStorage ?? const FlutterSecureStorage();
+  AesGcmTextCipher({required this.uid, LocalKeyStore? store})
+    : _store = store ?? SecureStorageKeyStore(uid: uid);
 
   final String uid;
-  final FlutterSecureStorage _secureStorage;
+  final LocalKeyStore _store;
   final AesGcm _algorithm = AesGcm.with256bits();
   Future<SecretKey>? _key;
 
   static const _macLength = 16;
-  String get _keyName => 'mental_zen_journal_key_v1_$uid';
 
   @override
   Future<SealedText> seal(String plaintext, {required String context}) async {
@@ -61,14 +60,14 @@ class AesGcmTextCipher implements TextCipher {
   /// Cached so concurrent first calls cannot create two different keys.
   Future<SecretKey> _loadOrCreateKey() => _key ??= _readOrCreate();
 
+  /// The app checks the key status before any private screen opens (a
+  /// device that must restore from the backup never reaches this), so
+  /// creating a key here only happens on first use.
   Future<SecretKey> _readOrCreate() async {
-    final stored = await _secureStorage.read(key: _keyName);
-    if (stored != null) return SecretKey(base64Decode(stored));
+    final stored = await _store.read();
+    if (stored != null) return SecretKey(stored);
     final key = await _algorithm.newSecretKey();
-    await _secureStorage.write(
-      key: _keyName,
-      value: base64Encode(await key.extractBytes()),
-    );
+    await _store.write(await key.extractBytes());
     return key;
   }
 }

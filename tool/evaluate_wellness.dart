@@ -169,7 +169,7 @@ void main() {
       'seeds': {'dev': devSeed, 'test': testSeed, 'crisis': crisisSeed},
       'threshold': {
         'appDefault': appDefault,
-        'tunedOnDev': tuning.threshold,
+        'tunedOnDev': rounded(tuning.threshold),
         'grid': [
           for (final (t, s) in tuning.grid)
             {

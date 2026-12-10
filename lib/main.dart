@@ -1,4 +1,9 @@
+import 'dart:async';
+import 'dart:ui' show PlatformDispatcher;
+
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -7,6 +12,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
 import 'core/config/app_environment.dart';
+import 'data/services/firebase_telemetry.dart';
+import 'domain/services/telemetry.dart';
 import 'core/routing/app_routes.dart';
 import 'features/app_lock/presentation/app_lock_gate.dart';
 import 'features/app_shell/app_shell.dart';
@@ -34,7 +41,14 @@ Future<void> main() async {
     cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
   );
 
-  if (!AppEnvironment.production) {
+  if (AppEnvironment.production) {
+    _reportCrashes(FirebaseCrashReporter(FirebaseCrashlytics.instance));
+  } else {
+    // No Analytics or Crashlytics outside the production build.
+    try {
+      await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(false);
+      await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false);
+    } catch (_) {}
     final host = AppEnvironment.emulatorHost;
     await FirebaseAuth.instance.useAuthEmulator(
       host,
@@ -51,6 +65,19 @@ Future<void> main() async {
   }
 
   runApp(const ProviderScope(child: MentalZenApp()));
+}
+
+/// Uncaught errors go to Crashlytics with their message removed, so entry
+/// text that ends up in an exception never leaves the device.
+void _reportCrashes(CrashReporter reporter) {
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    unawaited(reporter.record(details.exception, details.stack, fatal: true));
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    unawaited(reporter.record(error, stack, fatal: true));
+    return true;
+  };
 }
 
 class MentalZenApp extends StatelessWidget {

@@ -6,6 +6,7 @@ import {onCall, HttpsError} from "firebase-functions/v2/https";
 import {defineSecret} from "firebase-functions/params";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 
+import {deleteAccount} from "./account/delete";
 import {analyzeWellness, Consent} from "./insights/analyze";
 import {openAiModel} from "./insights/model";
 import {notificationFor, RUN_INTERVAL_MINUTES} from "./reminders/policy";
@@ -24,6 +25,22 @@ export const ping = onCall(async (request) => {
 
   await getAuth().getUser(request.auth.uid);
   return {ok: true};
+});
+
+/**
+ * "Delete all my data" (typed DELETE in the app): removes every document
+ * under users/{uid} and the Auth user. Idempotent, so the app can retry.
+ * Only the caller's own account can be deleted.
+ */
+export const deleteMyAccount = onCall(async (request) => {
+  const uid = request.auth?.uid;
+  if (!uid) {
+    throw new HttpsError("unauthenticated", "Sign in first.");
+  }
+  const result = await deleteAccount(getFirestore(), getAuth(), uid);
+  // The uid only: no personal data in logs.
+  console.log("account: deleted", {uid, authDeleted: result.authDeleted});
+  return {deleted: true};
 });
 
 const STALE_TOKEN_CODES = new Set([

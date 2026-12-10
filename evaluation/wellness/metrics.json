@@ -469,7 +469,7 @@
     },
     "threshold": {
       "appDefault": 0.425,
-      "tunedOnDev": 0.42500000000000004,
+      "tunedOnDev": 0.425,
       "grid": [
         {
           "minScore": 0.05,

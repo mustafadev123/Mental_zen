@@ -13,6 +13,7 @@ import 'package:mental_zen/domain/repositories/profile_repository.dart';
 import 'package:mental_zen/domain/services/timezone_source.dart';
 import 'package:mental_zen/features/auth/application/auth_providers.dart';
 import 'package:mental_zen/features/auth/presentation/auth_gate.dart';
+import 'package:mental_zen/features/privacy/application/key_providers.dart';
 import 'package:mental_zen/features/reminders/application/reminder_providers.dart';
 
 import '../../support/fakes.dart';
@@ -95,6 +96,7 @@ Widget _gate({
   required AuthRepository auth,
   ProfileRepository? profiles,
   FakePushNotifications? push,
+  FakeKeyVault? vault,
 }) {
   return ProviderScope(
     overrides: [
@@ -107,6 +109,7 @@ Widget _gate({
       ),
       if (profiles != null)
         profileRepositoryProvider.overrideWithValue(profiles),
+      keyVaultProvider.overrideWithValue(vault ?? FakeKeyVault()),
     ],
     child: MaterialApp(
       theme: AppTheme.dark,
@@ -183,17 +186,28 @@ void main() {
   ) async {
     final profiles = _FakeProfileRepository();
     final push = FakePushNotifications();
+    final vault = FakeKeyVault(passphrase: null, hasLocalKey: false);
     await tester.pumpWidget(
       _gate(
         user: _FakeUser(),
         auth: _FakeAuthRepository(),
         profiles: profiles,
         push: push,
+        vault: vault,
       ),
     );
     await tester.pumpAndSettle();
 
     expect(find.text('Your journal stays private'), findsOneWidget);
+    // The passphrase card cannot be skipped.
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Use at least 8 characters.'), findsOneWidget);
+    await _enterPassphrase(tester, 'correct horse', 'correct hose');
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('The passphrases don\'t match.'), findsOneWidget);
+    await _enterPassphrase(tester, 'correct horse', 'correct horse');
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text('Not a diagnosis or medical advice'), findsOneWidget);
@@ -212,6 +226,9 @@ void main() {
       'reminders': true,
     });
     expect(push.requests, 1);
+    // The key was backed up with the passphrase before the profile existed.
+    expect(vault.calls, ['create']);
+    expect(vault.passphrase, 'correct horse');
     expect(find.text('Private app'), findsOneWidget);
   });
 
@@ -223,6 +240,7 @@ void main() {
       _gate(user: _FakeUser(), auth: _FakeAuthRepository(), profiles: profiles),
     );
     await tester.pumpAndSettle();
+    await _enterPassphrase(tester, 'correct horse', 'correct horse');
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Next'));
@@ -232,6 +250,74 @@ void main() {
 
     expect(find.text('Retry'), findsOneWidget);
     expect(find.text('Private app'), findsNothing);
+  });
+
+  testWidgets('a new phone asks for the passphrase before the app opens', (
+    tester,
+  ) async {
+    final profiles = _FakeProfileRepository();
+    final vault = FakeKeyVault(hasLocalKey: false);
+    await tester.pumpWidget(
+      _gate(
+        user: _FakeUser(),
+        auth: _FakeAuthRepository(),
+        profiles: profiles,
+        vault: vault,
+      ),
+    );
+    await tester.pumpAndSettle();
+    profiles.controller.add(
+      const UserProfile(uid: 'user-1', timezone: 'UTC', aiConsent: AiConsent()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Restore your journal'), findsOneWidget);
+    expect(find.text('Private app'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'wrong guess');
+    await tester.tap(find.text('Restore'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('That passphrase doesn\'t match. Try again.'),
+      findsOneWidget,
+    );
+
+    await tester.enterText(find.byType(TextField), 'correct horse');
+    await tester.tap(find.text('Restore'));
+    await tester.pumpAndSettle();
+    expect(find.text('Private app'), findsOneWidget);
+  });
+
+  testWidgets('a forgotten passphrase can start over after a warning', (
+    tester,
+  ) async {
+    final profiles = _FakeProfileRepository();
+    final vault = FakeKeyVault(hasLocalKey: false);
+    await tester.pumpWidget(
+      _gate(
+        user: _FakeUser(),
+        auth: _FakeAuthRepository(),
+        profiles: profiles,
+        vault: vault,
+      ),
+    );
+    await tester.pumpAndSettle();
+    profiles.controller.add(
+      const UserProfile(uid: 'user-1', timezone: 'UTC', aiConsent: AiConsent()),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Forgot passphrase?'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('stay locked for good'), findsOneWidget);
+    await tester.tap(find.text('Start over'));
+    await tester.pumpAndSettle();
+    await _enterPassphrase(tester, 'a brand new one', 'a brand new one');
+    await tester.tap(find.widgetWithText(FilledButton, 'Start over'));
+    await tester.pumpAndSettle();
+
+    expect(vault.calls, ['startOver']);
+    expect(find.text('Private app'), findsOneWidget);
   });
 
   test('auth errors map to the field that caused them', () {
@@ -248,4 +334,15 @@ void main() {
       AuthField.general,
     );
   });
+}
+
+Future<void> _enterPassphrase(
+  WidgetTester tester,
+  String passphrase,
+  String again,
+) async {
+  final fields = find.byType(TextFormField);
+  await tester.enterText(fields.at(0), passphrase);
+  await tester.enterText(fields.at(1), again);
+  await tester.pump();
 }

@@ -1,8 +1,11 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/providers/telemetry_providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/models/wellness_resource.dart';
+import '../../../domain/services/telemetry.dart';
 
 /// Shown on every resource screen (Section 5): non-clinical and crisis
 /// disclosure.
@@ -46,6 +49,10 @@ IconData categoryIcon(ResourceCategory category) => switch (category) {
 };
 
 Future<void> openSource(BuildContext context, WellnessResource resource) async {
+  ProviderScope.containerOf(
+    context,
+    listen: false,
+  ).read(analyticsProvider).log(AppEvent.resourceOpened);
   final opened = await launchUrl(
     Uri.parse(resource.sourceUrl),
     mode: LaunchMode.externalApplication,

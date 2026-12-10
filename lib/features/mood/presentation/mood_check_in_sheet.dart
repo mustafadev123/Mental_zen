@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers/core_providers.dart';
 import '../../../core/providers/repository_providers.dart';
+import '../../../core/providers/telemetry_providers.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/models/mood_check_in.dart';
@@ -12,6 +13,7 @@ import '../../../domain/models/mood_scale.dart';
 import '../../../domain/repositories/save_outcome.dart';
 import '../../../domain/services/crisis_safety.dart';
 import '../../../domain/services/mood_validator.dart';
+import '../../../domain/services/telemetry.dart';
 import '../../../core/widgets/tag_editor.dart';
 import '../../auth/application/auth_providers.dart';
 import '../../resources/presentation/crisis_support_card.dart';
@@ -115,6 +117,7 @@ class _MoodCheckInSheetState extends ConsumerState<MoodCheckInSheet>
       }
       final outcome = await repository.save(checkIn);
       if (!mounted) return;
+      ref.read(analyticsProvider).log(AppEvent.moodCheckInSaved);
       setState(() {
         _phase = _Phase.done;
         _outcome = outcome;
