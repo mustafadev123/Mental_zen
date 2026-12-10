@@ -4,6 +4,17 @@ abstract final class TagRules {
   static const int maxTags = 5;
   static const int maxLength = 20;
 
+  /// Offered as chips; users can add their own.
+  static const List<String> suggested = [
+    'sleep',
+    'studies',
+    'exams',
+    'work',
+    'family',
+    'friends',
+    'exercise',
+  ];
+
   static String? validate(List<String> tags) {
     if (tags.length > maxTags) return 'Choose no more than five tags.';
     for (final tag in tags) {

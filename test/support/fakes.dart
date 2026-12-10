@@ -87,7 +87,27 @@ class InMemoryJournalRepository implements JournalRepository {
   bool failNext = false;
   int creates = 0;
   int updates = 0;
+  int deletes = 0;
+  bool failNextDelete = false;
   var _next = 0;
+
+  /// Another device saves a new version of [id] (or deletes it with null).
+  void remoteEdit(String id, String? body, {List<String>? tags}) {
+    final current = entries[id]!;
+    if (body == null) {
+      entries.remove(id);
+    } else {
+      entries[id] = JournalEntry(
+        id: id,
+        body: body,
+        tags: tags ?? current.tags,
+        localDate: current.localDate,
+        version: current.version + 1,
+        moodRef: current.moodRef,
+      );
+    }
+    _changes.add(null);
+  }
 
   List<JournalEntry> _sorted() =>
       entries.values.toList()
@@ -138,7 +158,7 @@ class InMemoryJournalRepository implements JournalRepository {
     _maybeFail();
     final current = entries[id];
     if (current == null || version != current.version + 1) {
-      throw StateError('version conflict');
+      throw JournalConflict(current);
     }
     entries[id] = _toEntry(id, draft, version);
     _changes.add(null);
@@ -147,6 +167,11 @@ class InMemoryJournalRepository implements JournalRepository {
 
   @override
   Future<void> delete(String id) async {
+    deletes++;
+    if (failNextDelete) {
+      failNextDelete = false;
+      throw Exception('delete failed');
+    }
     entries.remove(id);
     _changes.add(null);
   }

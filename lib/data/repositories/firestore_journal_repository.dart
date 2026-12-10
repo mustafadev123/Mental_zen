@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../domain/models/journal_entry.dart';
 import '../../domain/repositories/journal_repository.dart';
 import '../../domain/repositories/save_outcome.dart';
+import '../../domain/services/recovered_draft.dart';
 import '../../domain/services/text_cipher.dart';
 import 'firestore_write.dart';
 
@@ -63,12 +64,76 @@ class FirestoreJournalRepository implements JournalRepository {
     JournalDraft draft, {
     required int version,
   }) async {
+    await _checkVersion(id, version);
     final data = await _encode(id, draft);
     data['version'] = version;
     data['moodRef'] = draft.moodRef == null
         ? FieldValue.delete()
         : data['moodRef'];
-    return awaitWrite(_entries.doc(id).update(data));
+    try {
+      return await awaitWrite(
+        _entries.doc(id).update(data),
+        // Rejected after we reported "Saved offline" (e.g. another device
+        // saved first): the editor may be gone, so keep the text here.
+        onLateError: (error) {
+          if (_isConflictError(error)) _saveRecoveredCopy(draft);
+        },
+      );
+    } on FirebaseException catch (e) {
+      if (!_isConflictError(e)) rethrow;
+      // The rules reject a version that isn't stored version + 1, and
+      // update() fails on a deleted document.
+      JournalEntry? current;
+      var known = false;
+      try {
+        current = await _serverEntry(id);
+        known = true;
+      } on Object {
+        // Server unreachable: report the original failure (Retry).
+      }
+      if (known && (current == null || current.version >= version)) {
+        throw JournalConflict(current);
+      }
+      rethrow;
+    }
+  }
+
+  /// Fails fast when the cached entry is already newer than the version the
+  /// caller edited, or was deleted. Not cached yet → the server decides.
+  Future<void> _checkVersion(String id, int version) async {
+    final DocumentSnapshot<Map<String, Object?>> cached;
+    try {
+      cached = await _entries
+          .doc(id)
+          .get(const GetOptions(source: Source.cache));
+    } on FirebaseException {
+      return;
+    }
+    if (!cached.exists) throw const JournalConflict(null);
+    final stored = (cached.data()!['version'] as num?)?.toInt() ?? 1;
+    if (stored != version - 1) {
+      throw JournalConflict(await _fromSnapshot(cached));
+    }
+  }
+
+  static bool _isConflictError(Object error) =>
+      error is FirebaseException &&
+      (error.code == 'permission-denied' || error.code == 'not-found');
+
+  Future<JournalEntry?> _serverEntry(String id) async {
+    final doc = await _entries
+        .doc(id)
+        .get(const GetOptions(source: Source.server))
+        .timeout(const Duration(seconds: 5));
+    return doc.exists ? _fromSnapshot(doc) : null;
+  }
+
+  Future<void> _saveRecoveredCopy(JournalDraft draft) async {
+    try {
+      await create(newId(), RecoveredDraft.from(draft, DateTime.now()));
+    } on Object {
+      // Best effort: nothing else can be done without the editor.
+    }
   }
 
   @override

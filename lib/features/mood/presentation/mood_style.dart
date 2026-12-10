@@ -137,3 +137,27 @@ class MoodScaleRow extends StatelessWidget {
     );
   }
 }
+
+/// Small coloured dot for a day's mood, with its label for screen readers.
+class MoodDot extends StatelessWidget {
+  const MoodDot({super.key, required this.score, this.size = 10});
+
+  final int score;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: 'Mood: ${MoodScale.label(score)}',
+      excludeSemantics: true,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: MoodStyle.color(score),
+          shape: BoxShape.circle,
+        ),
+      ),
+    );
+  }
+}

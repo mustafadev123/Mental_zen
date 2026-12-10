@@ -9,6 +9,7 @@ import 'package:mental_zen/data/repositories/firestore_journal_repository.dart';
 import 'package:mental_zen/data/repositories/firestore_mood_repository.dart';
 import 'package:mental_zen/domain/models/journal_entry.dart';
 import 'package:mental_zen/domain/models/mood_check_in.dart';
+import 'package:mental_zen/domain/repositories/journal_repository.dart';
 
 const _uid = 'alice';
 const _secret = 'Exam week felt heavy but the walk helped.';
@@ -120,6 +121,43 @@ void main() {
       final copy = await journal.watch('copy').first;
       expect(copy!.body, isNull);
       expect(copy.canDecrypt, isFalse);
+    });
+  });
+
+  group('journal conflicts', () {
+    const v1 = JournalDraft(body: 'v1', localDate: '2026-12-09');
+    const phone = JournalDraft(body: 'phone text', localDate: '2026-12-09');
+
+    test('a stale version is reported with the newest entry', () async {
+      await journal.create('e1', v1);
+      await journal.update(
+        'e1',
+        const JournalDraft(body: 'laptop text', localDate: '2026-12-09'),
+        version: 2,
+      );
+
+      await expectLater(
+        journal.update('e1', phone, version: 2),
+        throwsA(
+          isA<JournalConflict>()
+              .having((c) => c.current?.version, 'version', 2)
+              .having((c) => c.current?.body, 'body', 'laptop text'),
+        ),
+      );
+      final data = await stored('users/$_uid/entries/e1');
+      expect(data['version'], 2, reason: 'nothing was overwritten');
+    });
+
+    test('updating an entry deleted elsewhere is a conflict', () async {
+      await journal.create('e1', v1);
+      await db.doc('users/$_uid/entries/e1').delete();
+
+      await expectLater(
+        journal.update('e1', phone, version: 2),
+        throwsA(
+          isA<JournalConflict>().having((c) => c.current, 'current', isNull),
+        ),
+      );
     });
   });
 

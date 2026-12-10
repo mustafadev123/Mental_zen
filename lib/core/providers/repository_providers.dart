@@ -56,7 +56,27 @@ final journalEntriesProvider = StreamProvider<List<JournalEntry>>(
   (ref) => ref.watch(journalRepositoryProvider).watchAll(),
 );
 
-/// One journal entry by id (editor route argument).
-final journalEntryProvider = StreamProvider.family<JournalEntry?, String>(
-  (ref, id) => ref.watch(journalRepositoryProvider).watch(id),
+/// Mood score per day (yyyy-MM-dd → 1..5) for the days the journal covers,
+/// for the mood dots in the list. Notes are never decrypted for this.
+final journalMoodScoresProvider = StreamProvider<Map<String, int>>((ref) {
+  final range = ref.watch(
+    journalEntriesProvider.select((entries) {
+      final days = (entries.value ?? const <JournalEntry>[])
+          .map((e) => e.localDate)
+          .toList();
+      if (days.isEmpty) return null;
+      days.sort();
+      return (from: days.first, to: days.last);
+    }),
+  );
+  if (range == null) return Stream.value(const {});
+  return ref
+      .watch(moodRepositoryProvider)
+      .watchRange(range.from, range.to)
+      .map((days) => {for (final day in days) day.localDate: day.score});
+});
+
+/// The check-in for one local day (yyyy-MM-dd), or null.
+final checkInForDayProvider = StreamProvider.family<MoodCheckIn?, String>(
+  (ref, localDate) => ref.watch(moodRepositoryProvider).watchDay(localDate),
 );

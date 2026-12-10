@@ -12,7 +12,7 @@ import '../../../domain/models/mood_scale.dart';
 import '../../../domain/repositories/save_outcome.dart';
 import '../../../domain/services/crisis_safety.dart';
 import '../../../domain/services/mood_validator.dart';
-import '../../../domain/services/tag_rules.dart';
+import '../../../core/widgets/tag_editor.dart';
 import '../../auth/application/auth_providers.dart';
 import '../../resources/presentation/crisis_support_card.dart';
 import 'mood_style.dart';
@@ -34,17 +34,6 @@ Future<SaveOutcome?> showMoodCheckInSheet(
   );
 }
 
-/// Suggested tags; users can add their own (1–20 characters, at most 5).
-const List<String> suggestedMoodTags = [
-  'sleep',
-  'studies',
-  'exams',
-  'work',
-  'family',
-  'friends',
-  'exercise',
-];
-
 enum _Phase { editing, saving, failed, done }
 
 class MoodCheckInSheet extends ConsumerStatefulWidget {
@@ -64,14 +53,12 @@ class _MoodCheckInSheetState extends ConsumerState<MoodCheckInSheet>
     duration: const Duration(milliseconds: 900),
   );
   final _noteController = TextEditingController();
-  final _tagController = TextEditingController();
 
   int? _score;
-  final List<String> _tags = [];
+  List<String> _tags = const [];
   _Phase _phase = _Phase.editing;
   SaveOutcome? _outcome;
   String? _error;
-  String? _tagError;
   bool _crisisNote = false;
 
   @override
@@ -80,7 +67,7 @@ class _MoodCheckInSheetState extends ConsumerState<MoodCheckInSheet>
     final existing = widget.existing;
     _score = widget.initialScore ?? existing?.score;
     if (existing != null) {
-      _tags.addAll(existing.tags);
+      _tags = existing.tags;
       _noteController.text = existing.note ?? '';
     }
   }
@@ -89,37 +76,10 @@ class _MoodCheckInSheetState extends ConsumerState<MoodCheckInSheet>
   void dispose() {
     _completion.dispose();
     _noteController.dispose();
-    _tagController.dispose();
     super.dispose();
   }
 
   bool get _isEdit => widget.existing != null;
-
-  void _toggleTag(String tag) {
-    setState(() {
-      _tagError = null;
-      if (_tags.contains(tag)) {
-        _tags.remove(tag);
-      } else if (_tags.length >= TagRules.maxTags) {
-        _tagError = 'Choose no more than five tags.';
-      } else {
-        _tags.add(tag);
-      }
-    });
-  }
-
-  void _addCustomTag() {
-    final tag = TagRules.normalize(_tagController.text);
-    if (tag.isEmpty) return;
-    final error = _tags.contains(tag)
-        ? null
-        : TagRules.validate([..._tags, tag]);
-    setState(() {
-      _tagError = error;
-      if (error == null && !_tags.contains(tag)) _tags.add(tag);
-    });
-    if (error == null) _tagController.clear();
-  }
 
   Future<void> _save() async {
     final score = _score;
@@ -194,7 +154,6 @@ class _MoodCheckInSheetState extends ConsumerState<MoodCheckInSheet>
   Widget _buildForm() {
     final textTheme = Theme.of(context).textTheme;
     final saving = _phase == _Phase.saving;
-    final extraTags = _tags.where((t) => !suggestedMoodTags.contains(t));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -219,35 +178,10 @@ class _MoodCheckInSheetState extends ConsumerState<MoodCheckInSheet>
         const SizedBox(height: 24),
         Text('Tags (optional)', style: textTheme.titleSmall),
         const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final tag in [...suggestedMoodTags, ...extraTags])
-              FilterChip(
-                label: Text(tag),
-                selected: _tags.contains(tag),
-                onSelected: saving ? null : (_) => _toggleTag(tag),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        TextField(
-          controller: _tagController,
+        TagEditor(
+          tags: _tags,
           enabled: !saving,
-          maxLength: TagRules.maxLength,
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) => _addCustomTag(),
-          decoration: InputDecoration(
-            labelText: 'Add your own tag',
-            counterText: '',
-            errorText: _tagError,
-            suffixIcon: IconButton(
-              tooltip: 'Add tag',
-              icon: const Icon(Icons.add_rounded),
-              onPressed: saving ? null : _addCustomTag,
-            ),
-          ),
+          onChanged: (tags) => setState(() => _tags = tags),
         ),
         const SizedBox(height: 16),
         TextField(
