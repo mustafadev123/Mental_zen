@@ -1,0 +1,164 @@
+import 'dart:async';
+
+import 'package:mental_zen/domain/models/journal_entry.dart';
+import 'package:mental_zen/domain/models/mood_check_in.dart';
+import 'package:mental_zen/domain/repositories/journal_repository.dart';
+import 'package:mental_zen/domain/repositories/mood_repository.dart';
+import 'package:mental_zen/domain/repositories/save_outcome.dart';
+import 'package:mental_zen/domain/services/clock.dart';
+import 'package:mental_zen/domain/services/timezone_source.dart';
+
+class FixedClock implements Clock {
+  FixedClock(this.value);
+
+  DateTime value;
+
+  @override
+  DateTime now() => value;
+}
+
+class FixedTimezone implements TimezoneSource {
+  const FixedTimezone([this.name = 'America/New_York']);
+
+  final String name;
+
+  @override
+  Future<String> currentIana() async => name;
+}
+
+/// In-memory MoodRepository. [outcome] controls what saves report;
+/// set [failNext] to make the next save throw.
+class InMemoryMoodRepository implements MoodRepository {
+  final Map<String, MoodCheckIn> days = {};
+  final _changes = StreamController<void>.broadcast();
+  SaveOutcome outcome = SaveOutcome.synced;
+  bool failNext = false;
+  int saves = 0;
+
+  @override
+  Stream<MoodCheckIn?> watchDay(String localDate) async* {
+    yield days[localDate];
+    await for (final _ in _changes.stream) {
+      yield days[localDate];
+    }
+  }
+
+  @override
+  Stream<List<MoodCheckIn>> watchRange(String fromDate, String toDate) async* {
+    List<MoodCheckIn> range() =>
+        days.values
+            .where(
+              (m) =>
+                  m.localDate.compareTo(fromDate) >= 0 &&
+                  m.localDate.compareTo(toDate) <= 0,
+            )
+            .toList()
+          ..sort((a, b) => a.localDate.compareTo(b.localDate));
+    yield range();
+    await for (final _ in _changes.stream) {
+      yield range();
+    }
+  }
+
+  @override
+  Future<SaveOutcome> save(MoodCheckIn checkIn) async {
+    saves++;
+    if (failNext) {
+      failNext = false;
+      throw Exception('write failed');
+    }
+    days[checkIn.localDate] = checkIn;
+    _changes.add(null);
+    return outcome;
+  }
+
+  @override
+  Future<void> delete(String localDate) async {
+    days.remove(localDate);
+    _changes.add(null);
+  }
+}
+
+/// In-memory JournalRepository with the same version rules as Firestore.
+class InMemoryJournalRepository implements JournalRepository {
+  final Map<String, JournalEntry> entries = {};
+  final _changes = StreamController<void>.broadcast();
+  SaveOutcome outcome = SaveOutcome.synced;
+  bool failNext = false;
+  int creates = 0;
+  int updates = 0;
+  var _next = 0;
+
+  List<JournalEntry> _sorted() =>
+      entries.values.toList()
+        ..sort((a, b) => b.localDate.compareTo(a.localDate));
+
+  @override
+  Stream<List<JournalEntry>> watchAll() async* {
+    yield _sorted();
+    await for (final _ in _changes.stream) {
+      yield _sorted();
+    }
+  }
+
+  @override
+  Stream<JournalEntry?> watch(String id) async* {
+    yield entries[id];
+    await for (final _ in _changes.stream) {
+      yield entries[id];
+    }
+  }
+
+  @override
+  String newId() => 'entry-${++_next}';
+
+  void _maybeFail() {
+    if (failNext) {
+      failNext = false;
+      throw Exception('write failed');
+    }
+  }
+
+  @override
+  Future<SaveOutcome> create(String id, JournalDraft draft) async {
+    creates++;
+    _maybeFail();
+    entries[id] = _toEntry(id, draft, 1);
+    _changes.add(null);
+    return outcome;
+  }
+
+  @override
+  Future<SaveOutcome> update(
+    String id,
+    JournalDraft draft, {
+    required int version,
+  }) async {
+    updates++;
+    _maybeFail();
+    final current = entries[id];
+    if (current == null || version != current.version + 1) {
+      throw StateError('version conflict');
+    }
+    entries[id] = _toEntry(id, draft, version);
+    _changes.add(null);
+    return outcome;
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    entries.remove(id);
+    _changes.add(null);
+  }
+
+  JournalEntry _toEntry(String id, JournalDraft draft, int version) =>
+      JournalEntry(
+        id: id,
+        body: draft.body,
+        tags: draft.tags,
+        localDate: draft.localDate,
+        version: version,
+        moodRef: draft.moodRef,
+        syncPending: outcome == SaveOutcome.pendingSync,
+      );
+}

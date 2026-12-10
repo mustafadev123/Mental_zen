@@ -61,3 +61,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firestore rules tests
+firestore-tests/node_modules/

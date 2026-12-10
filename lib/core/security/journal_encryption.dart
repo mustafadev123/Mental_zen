@@ -3,57 +3,67 @@ import 'dart:convert';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-class JournalEncryptionService {
-  JournalEncryptionService({FlutterSecureStorage? secureStorage})
+import '../../domain/services/text_cipher.dart';
+
+/// AES-256-GCM with a per-account key kept in platform secure storage. The
+/// key never leaves the device (recovery-passphrase wrapping is added with
+/// Privacy and Data).
+class AesGcmTextCipher implements TextCipher {
+  AesGcmTextCipher({required this.uid, FlutterSecureStorage? secureStorage})
     : _secureStorage = secureStorage ?? const FlutterSecureStorage();
 
+  final String uid;
   final FlutterSecureStorage _secureStorage;
   final AesGcm _algorithm = AesGcm.with256bits();
-  static const _keyName = 'mental_zen_account_aes256_key';
+  Future<SecretKey>? _key;
 
-  Future<EncryptedJournalBody> encrypt(
-    String plaintext, {
-    List<int>? additionalData,
-  }) async {
-    final key = await _loadOrCreateKey();
-    final nonce = _algorithm.newNonce();
-    final secretBox = await _algorithm.encrypt(
+  static const _macLength = 16;
+  String get _keyName => 'mental_zen_journal_key_v1_$uid';
+
+  @override
+  Future<SealedText> seal(String plaintext, {required String context}) async {
+    final box = await _algorithm.encrypt(
       utf8.encode(plaintext),
-      secretKey: key,
-      nonce: nonce,
-      aad: additionalData ?? const [],
+      secretKey: await _loadOrCreateKey(),
+      nonce: _algorithm.newNonce(),
+      aad: utf8.encode(context),
     );
-
-    return EncryptedJournalBody(
-      ciphertext: base64Encode(secretBox.cipherText),
-      nonce: base64Encode(secretBox.nonce),
-      authenticationTag: base64Encode(secretBox.mac.bytes),
-      encryptionVersion: 1,
+    return SealedText(
+      ciphertext: base64Encode([...box.cipherText, ...box.mac.bytes]),
+      iv: base64Encode(box.nonce),
     );
   }
 
-  Future<String> decrypt(EncryptedJournalBody body) async {
-    final key = await _loadOrCreateKey();
-    final secretBox = SecretBox(
-      base64Decode(body.ciphertext),
-      nonce: base64Decode(body.nonce),
-      mac: Mac(base64Decode(body.authenticationTag)),
-    );
-    final clear = await _algorithm.decrypt(secretBox, secretKey: key);
-    return utf8.decode(clear);
-  }
-
-  Future<List<int>> exportKeyBytesForTesting() async {
-    final key = await _loadOrCreateKey();
-    return key.extractBytes();
-  }
-
-  Future<SecretKey> _loadOrCreateKey() async {
-    final stored = await _secureStorage.read(key: _keyName);
-    if (stored != null) {
-      return SecretKey(base64Decode(stored));
+  @override
+  Future<String> open(SealedText sealed, {required String context}) async {
+    try {
+      final combined = base64Decode(sealed.ciphertext);
+      if (combined.length < _macLength) throw const DecryptionException();
+      final split = combined.length - _macLength;
+      final box = SecretBox(
+        combined.sublist(0, split),
+        nonce: base64Decode(sealed.iv),
+        mac: Mac(combined.sublist(split)),
+      );
+      final clear = await _algorithm.decrypt(
+        box,
+        secretKey: await _loadOrCreateKey(),
+        aad: utf8.encode(context),
+      );
+      return utf8.decode(clear);
+    } on DecryptionException {
+      rethrow;
+    } catch (_) {
+      throw const DecryptionException();
     }
+  }
 
+  /// Cached so concurrent first calls cannot create two different keys.
+  Future<SecretKey> _loadOrCreateKey() => _key ??= _readOrCreate();
+
+  Future<SecretKey> _readOrCreate() async {
+    final stored = await _secureStorage.read(key: _keyName);
+    if (stored != null) return SecretKey(base64Decode(stored));
     final key = await _algorithm.newSecretKey();
     await _secureStorage.write(
       key: _keyName,
@@ -61,18 +71,4 @@ class JournalEncryptionService {
     );
     return key;
   }
-}
-
-class EncryptedJournalBody {
-  const EncryptedJournalBody({
-    required this.ciphertext,
-    required this.nonce,
-    required this.authenticationTag,
-    required this.encryptionVersion,
-  });
-
-  final String ciphertext;
-  final String nonce;
-  final String authenticationTag;
-  final int encryptionVersion;
 }

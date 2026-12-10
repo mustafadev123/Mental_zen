@@ -27,6 +27,13 @@ Future<void> main() async {
     return;
   }
 
+  // Offline persistence: entries and check-ins written offline are kept in
+  // the local cache and synced once when the connection returns.
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+    cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
+  );
+
   if (!AppEnvironment.production) {
     final host = AppEnvironment.emulatorHost;
     await FirebaseAuth.instance.useAuthEmulator(

@@ -6,13 +6,18 @@ import 'package:mental_zen/core/providers/core_providers.dart';
 import 'package:mental_zen/core/routing/app_routes.dart';
 import 'package:mental_zen/core/theme/app_theme.dart';
 import 'package:mental_zen/features/app_shell/app_shell.dart';
-import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
-import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:mental_zen/core/providers/repository_providers.dart';
+import 'package:mental_zen/features/auth/application/auth_providers.dart';
+
+import '../support/fakes.dart';
 
 Widget _app() {
   return ProviderScope(
     overrides: [
       authStateProvider.overrideWith((ref) => Stream<User?>.value(null)),
+      moodRepositoryProvider.overrideWithValue(InMemoryMoodRepository()),
+      journalRepositoryProvider.overrideWithValue(InMemoryJournalRepository()),
+      timezoneSourceProvider.overrideWithValue(const FixedTimezone()),
     ],
     child: MaterialApp(
       theme: AppTheme.dark,
@@ -23,11 +28,6 @@ Widget _app() {
 }
 
 void main() {
-  setUp(() {
-    SharedPreferencesAsyncPlatform.instance =
-        InMemorySharedPreferencesAsync.empty();
-  });
-
   testWidgets('bottom navigation reaches all four tabs', (tester) async {
     _setSize(tester, const Size(390, 844));
     await tester.pumpWidget(_app());

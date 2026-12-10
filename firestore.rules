@@ -1,5 +1,7 @@
 rules_version = '2';
 
+// Mental Zen security rules. Everything under users/{uid} is private to that
+// user (request.auth.uid == uid) and validated against the Section 8 schema.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() {
@@ -8,6 +10,48 @@ service cloud.firestore {
 
     function isOwner(uid) {
       return signedIn() && request.auth.uid == uid;
+    }
+
+    // Shared field checks (Section 8) --------------------------------------
+
+    function isDateId(value) {
+      return value is string && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    // A local date can be at most UTC+14 ahead of the server clock.
+    function notFuture(dateId) {
+      return timestamp.date(
+          int(dateId[0:4]), int(dateId[5:7]), int(dateId[8:10])
+        ) <= request.time + duration.value(14, 'h');
+    }
+
+    function validTag(tag) {
+      return tag is string && tag.size() >= 1 && tag.size() <= 20;
+    }
+
+    // 0-5 tags, each 1-20 characters (rules cannot loop, so check each slot).
+    function validTags(tags) {
+      return tags is list && tags.size() <= 5
+        && (tags.size() < 1 || validTag(tags[0]))
+        && (tags.size() < 2 || validTag(tags[1]))
+        && (tags.size() < 3 || validTag(tags[2]))
+        && (tags.size() < 4 || validTag(tags[3]))
+        && (tags.size() < 5 || validTag(tags[4]));
+    }
+
+    // AES-GCM IV: 12 bytes, base64-encoded.
+    function validIv(iv) {
+      return iv is string && iv.size() == 16;
+    }
+
+    function timestampsOnCreate() {
+      return request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function timestampsOnUpdate() {
+      return request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
     }
 
     // users/{uid}: createdAt, timezone, aiConsent {prompts, insights}.
@@ -25,39 +69,40 @@ service cloud.firestore {
         && d.aiConsent.insights is bool;
     }
 
-    function isValidMood() {
-      return request.resource.data.keys().hasOnly([
-          'score', 'localDate', 'utcTimestamp', 'timezone', 'tags',
-          'encryptedNote', 'createdAt', 'updatedAt'
-        ])
-        && request.resource.data.score is int
-        && request.resource.data.score >= 1
-        && request.resource.data.score <= 5
-        && request.resource.data.localDate is string
-        && request.resource.data.utcTimestamp is timestamp
-        && request.resource.data.timezone is string
-        && request.resource.data.tags is list
-        && request.resource.data.tags.size() <= 5
-        && request.resource.data.createdAt is timestamp
-        && request.resource.data.updatedAt is timestamp;
+    // moods/{yyyy-MM-dd}: one check-in per local day; note is ciphertext.
+    function isValidMood(dateId) {
+      let d = request.resource.data;
+      let hasNote = d.keys().hasAny(['noteCiphertext']);
+      return d.keys().hasAll(['score', 'tags', 'localDate', 'timezone',
+          'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['score', 'tags', 'localDate', 'timezone',
+          'noteCiphertext', 'noteIv', 'createdAt', 'updatedAt'])
+        && d.score is int && d.score >= 1 && d.score <= 5
+        && validTags(d.tags)
+        && isDateId(dateId) && d.localDate == dateId && notFuture(dateId)
+        && d.timezone is string && d.timezone.size() <= 64
+        && d.timezone.matches('^[A-Za-z_]+(/[A-Za-z0-9_+-]+)*$')
+        && hasNote == d.keys().hasAny(['noteIv'])
+        && (!hasNote || (d.noteCiphertext is string
+          && d.noteCiphertext.size() > 0 && d.noteCiphertext.size() <= 1600
+          && validIv(d.noteIv)));
     }
 
-    function isValidEntry() {
-      return request.resource.data.keys().hasOnly([
-          'ciphertext', 'nonce', 'authenticationTag', 'encryptionVersion',
-          'tags', 'localDate', 'moodScore', 'createdAt', 'updatedAt', 'version'
-        ])
-        && request.resource.data.ciphertext is string
-        && request.resource.data.nonce is string
-        && request.resource.data.authenticationTag is string
-        && request.resource.data.encryptionVersion is int
-        && request.resource.data.tags is list
-        && request.resource.data.tags.size() <= 20
-        && request.resource.data.localDate is string
-        && request.resource.data.createdAt is timestamp
-        && request.resource.data.updatedAt is timestamp
-        && request.resource.data.version is int
-        && request.resource.data.version >= 1;
+    // entries/{entryId}: body is ciphertext only; version for conflicts.
+    function isValidEntry(uid) {
+      let d = request.resource.data;
+      return d.keys().hasAll(['ciphertext', 'iv', 'tags', 'localDate',
+          'createdAt', 'updatedAt', 'version'])
+        && d.keys().hasOnly(['ciphertext', 'iv', 'tags', 'localDate',
+          'createdAt', 'updatedAt', 'version', 'moodRef'])
+        && d.ciphertext is string && d.ciphertext.size() > 0
+        && d.ciphertext.size() <= 60000
+        && validIv(d.iv)
+        && validTags(d.tags)
+        && isDateId(d.localDate) && notFuture(d.localDate)
+        && d.version is int
+        && (!d.keys().hasAny(['moodRef']) || d.moodRef ==
+          /databases/$(database)/documents/users/$(uid)/moods/$(d.localDate));
     }
 
     match /users/{uid} {
@@ -66,19 +111,27 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow update: if isOwner(uid) && isValidUserProfile()
         && request.resource.data.createdAt == resource.data.createdAt;
+      // Account deletion runs server-side (Admin SDK), never from clients.
       allow delete: if false;
 
       match /entries/{entryId} {
-        allow read: if isOwner(uid);
-        allow create, update: if isOwner(uid) && isValidEntry();
-        allow delete: if isOwner(uid);
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidEntry(uid)
+          && timestampsOnCreate()
+          && request.resource.data.version == 1;
+        // Each save must be exactly the next version, so a stale device
+        // cannot silently overwrite newer text.
+        allow update: if isOwner(uid) && isValidEntry(uid)
+          && timestampsOnUpdate()
+          && request.resource.data.version == resource.data.version + 1;
       }
 
       match /moods/{dateId} {
-        allow read: if isOwner(uid);
-        allow create, update: if isOwner(uid) && isValidMood()
-          && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
-        allow delete: if isOwner(uid);
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidMood(dateId)
+          && timestampsOnCreate();
+        allow update: if isOwner(uid) && isValidMood(dateId)
+          && timestampsOnUpdate();
       }
 
       match /insights/{insightId} {

@@ -52,7 +52,6 @@ dependencies:
   intl: ^0.20.3
   timezone: ^0.11.2
   uuid: ^4.7.0
-  shared_preferences: ^2.5.6
   url_launcher: ^6.3.3
   flutter_timezone: ^5.1.1
 
@@ -66,12 +65,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-  shared_preferences_platform_interface: ^2.4.2
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
+  fake_cloud_firestore: ^4.5.0
 flutter:
 
   # The following line ensures that the Material Icons font is

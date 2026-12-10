@@ -1,0 +1,269 @@
+// Firestore security rules tests. Run against the emulator:
+//   firebase emulators:exec --only firestore "npm --prefix firestore-tests test"
+import { readFileSync } from 'node:fs';
+import { after, before, beforeEach, describe, test } from 'node:test';
+
+import {
+  assertFails,
+  assertSucceeds,
+  initializeTestEnvironment,
+} from '@firebase/rules-unit-testing';
+import {
+  deleteDoc,
+  doc,
+  getDoc,
+  serverTimestamp,
+  setDoc,
+  Timestamp,
+  updateDoc,
+} from 'firebase/firestore';
+
+const IV = 'AAAAAAAAAAAAAAAA'; // 12 bytes, base64
+let env;
+
+const dateId = (offsetDays = 0) => {
+  const d = new Date(Date.now() + offsetDays * 86_400_000);
+  return d.toISOString().slice(0, 10);
+};
+const today = dateId();
+
+const db = (uid) =>
+  uid ? env.authenticatedContext(uid).firestore() : env.unauthenticatedContext().firestore();
+
+const entry = (overrides = {}) => ({
+  ciphertext: 'c2VhbGVkIGJvZHkgd2l0aCB0YWc=',
+  iv: IV,
+  tags: ['exams'],
+  localDate: today,
+  createdAt: serverTimestamp(),
+  updatedAt: serverTimestamp(),
+  version: 1,
+  ...overrides,
+});
+
+const mood = (overrides = {}) => ({
+  score: 3,
+  tags: ['sleep'],
+  localDate: today,
+  timezone: 'America/New_York',
+  createdAt: serverTimestamp(),
+  updatedAt: serverTimestamp(),
+  ...overrides,
+});
+
+/** Writes a document directly, bypassing rules (test setup only). */
+const seed = (path, data) =>
+  env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), path), data));
+
+before(async () => {
+  env = await initializeTestEnvironment({
+    projectId: 'demo-mental-zen',
+    firestore: {
+      rules: readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8'),
+      host: '127.0.0.1',
+      port: 18080,
+    },
+  });
+});
+
+beforeEach(() => env.clearFirestore());
+after(() => env.cleanup());
+
+describe('ownership', () => {
+  test('a user can create and read their own entry', async () => {
+    const alice = db('alice');
+    await assertSucceeds(setDoc(doc(alice, 'users/alice/entries/e1'), entry()));
+    await assertSucceeds(getDoc(doc(alice, 'users/alice/entries/e1')));
+  });
+
+  test("another account cannot read a user's entries or moods", async () => {
+    await seed('users/alice/entries/e1', entry({ createdAt: Timestamp.now(), updatedAt: Timestamp.now() }));
+    await seed(`users/alice/moods/${today}`, mood({ createdAt: Timestamp.now(), updatedAt: Timestamp.now() }));
+    const bob = db('bob');
+    await assertFails(getDoc(doc(bob, 'users/alice/entries/e1')));
+    await assertFails(getDoc(doc(bob, `users/alice/moods/${today}`)));
+    await assertFails(getDoc(doc(bob, 'users/alice')));
+  });
+
+  test('signed-out clients cannot read anything private', async () => {
+    await seed('users/alice/entries/e1', entry({ createdAt: Timestamp.now(), updatedAt: Timestamp.now() }));
+    await assertFails(getDoc(doc(db(null), 'users/alice/entries/e1')));
+  });
+
+  test("another account cannot write into a user's data", async () => {
+    await assertFails(setDoc(doc(db('bob'), 'users/alice/entries/e1'), entry()));
+    await assertFails(setDoc(doc(db('bob'), `users/alice/moods/${today}`), mood()));
+  });
+});
+
+describe('journal entries', () => {
+  test('plaintext body fields are rejected', async () => {
+    await assertFails(
+      setDoc(doc(db('alice'), 'users/alice/entries/e1'), entry({ body: 'my secret' })),
+    );
+  });
+
+  test('ciphertext and a 12-byte IV are required', async () => {
+    const alice = db('alice');
+    const { ciphertext, ...noCiphertext } = entry();
+    await assertFails(setDoc(doc(alice, 'users/alice/entries/e1'), noCiphertext));
+    await assertFails(setDoc(doc(alice, 'users/alice/entries/e2'), entry({ iv: 'short' })));
+  });
+
+  test('new entries start at version 1 with server timestamps', async () => {
+    const alice = db('alice');
+    await assertFails(setDoc(doc(alice, 'users/alice/entries/e1'), entry({ version: 2 })));
+    await assertFails(
+      setDoc(doc(alice, 'users/alice/entries/e2'), entry({ createdAt: Timestamp.fromMillis(0) })),
+    );
+  });
+
+  test('each save must be exactly the next version', async () => {
+    const alice = db('alice');
+    const ref = doc(alice, 'users/alice/entries/e1');
+    await assertSucceeds(setDoc(ref, entry()));
+    const next = (version) => ({
+      ciphertext: 'bmV3ZXIgdGV4dA==',
+      iv: IV,
+      updatedAt: serverTimestamp(),
+      version,
+    });
+    await assertFails(updateDoc(ref, next(1)));
+    await assertFails(updateDoc(ref, next(3)));
+    await assertSucceeds(updateDoc(ref, next(2)));
+  });
+
+  test('createdAt cannot change on update', async () => {
+    const alice = db('alice');
+    const ref = doc(alice, 'users/alice/entries/e1');
+    await assertSucceeds(setDoc(ref, entry()));
+    await assertFails(
+      updateDoc(ref, { createdAt: Timestamp.fromMillis(0), updatedAt: serverTimestamp(), version: 2 }),
+    );
+  });
+
+  test('tags: at most 5, each 1-20 characters', async () => {
+    const alice = db('alice');
+    await assertFails(
+      setDoc(doc(alice, 'users/alice/entries/e1'), entry({ tags: ['a', 'b', 'c', 'd', 'e', 'f'] })),
+    );
+    await assertFails(
+      setDoc(doc(alice, 'users/alice/entries/e2'), entry({ tags: ['x'.repeat(21)] })),
+    );
+    await assertFails(setDoc(doc(alice, 'users/alice/entries/e3'), entry({ tags: [''] })));
+    await assertSucceeds(
+      setDoc(doc(alice, 'users/alice/entries/e4'), entry({ tags: ['a', 'b', 'c', 'd', 'x'.repeat(20)] })),
+    );
+  });
+
+  test('entries cannot be dated in the future', async () => {
+    await assertFails(
+      setDoc(doc(db('alice'), 'users/alice/entries/e1'), entry({ localDate: dateId(3) })),
+    );
+  });
+
+  test('moodRef may only point to the same user and day', async () => {
+    const alice = db('alice');
+    await assertSucceeds(
+      setDoc(
+        doc(alice, 'users/alice/entries/e1'),
+        entry({ moodRef: doc(alice, `users/alice/moods/${today}`) }),
+      ),
+    );
+    await assertFails(
+      setDoc(
+        doc(alice, 'users/alice/entries/e2'),
+        entry({ moodRef: doc(alice, `users/bob/moods/${today}`) }),
+      ),
+    );
+    await assertFails(
+      setDoc(
+        doc(alice, 'users/alice/entries/e3'),
+        entry({ moodRef: doc(alice, `users/alice/moods/${dateId(-1)}`) }),
+      ),
+    );
+  });
+
+  test('the owner can delete an entry', async () => {
+    const alice = db('alice');
+    await assertSucceeds(setDoc(doc(alice, 'users/alice/entries/e1'), entry()));
+    await assertSucceeds(deleteDoc(doc(alice, 'users/alice/entries/e1')));
+  });
+});
+
+describe('mood check-ins', () => {
+  test('one per local day: the document id must equal localDate', async () => {
+    const alice = db('alice');
+    await assertSucceeds(setDoc(doc(alice, `users/alice/moods/${today}`), mood()));
+    await assertFails(setDoc(doc(alice, 'users/alice/moods/not-a-date'), mood()));
+    await assertFails(
+      setDoc(doc(alice, `users/alice/moods/${dateId(-1)}`), mood({ localDate: today })),
+    );
+  });
+
+  test('scores outside 1-5 are rejected', async () => {
+    const alice = db('alice');
+    for (const score of [0, 6, 2.5]) {
+      await assertFails(setDoc(doc(alice, `users/alice/moods/${today}`), mood({ score })));
+    }
+  });
+
+  test('future-dated check-ins are rejected', async () => {
+    const future = dateId(3);
+    await assertFails(
+      setDoc(doc(db('alice'), `users/alice/moods/${future}`), mood({ localDate: future })),
+    );
+  });
+
+  test('timezone must look like an IANA name', async () => {
+    const alice = db('alice');
+    await assertFails(
+      setDoc(doc(alice, `users/alice/moods/${today}`), mood({ timezone: 'not a zone!' })),
+    );
+    await assertSucceeds(
+      setDoc(doc(alice, `users/alice/moods/${today}`), mood({ timezone: 'America/Port-au-Prince' })),
+    );
+  });
+
+  test('an encrypted note needs both ciphertext and IV', async () => {
+    const alice = db('alice');
+    await assertFails(
+      setDoc(doc(alice, `users/alice/moods/${today}`), mood({ noteCiphertext: 'abc=' })),
+    );
+    await assertSucceeds(
+      setDoc(doc(alice, `users/alice/moods/${today}`), mood({ noteCiphertext: 'abc=', noteIv: IV })),
+    );
+  });
+
+  test('a second check-in the same day edits the first, keeping createdAt', async () => {
+    const alice = db('alice');
+    const ref = doc(alice, `users/alice/moods/${today}`);
+    await assertSucceeds(setDoc(ref, mood()));
+    await assertSucceeds(setDoc(ref, { score: 4, updatedAt: serverTimestamp() }, { merge: true }));
+    await assertFails(
+      setDoc(ref, { createdAt: Timestamp.fromMillis(0), updatedAt: serverTimestamp() }, { merge: true }),
+    );
+  });
+});
+
+describe('profile and server-owned data', () => {
+  const profile = () => ({
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+    timezone: 'America/New_York',
+    aiConsent: { prompts: true, insights: false },
+  });
+
+  test('profile schema is enforced and it cannot be deleted by clients', async () => {
+    const alice = db('alice');
+    await assertSucceeds(setDoc(doc(alice, 'users/alice'), profile()));
+    await assertFails(setDoc(doc(alice, 'users/alice'), { ...profile(), role: 'admin' }));
+    await assertFails(deleteDoc(doc(alice, 'users/alice')));
+  });
+
+  test('clients cannot write insights or the reminder log', async () => {
+    const alice = db('alice');
+    await assertFails(setDoc(doc(alice, 'users/alice/insights/i1'), { text: 'x' }));
+    await assertFails(setDoc(doc(alice, 'users/alice/reminderLog/r1'), { action: 'sent' }));
+  });
+});

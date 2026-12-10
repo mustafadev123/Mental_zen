@@ -1,78 +1,34 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/providers/core_providers.dart';
+import '../../../core/providers/repository_providers.dart';
 import '../../../core/routing/app_routes.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/responsive_page.dart';
-import '../../../data/repositories/shared_preferences_mood_repository.dart';
 import '../../../domain/models/mood_check_in.dart';
+import '../../../domain/repositories/save_outcome.dart';
 import '../../../domain/services/mood_validator.dart';
+import '../../auth/application/auth_providers.dart';
 import '../../resources/presentation/crisis_support_card.dart';
 
 /// Screen 2: Today. Start screen after sign-in.
-class TodayScreen extends StatefulWidget {
+class TodayScreen extends ConsumerStatefulWidget {
   const TodayScreen({super.key});
 
   @override
-  State<TodayScreen> createState() => _TodayScreenState();
+  ConsumerState<TodayScreen> createState() => _TodayScreenState();
 }
 
-class _TodayScreenState extends State<TodayScreen> {
+class _TodayScreenState extends ConsumerState<TodayScreen> {
   int _score = 3;
   final _noteController = TextEditingController();
   final _tags = <String>{};
   final _tagOptions = const ['sleep', 'work', 'family', 'exercise', 'studies'];
   String? _message;
-  bool _loading = true;
-  SharedPreferencesMoodRepository? _repository;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    final repository = SharedPreferencesMoodRepository(
-      SharedPreferencesAsync(),
-    );
-    final saved = await repository.getByDate(
-      MoodValidator.dateId(DateTime.now()),
-    );
-    if (!mounted) return;
-    setState(() {
-      _repository = repository;
-      _loading = false;
-      if (saved != null) {
-        _score = saved.score;
-        _noteController.text = saved.note ?? '';
-        _tags
-          ..clear()
-          ..addAll(saved.tags);
-      }
-    });
-  }
-
-  Future<void> _save() async {
-    final now = DateTime.now();
-    final checkIn = MoodCheckIn(
-      score: _score,
-      localDate: MoodValidator.dateId(now),
-      utcTimestamp: now.toUtc(),
-      timezone: 'Local',
-      tags: _tags.toList(),
-      note: _noteController.text.trim().isEmpty
-          ? null
-          : _noteController.text.trim(),
-    );
-    final error = MoodValidator.validate(checkIn);
-    if (error != null) {
-      setState(() => _message = error);
-      return;
-    }
-    await _repository?.save(checkIn);
-    if (!mounted) return;
-    setState(() => _message = 'Today\'s mood check-in saved.');
-  }
+  bool _isError = false;
+  bool _saving = false;
+  bool _seeded = false;
 
   @override
   void dispose() {
@@ -80,11 +36,79 @@ class _TodayScreenState extends State<TodayScreen> {
     super.dispose();
   }
 
+  void _seed(MoodCheckIn? saved) {
+    if (_seeded) return;
+    _seeded = true;
+    if (saved == null) return;
+    _score = saved.score;
+    _noteController.text = saved.note ?? '';
+    _tags
+      ..clear()
+      ..addAll(saved.tags);
+  }
+
+  Future<void> _save() async {
+    final now = ref.read(clockProvider).now();
+    final note = _noteController.text.trim();
+    final checkIn = MoodCheckIn(
+      score: _score,
+      localDate: ref.read(todayIdProvider),
+      utcTimestamp: now.toUtc(),
+      timezone: await ref.read(timezoneSourceProvider).currentIana(),
+      tags: _tags.toList(),
+      note: note.isEmpty ? null : note,
+    );
+    final error = MoodValidator.validate(checkIn, today: now);
+    if (error != null) {
+      setState(() {
+        _message = error;
+        _isError = true;
+      });
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _message = null;
+    });
+    try {
+      final outcome = await ref.read(moodRepositoryProvider).save(checkIn);
+      if (!mounted) return;
+      setState(() {
+        _isError = false;
+        _message = outcome == SaveOutcome.synced
+            ? 'Checked in for today.'
+            : 'Saved offline · will sync';
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isError = true;
+        _message = 'Couldn\'t save your check-in. Your selection is kept.';
+      });
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    if (_loading) {
-      return const Center(child: CircularProgressIndicator());
-    }
+    final today = ref.watch(todayCheckInProvider);
+    return today.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, _) => Center(
+        child: FilledButton(
+          onPressed: () => ref.invalidate(todayCheckInProvider),
+          child: const Text('Retry loading'),
+        ),
+      ),
+      data: (saved) {
+        _seed(saved);
+        return _buildForm(context);
+      },
+    );
+  }
+
+  Widget _buildForm(BuildContext context) {
     return ResponsivePage(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -131,7 +155,7 @@ class _TodayScreenState extends State<TodayScreen> {
           const SizedBox(height: 20),
           TextField(
             controller: _noteController,
-            maxLength: 280,
+            maxLength: MoodValidator.maxNoteLength,
             maxLines: 4,
             decoration: const InputDecoration(
               labelText: 'Optional private note',
@@ -140,12 +164,23 @@ class _TodayScreenState extends State<TodayScreen> {
           ),
           const SizedBox(height: 12),
           FilledButton(
-            onPressed: _save,
-            child: const Text('Save today\'s check-in'),
+            onPressed: _saving ? null : _save,
+            child: Text(
+              _isError && _message != null ? 'Retry' : 'Save check-in',
+            ),
           ),
           if (_message != null) ...[
             const SizedBox(height: 12),
-            Text(_message!, textAlign: TextAlign.center),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                _message!,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: _isError ? AppTheme.error : AppTheme.mint,
+                ),
+              ),
+            ),
           ],
           const SizedBox(height: 20),
           CrisisSupportCard(
