@@ -4,10 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/providers/repository_providers.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/pill_label.dart';
 import '../../../domain/models/reflective_prompt.dart';
-import '../../../domain/repositories/save_outcome.dart';
 import '../../../domain/services/reflective_prompt_engine.dart';
 import '../application/prompt_providers.dart';
+import '../../insights/presentation/insight_card.dart';
+import 'prompt_feedback_row.dart';
 
 /// Today's reflective prompt with "Why?", feedback, "Another prompt" and
 /// "Write about it". Accepting only opens the editor pre-filled; nothing is
@@ -95,12 +97,12 @@ class _PromptBody extends ConsumerWidget {
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              _Label(
+              PillLabel(
                 text: general ? 'General prompt' : 'Reflective prompt',
                 color: general ? AppTheme.secondaryText : AppTheme.periwinkle,
               ),
               if (prompt.confidence != null)
-                _Label(text: prompt.confidence!.label, color: AppTheme.mint),
+                PillLabel(text: prompt.confidence!.label, color: AppTheme.mint),
             ],
           ),
           const SizedBox(height: 12),
@@ -175,125 +177,8 @@ class _PromptBody extends ConsumerWidget {
             ],
           ),
           const Divider(height: 24),
-          _FeedbackRow(prompt: prompt, feedback: feedback),
+          PromptFeedbackRow(prompt: prompt, feedback: feedback),
         ],
-      ),
-    );
-  }
-}
-
-class _FeedbackRow extends ConsumerStatefulWidget {
-  const _FeedbackRow({required this.prompt, required this.feedback});
-
-  final ReflectivePrompt prompt;
-  final PromptFeedback? feedback;
-
-  @override
-  ConsumerState<_FeedbackRow> createState() => _FeedbackRowState();
-}
-
-class _FeedbackRowState extends ConsumerState<_FeedbackRow> {
-  /// Shown at once, before the stored feedback streams back.
-  PromptFeedback? _pending;
-  String? _message;
-
-  @override
-  void didUpdateWidget(_FeedbackRow old) {
-    super.didUpdateWidget(old);
-    if (old.prompt.key != widget.prompt.key) {
-      _pending = null;
-      _message = null;
-    }
-  }
-
-  Future<void> _give(PromptFeedback feedback) async {
-    setState(() {
-      _pending = feedback;
-      _message = null;
-    });
-    try {
-      final outcome = await recordPromptFeedback(ref, widget.prompt, feedback);
-      if (!mounted) return;
-      setState(
-        () => _message = outcome == SaveOutcome.synced
-            ? 'Thanks for the feedback.'
-            : 'Feedback saved offline · will sync',
-      );
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _pending = null;
-        _message = 'Couldn\'t save your feedback. Try again.';
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final current = _pending ?? widget.feedback;
-    final textTheme = Theme.of(context).textTheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text('Was this helpful?', style: textTheme.bodyMedium),
-            ),
-            IconButton(
-              tooltip: 'Helpful',
-              isSelected: current == PromptFeedback.helpful,
-              onPressed: () => _give(PromptFeedback.helpful),
-              icon: const Icon(Icons.thumb_up_outlined),
-              selectedIcon: const Icon(
-                Icons.thumb_up_rounded,
-                color: AppTheme.mint,
-              ),
-            ),
-            IconButton(
-              tooltip: 'Not helpful',
-              isSelected: current == PromptFeedback.notHelpful,
-              onPressed: () => _give(PromptFeedback.notHelpful),
-              icon: const Icon(Icons.thumb_down_outlined),
-              selectedIcon: const Icon(
-                Icons.thumb_down_rounded,
-                color: AppTheme.warning,
-              ),
-            ),
-          ],
-        ),
-        if (_message != null)
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              _message!,
-              style: textTheme.bodySmall?.copyWith(
-                color: AppTheme.secondaryText,
-              ),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-class _Label extends StatelessWidget {
-  const _Label({required this.text, required this.color});
-
-  final String text;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        text,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: color),
       ),
     );
   }
@@ -380,18 +265,6 @@ class _WhySheet extends ConsumerWidget {
   final ReflectivePrompt prompt;
   final PromptDecision decision;
 
-  String get _confidenceText => switch (prompt.confidence) {
-    PromptConfidence.high =>
-      'High: seen on 5 or more days, with a clear difference from your '
-          'other days.',
-    PromptConfidence.medium =>
-      'Medium: seen on at least 3 days. Treat it as a hint, not a finding.',
-    _ =>
-      prompt.pattern == PromptPattern.steady
-          ? 'No pattern stood out, so this is a neutral question.'
-          : 'This is a general question. It is not based on your data.',
-  };
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
@@ -435,7 +308,7 @@ class _WhySheet extends ConsumerWidget {
                       'this is a general question for now.'
                 : prompt.basis,
           ),
-          section('Confidence', _confidenceText),
+          section('Confidence', InsightText.confidence(prompt)),
           if (decision.skippedCheckIns > 0)
             section(
               'Skipped data',

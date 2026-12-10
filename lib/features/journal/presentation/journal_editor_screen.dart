@@ -411,86 +411,140 @@ class _JournalEditorScreenState extends ConsumerState<JournalEditorScreen> {
         ),
       );
     }
+    // Landscape / wide: tags move to a side panel beside the text.
+    final size = MediaQuery.sizeOf(context);
+    final sidePanel =
+        size.width >= 720 ||
+        (MediaQuery.orientationOf(context) == Orientation.landscape &&
+            size.width >= 560);
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (_notice != null) ...[
-                _NoticeCard(
-                  message: _notice!,
-                  onOpen: _recoveredId == null
-                      ? null
-                      : () => Navigator.of(context).pushReplacementNamed(
-                          AppRoutes.journalEditor,
-                          arguments: JournalEditorArgs(entryId: _recoveredId),
-                        ),
-                  onDismiss: () => setState(() => _notice = null),
-                ),
-                const SizedBox(height: 12),
-              ],
-              Row(
+        constraints: BoxConstraints(maxWidth: sidePanel ? 1100 : 720),
+        child: sidePanel
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Flexible(
-                    child: Text(
-                      _formatDay(localDate),
-                      style: textTheme.titleMedium?.copyWith(
-                        color: AppTheme.secondaryText,
+                  Expanded(
+                    child: _buildWriting(
+                      context,
+                      localDate,
+                      moodScore,
+                      showTags: false,
+                    ),
+                  ),
+                  const VerticalDivider(width: 1),
+                  SizedBox(
+                    width: 300,
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Semantics(
+                            header: true,
+                            child: Text('Tags', style: textTheme.titleMedium),
+                          ),
+                          const SizedBox(height: 12),
+                          TagEditor(
+                            tags: _tags,
+                            onChanged: (tags) {
+                              setState(() => _tags = tags);
+                              _markChanged();
+                            },
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  if (moodScore != null) ...[
-                    const SizedBox(width: 10),
-                    MoodDot(score: moodScore),
-                    const SizedBox(width: 6),
-                    Text(
-                      MoodScale.label(moodScore),
-                      style: textTheme.bodySmall?.copyWith(
-                        color: AppTheme.secondaryText,
-                      ),
-                    ),
-                  ],
                 ],
-              ),
-              Expanded(
-                child: TextField(
-                  controller: _controller,
-                  maxLength: JournalValidator.maxBodyLength,
-                  maxLines: null,
-                  expands: true,
-                  textAlignVertical: TextAlignVertical.top,
-                  onChanged: (_) => _markChanged(),
-                  style: textTheme.bodyLarge?.copyWith(height: 1.5),
-                  decoration: const InputDecoration(
-                    hintText: 'Write privately…',
-                    filled: false,
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
+              )
+            : _buildWriting(context, localDate, moodScore, showTags: true),
+      ),
+    );
+  }
+
+  Widget _buildWriting(
+    BuildContext context,
+    String localDate,
+    int? moodScore, {
+    required bool showTags,
+  }) {
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_notice != null) ...[
+            _NoticeCard(
+              message: _notice!,
+              onOpen: _recoveredId == null
+                  ? null
+                  : () => Navigator.of(context).pushReplacementNamed(
+                      AppRoutes.journalEditor,
+                      arguments: JournalEditorArgs(entryId: _recoveredId),
+                    ),
+              onDismiss: () => setState(() => _notice = null),
+            ),
+            const SizedBox(height: 12),
+          ],
+          Row(
+            children: [
+              Flexible(
+                child: Text(
+                  _formatDay(localDate),
+                  style: textTheme.titleMedium?.copyWith(
+                    color: AppTheme.secondaryText,
                   ),
                 ),
               ),
-              _TagsRow(tags: _tags, onEdit: _editTags),
-              if (_saveError != null) ...[
-                const SizedBox(height: 8),
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    _saveError!,
-                    style: const TextStyle(color: AppTheme.error),
+              if (moodScore != null) ...[
+                const SizedBox(width: 10),
+                MoodDot(score: moodScore),
+                const SizedBox(width: 6),
+                Text(
+                  MoodScale.label(moodScore),
+                  style: textTheme.bodySmall?.copyWith(
+                    color: AppTheme.secondaryText,
                   ),
                 ),
-              ],
-              if (_status == SaveStatus.failed) ...[
-                const SizedBox(height: 8),
-                FilledButton(onPressed: _save, child: const Text('Retry')),
               ],
             ],
           ),
-        ),
+          Expanded(
+            child: TextField(
+              controller: _controller,
+              maxLength: JournalValidator.maxBodyLength,
+              maxLines: null,
+              expands: true,
+              textAlignVertical: TextAlignVertical.top,
+              onChanged: (_) => _markChanged(),
+              style: textTheme.bodyLarge?.copyWith(height: 1.5),
+              decoration: const InputDecoration(
+                hintText: 'Write privately…',
+                filled: false,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+              ),
+            ),
+          ),
+          if (showTags) _TagsRow(tags: _tags, onEdit: _editTags),
+          if (_saveError != null) ...[
+            const SizedBox(height: 8),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                _saveError!,
+                style: const TextStyle(color: AppTheme.error),
+              ),
+            ),
+          ],
+          if (_status == SaveStatus.failed) ...[
+            const SizedBox(height: 8),
+            FilledButton(onPressed: _save, child: const Text('Retry')),
+          ],
+        ],
       ),
     );
   }

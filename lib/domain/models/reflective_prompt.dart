@@ -51,6 +51,7 @@ class ReflectivePrompt {
     this.confidence,
     this.tag,
     this.score,
+    this.sampleSize,
   });
 
   /// Stable id for this prompt on a given day, e.g. `low_tag-exams`.
@@ -71,6 +72,9 @@ class ReflectivePrompt {
 
   /// Selection score (Section 5), for patterns only.
   final double? score;
+
+  /// Days (tag patterns) or check-ins (trend, steady) the prompt rests on.
+  final int? sampleSize;
 
   bool get isPersonal =>
       pattern != PromptPattern.general && pattern != PromptPattern.steady;

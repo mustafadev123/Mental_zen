@@ -237,7 +237,7 @@ void main() {
       tester,
     ) async {
       final journal = InMemoryJournalRepository();
-      await _pumpJournal(tester, journal: journal);
+      await _pumpJournal(tester, journal: journal, size: const Size(400, 900));
       await _openNewEntry(tester);
       await tester.enterText(_editorField, 'Long study session.');
 
@@ -250,6 +250,24 @@ void main() {
       await _settleAutosave(tester);
 
       expect(journal.entries.values.single.tags, ['studies']);
+    });
+
+    testWidgets('in landscape, tags sit in a side panel beside the text', (
+      tester,
+    ) async {
+      final journal = InMemoryJournalRepository();
+      await _pumpJournal(tester, journal: journal, size: const Size(900, 420));
+      await _openNewEntry(tester);
+
+      expect(find.text('Add tags'), findsNothing);
+      expect(find.text('Tags'), findsOneWidget);
+      await tester.enterText(_editorField, 'Sideways.');
+      await tester.tap(find.widgetWithText(FilterChip, 'sleep'));
+      await tester.pump();
+      await _settleAutosave(tester);
+
+      expect(journal.entries.values.single.tags, ['sleep']);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('a new entry links to the day\'s check-in', (tester) async {

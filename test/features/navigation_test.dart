@@ -41,7 +41,7 @@ void main() {
 
     await tester.tap(find.text('Insights').last);
     await tester.pumpAndSettle();
-    expect(find.text('Not enough data yet'), findsOneWidget);
+    expect(find.textContaining('Not enough data yet'), findsOneWidget);
 
     await tester.tap(find.text('Resources').last);
     await tester.pumpAndSettle();

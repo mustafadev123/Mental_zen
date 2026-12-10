@@ -1,18 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Scrollable page body that stays readable on phones, tablets and in
-/// landscape by capping the content width.
+/// landscape by capping the content width. With [onRefresh] it supports
+/// pull to refresh (screens also show a visible refresh button).
 class ResponsivePage extends StatelessWidget {
-  const ResponsivePage({super.key, required this.child, this.maxWidth = 760});
+  const ResponsivePage({
+    super.key,
+    required this.child,
+    this.maxWidth = 760,
+    this.onRefresh,
+  });
 
   final Widget child;
   final double maxWidth;
+  final RefreshCallback? onRefresh;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        return SingleChildScrollView(
+        final scroll = SingleChildScrollView(
+          physics: onRefresh == null
+              ? null
+              : const AlwaysScrollableScrollPhysics(),
           padding: EdgeInsets.all(constraints.maxWidth >= 600 ? 32 : 20),
           child: Align(
             alignment: Alignment.topCenter,
@@ -22,6 +32,9 @@ class ResponsivePage extends StatelessWidget {
             ),
           ),
         );
+        return onRefresh == null
+            ? scroll
+            : RefreshIndicator(onRefresh: onRefresh!, child: scroll);
       },
     );
   }

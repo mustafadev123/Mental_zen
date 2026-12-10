@@ -163,6 +163,7 @@ class ReflectivePromptEngine {
               confidence: confidence,
               tag: tag,
               score: score,
+              sampleSize: count,
             ),
           ),
         );
@@ -210,6 +211,7 @@ class ReflectivePromptEngine {
             ? PromptConfidence.high
             : PromptConfidence.medium,
         score: score,
+        sampleSize: valid.length,
       ),
     );
   }
@@ -224,6 +226,7 @@ class ReflectivePromptEngine {
         'days.',
     pattern: PromptPattern.steady,
     source: PromptSource.pattern,
+    sampleSize: n,
   );
 
   /// Highest score first; ties go to the most recently used tag, then
