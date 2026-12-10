@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers/core_providers.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../reminders/application/reminder_providers.dart';
 import '../application/auth_providers.dart';
 
 /// First-run onboarding: three cards (privacy promise, non-diagnostic
@@ -50,6 +51,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       _error = null;
     });
     try {
+      if (_remindersOptIn) {
+        // Ask now, while the user is choosing; the app shell registers the
+        // device once permission is granted. Declining is fine.
+        try {
+          await ref.read(pushNotificationsProvider).requestPermission();
+        } catch (_) {}
+      }
       final timezone = await ref.read(timezoneSourceProvider).currentIana();
       await ref
           .read(profileRepositoryProvider)

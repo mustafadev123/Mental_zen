@@ -354,3 +354,76 @@ describe('saved resources and the resource catalog', () => {
     await assertFails(deleteDoc(doc(db('alice'), 'resources/box-breathing')));
   });
 });
+
+describe('reminder settings and log', () => {
+  const path = 'users/alice/settings/reminders';
+  const settings = (overrides = {}) => ({
+    enabled: true,
+    goal: 'check_in',
+    times: ['09:00', '20:00'],
+    days: [1, 2, 3, 4, 5],
+    quietStart: '22:00',
+    quietEnd: '07:00',
+    dailyCap: 2,
+    timezone: 'America/New_York',
+    updatedAt: serverTimestamp(),
+    ...overrides,
+  });
+
+  test('the owner can save valid settings, register a device and resume', async () => {
+    const alice = db('alice');
+    await assertSucceeds(setDoc(doc(alice, path), settings()));
+    await assertSucceeds(
+      setDoc(doc(alice, path), settings({ tokens: ['fcm-token'], resumedAt: serverTimestamp() })),
+    );
+    await assertSucceeds(getDoc(doc(alice, path)));
+    await assertFails(getDoc(doc(db('bob'), path)));
+    await assertFails(setDoc(doc(db('bob'), path), settings()));
+  });
+
+  test('schema: goal, times, days, quiet hours and the cap of 2', async () => {
+    const alice = db('alice');
+    await assertFails(setDoc(doc(alice, path), settings({ goal: 'streak' })));
+    await assertFails(setDoc(doc(alice, path), settings({ times: [] })));
+    await assertFails(setDoc(doc(alice, path), settings({ times: ['9:00'] })));
+    await assertFails(setDoc(doc(alice, path), settings({ times: ['09:00', '09:00'] })));
+    await assertFails(
+      setDoc(doc(alice, path), settings({ times: ['08:00', '12:00', '18:00'] })),
+    );
+    await assertFails(setDoc(doc(alice, path), settings({ days: [] })));
+    await assertFails(setDoc(doc(alice, path), settings({ days: [0, 8] })));
+    await assertFails(setDoc(doc(alice, path), settings({ quietEnd: '22:00' })));
+    await assertFails(setDoc(doc(alice, path), settings({ quietStart: '25:00' })));
+    await assertFails(setDoc(doc(alice, path), settings({ dailyCap: 3 })));
+    await assertFails(setDoc(doc(alice, path), settings({ dailyCap: 0 })));
+    await assertFails(setDoc(doc(alice, path), settings({ frequency: 'hourly' })));
+    await assertFails(
+      setDoc(doc(alice, path), settings({ tokens: ['1', '2', '3', '4', '5', '6'] })),
+    );
+    await assertFails(setDoc(doc(alice, path), settings({ updatedAt: Timestamp.fromMillis(0) })));
+    const { goal, ...missingGoal } = settings();
+    await assertFails(setDoc(doc(alice, path), missingGoal));
+  });
+
+  test('resumedAt must come from the server clock', async () => {
+    const alice = db('alice');
+    await assertFails(
+      setDoc(doc(alice, path), settings({ resumedAt: Timestamp.fromMillis(0) })),
+    );
+  });
+
+  test('the reminder log is read-only to clients', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'users/alice/reminderLog/2026-12-09_0900'), {
+        action: 'sent',
+      });
+    });
+    const alice = db('alice');
+    await assertSucceeds(getDoc(doc(alice, 'users/alice/reminderLog/2026-12-09_0900')));
+    await assertFails(getDoc(doc(db('bob'), 'users/alice/reminderLog/2026-12-09_0900')));
+    await assertFails(
+      updateDoc(doc(alice, 'users/alice/reminderLog/2026-12-09_0900'), { action: 'suppressed' }),
+    );
+    await assertFails(deleteDoc(doc(alice, 'users/alice/reminderLog/2026-12-09_0900')));
+  });
+});

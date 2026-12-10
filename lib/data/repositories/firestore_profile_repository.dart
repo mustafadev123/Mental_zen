@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../../domain/models/reminder_settings.dart';
 import '../../domain/models/user_profile.dart';
 import '../../domain/repositories/profile_repository.dart';
 
@@ -42,7 +43,10 @@ class FirestoreProfileRepository implements ProfileRepository {
         'aiConsent': const AiConsent().toMap(),
       })
       ..set(_doc(uid).collection('settings').doc('reminders'), {
-        'enabled': remindersOptIn,
+        ...ReminderSettings.defaults(
+          timezone: timezone,
+          enabled: remindersOptIn,
+        ).toMap(),
         'updatedAt': FieldValue.serverTimestamp(),
       });
     await batch.commit();

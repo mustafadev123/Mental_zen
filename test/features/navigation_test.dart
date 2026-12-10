@@ -8,6 +8,7 @@ import 'package:mental_zen/core/theme/app_theme.dart';
 import 'package:mental_zen/features/app_shell/app_shell.dart';
 import 'package:mental_zen/core/providers/repository_providers.dart';
 import 'package:mental_zen/features/auth/application/auth_providers.dart';
+import 'package:mental_zen/features/reminders/application/reminder_providers.dart';
 
 import '../support/fakes.dart';
 
@@ -20,6 +21,10 @@ Widget _app() {
       resourceRepositoryProvider.overrideWithValue(
         InMemoryResourceRepository(),
       ),
+      reminderRepositoryProvider.overrideWithValue(
+        InMemoryReminderRepository(),
+      ),
+      pushNotificationsProvider.overrideWithValue(FakePushNotifications()),
       timezoneSourceProvider.overrideWithValue(const FixedTimezone()),
     ],
     child: MaterialApp(
@@ -62,7 +67,7 @@ void main() {
 
     await tester.tap(find.text('Reminders'));
     await tester.pumpAndSettle();
-    expect(find.text('Reminders are off'), findsOneWidget);
+    expect(find.text('Why did I get this?'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
 

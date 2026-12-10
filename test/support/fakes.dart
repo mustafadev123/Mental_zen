@@ -3,15 +3,18 @@ import 'dart:async';
 import 'package:mental_zen/domain/models/journal_entry.dart';
 import 'package:mental_zen/domain/models/mood_check_in.dart';
 import 'package:mental_zen/domain/models/reflective_prompt.dart';
+import 'package:mental_zen/domain/models/reminder_settings.dart';
 import 'package:mental_zen/domain/models/user_profile.dart';
 import 'package:mental_zen/domain/models/wellness_resource.dart';
 import 'package:mental_zen/domain/repositories/insight_repository.dart';
 import 'package:mental_zen/domain/repositories/journal_repository.dart';
 import 'package:mental_zen/domain/repositories/mood_repository.dart';
 import 'package:mental_zen/domain/repositories/profile_repository.dart';
+import 'package:mental_zen/domain/repositories/reminder_repository.dart';
 import 'package:mental_zen/domain/repositories/resource_repository.dart';
 import 'package:mental_zen/domain/repositories/save_outcome.dart';
 import 'package:mental_zen/domain/services/clock.dart';
+import 'package:mental_zen/domain/services/push_notifications.dart';
 import 'package:mental_zen/domain/services/timezone_source.dart';
 
 class FixedClock implements Clock {
@@ -342,4 +345,123 @@ class InMemoryResourceRepository implements ResourceRepository {
 
   @override
   Future<SaveOutcome> clearSaved() => _write(saved.clear);
+}
+
+class InMemoryReminderRepository implements ReminderRepository {
+  InMemoryReminderRepository({this.settings, List<ReminderEvent>? log})
+    : log = log ?? [];
+
+  ReminderSettings? settings;
+  final List<ReminderEvent> log;
+  final _changes = StreamController<void>.broadcast();
+  final List<ReminderSettings> saves = [];
+  DateTime? resumedAt;
+  bool failNext = false;
+
+  void _check() {
+    if (failNext) {
+      failNext = false;
+      throw Exception('write failed');
+    }
+  }
+
+  ReminderSettings _store(
+    ReminderSettings next, {
+    List<String>? tokens,
+    DateTime? resumed,
+  }) {
+    final stored = ReminderSettings.fromMap(
+      next.copyWith(timezone: 'America/New_York').toMap()
+        ..['tokens'] = tokens ?? settings?.tokens ?? const <String>[],
+      fallbackTimezone: 'America/New_York',
+      resumedAt: resumed ?? settings?.resumedAt,
+    );
+    settings = stored;
+    _changes.add(null);
+    return stored;
+  }
+
+  /// Simulates the scheduler writing a log event.
+  void addEvent(ReminderEvent event) {
+    log.insert(0, event);
+    _changes.add(null);
+  }
+
+  @override
+  Stream<ReminderSettings?> watchSettings() async* {
+    yield settings;
+    await for (final _ in _changes.stream) {
+      yield settings;
+    }
+  }
+
+  @override
+  Stream<List<ReminderEvent>> watchLog({int limit = 30}) async* {
+    yield List.of(log.take(limit));
+    await for (final _ in _changes.stream) {
+      yield List.of(log.take(limit));
+    }
+  }
+
+  @override
+  Future<SaveOutcome> save(ReminderSettings next) async {
+    _check();
+    saves.add(_store(next));
+    return SaveOutcome.synced;
+  }
+
+  @override
+  Future<SaveOutcome> resume(ReminderSettings next) async {
+    _check();
+    resumedAt = DateTime.now();
+    _store(next, resumed: resumedAt);
+    return SaveOutcome.synced;
+  }
+
+  @override
+  Future<SaveOutcome> addToken(ReminderSettings next, String token) async {
+    _check();
+    _store(next, tokens: [...?settings?.tokens, token]);
+    return SaveOutcome.synced;
+  }
+}
+
+class FakePushNotifications implements PushNotifications {
+  FakePushNotifications({
+    this.current = NotificationPermission.notDetermined,
+    this.answer = NotificationPermission.granted,
+    this.deviceToken = 'device-token',
+  });
+
+  NotificationPermission current;
+
+  /// What the user picks when asked.
+  NotificationPermission answer;
+  String? deviceToken;
+  int requests = 0;
+  int settingsOpened = 0;
+  final refreshes = StreamController<String>.broadcast();
+  final messages = StreamController<String>.broadcast();
+
+  @override
+  Future<NotificationPermission> permission() async => current;
+
+  @override
+  Future<NotificationPermission> requestPermission() async {
+    requests++;
+    if (current == NotificationPermission.notDetermined) current = answer;
+    return current;
+  }
+
+  @override
+  Future<String?> token() async => deviceToken;
+
+  @override
+  Stream<String> get onTokenRefresh => refreshes.stream;
+
+  @override
+  Stream<String> get onForegroundMessage => messages.stream;
+
+  @override
+  Future<void> openSettings() async => settingsOpened++;
 }

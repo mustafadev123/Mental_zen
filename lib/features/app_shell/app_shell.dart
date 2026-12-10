@@ -5,6 +5,7 @@ import '../insights/presentation/insights_screen.dart';
 import '../journal/presentation/journal_list_screen.dart';
 import '../resources/presentation/resources_screen.dart';
 import '../today/presentation/today_screen.dart';
+import '../reminders/presentation/reminder_device_sync.dart';
 
 /// Bottom navigation for Today, Journal, Insights and Resources. Settings,
 /// Reminders and Privacy open from the profile button. On wide or landscape
@@ -60,28 +61,30 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: Row(
-          children: [
-            if (useRail)
-              NavigationRail(
-                selectedIndex: _selectedIndex,
-                onDestinationSelected: _select,
-                labelType: NavigationRailLabelType.all,
-                destinations: [
-                  for (final tab in _tabs)
-                    NavigationRailDestination(
-                      icon: Icon(tab.icon),
-                      selectedIcon: Icon(tab.selectedIcon),
-                      label: Text(tab.label),
-                    ),
-                ],
+      body: ReminderDeviceSync(
+        child: SafeArea(
+          child: Row(
+            children: [
+              if (useRail)
+                NavigationRail(
+                  selectedIndex: _selectedIndex,
+                  onDestinationSelected: _select,
+                  labelType: NavigationRailLabelType.all,
+                  destinations: [
+                    for (final tab in _tabs)
+                      NavigationRailDestination(
+                        icon: Icon(tab.icon),
+                        selectedIcon: Icon(tab.selectedIcon),
+                        label: Text(tab.label),
+                      ),
+                  ],
+                ),
+              Expanded(
+                // IndexedStack keeps each tab's scroll position and state.
+                child: IndexedStack(index: _selectedIndex, children: _screens),
               ),
-            Expanded(
-              // IndexedStack keeps each tab's scroll position and state.
-              child: IndexedStack(index: _selectedIndex, children: _screens),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: useRail

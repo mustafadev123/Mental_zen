@@ -13,6 +13,9 @@ import 'package:mental_zen/domain/repositories/profile_repository.dart';
 import 'package:mental_zen/domain/services/timezone_source.dart';
 import 'package:mental_zen/features/auth/application/auth_providers.dart';
 import 'package:mental_zen/features/auth/presentation/auth_gate.dart';
+import 'package:mental_zen/features/reminders/application/reminder_providers.dart';
+
+import '../../support/fakes.dart';
 
 class _FakeUser implements User {
   @override
@@ -91,6 +94,7 @@ Widget _gate({
   required User? user,
   required AuthRepository auth,
   ProfileRepository? profiles,
+  FakePushNotifications? push,
 }) {
   return ProviderScope(
     overrides: [
@@ -98,6 +102,9 @@ Widget _gate({
       authStateProvider.overrideWith((ref) => Stream.value(user)),
       authRepositoryProvider.overrideWithValue(auth),
       timezoneSourceProvider.overrideWithValue(_FixedTimezone()),
+      pushNotificationsProvider.overrideWithValue(
+        push ?? FakePushNotifications(),
+      ),
       if (profiles != null)
         profileRepositoryProvider.overrideWithValue(profiles),
     ],
@@ -175,8 +182,14 @@ void main() {
     tester,
   ) async {
     final profiles = _FakeProfileRepository();
+    final push = FakePushNotifications();
     await tester.pumpWidget(
-      _gate(user: _FakeUser(), auth: _FakeAuthRepository(), profiles: profiles),
+      _gate(
+        user: _FakeUser(),
+        auth: _FakeAuthRepository(),
+        profiles: profiles,
+        push: push,
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -198,6 +211,7 @@ void main() {
       'timezone': 'America/New_York',
       'reminders': true,
     });
+    expect(push.requests, 1);
     expect(find.text('Private app'), findsOneWidget);
   });
 
