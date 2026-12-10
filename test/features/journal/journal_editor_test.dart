@@ -10,7 +10,6 @@ import 'package:mental_zen/domain/models/journal_entry.dart';
 import 'package:mental_zen/domain/repositories/save_outcome.dart';
 import 'package:mental_zen/features/auth/application/auth_providers.dart';
 import 'package:mental_zen/features/journal/presentation/journal_list_screen.dart';
-import 'package:mental_zen/features/today/presentation/today_screen.dart';
 
 import '../../support/fakes.dart';
 
@@ -147,39 +146,6 @@ void main() {
       expect(saved.version, 2);
       expect(saved.body, 'Second draft');
       expect(saved.localDate, '2026-12-08', reason: 'keeps its original day');
-    });
-  });
-
-  group('today check-in', () {
-    testWidgets('offline check-in says it will sync', (tester) async {
-      final moods = InMemoryMoodRepository()..outcome = SaveOutcome.pendingSync;
-      await tester.pumpWidget(_app(home: const TodayScreen(), moods: moods));
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('Save check-in'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Saved offline · will sync'), findsOneWidget);
-      final saved = moods.days['2026-12-09']!;
-      expect(saved.timezone, 'America/New_York');
-    });
-
-    testWidgets('a failed check-in keeps the selection and offers Retry', (
-      tester,
-    ) async {
-      final moods = InMemoryMoodRepository()..failNext = true;
-      await tester.pumpWidget(_app(home: const TodayScreen(), moods: moods));
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('5'));
-      await tester.pump();
-      await tester.tap(find.text('Save check-in'));
-      await tester.pumpAndSettle();
-
-      expect(find.textContaining('Your selection is kept'), findsOneWidget);
-      await tester.tap(find.text('Retry'));
-      await tester.pumpAndSettle();
-      expect(moods.days['2026-12-09']!.score, 5);
     });
   });
 }

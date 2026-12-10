@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers/core_providers.dart';
@@ -7,187 +8,261 @@ import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/responsive_page.dart';
 import '../../../domain/models/mood_check_in.dart';
-import '../../../domain/repositories/save_outcome.dart';
-import '../../../domain/services/mood_validator.dart';
-import '../../auth/application/auth_providers.dart';
+import '../../../domain/models/mood_scale.dart';
+import '../../mood/presentation/mood_check_in_sheet.dart';
+import '../../mood/presentation/mood_style.dart';
 import '../../resources/presentation/crisis_support_card.dart';
 
-/// Screen 2: Today. Start screen after sign-in.
-class TodayScreen extends ConsumerStatefulWidget {
+/// Screen 2: Today. Start screen after sign-in: greeting, the daily mood
+/// check-in card and a crisis-support shortcut.
+class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
   @override
-  ConsumerState<TodayScreen> createState() => _TodayScreenState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now = ref.watch(clockProvider).now();
+    final name = ref.watch(authStateProvider).value?.displayName?.trim();
+    final firstName = (name == null || name.isEmpty)
+        ? null
+        : name.split(RegExp(r'\s+')).first;
+    final textTheme = Theme.of(context).textTheme;
 
-class _TodayScreenState extends ConsumerState<TodayScreen> {
-  int _score = 3;
-  final _noteController = TextEditingController();
-  final _tags = <String>{};
-  final _tagOptions = const ['sleep', 'work', 'family', 'exercise', 'studies'];
-  String? _message;
-  bool _isError = false;
-  bool _saving = false;
-  bool _seeded = false;
-
-  @override
-  void dispose() {
-    _noteController.dispose();
-    super.dispose();
-  }
-
-  void _seed(MoodCheckIn? saved) {
-    if (_seeded) return;
-    _seeded = true;
-    if (saved == null) return;
-    _score = saved.score;
-    _noteController.text = saved.note ?? '';
-    _tags
-      ..clear()
-      ..addAll(saved.tags);
-  }
-
-  Future<void> _save() async {
-    final now = ref.read(clockProvider).now();
-    final note = _noteController.text.trim();
-    final checkIn = MoodCheckIn(
-      score: _score,
-      localDate: ref.read(todayIdProvider),
-      utcTimestamp: now.toUtc(),
-      timezone: await ref.read(timezoneSourceProvider).currentIana(),
-      tags: _tags.toList(),
-      note: note.isEmpty ? null : note,
-    );
-    final error = MoodValidator.validate(checkIn, today: now);
-    if (error != null) {
-      setState(() {
-        _message = error;
-        _isError = true;
-      });
-      return;
-    }
-    setState(() {
-      _saving = true;
-      _message = null;
-    });
-    try {
-      final outcome = await ref.read(moodRepositoryProvider).save(checkIn);
-      if (!mounted) return;
-      setState(() {
-        _isError = false;
-        _message = outcome == SaveOutcome.synced
-            ? 'Checked in for today.'
-            : 'Saved offline · will sync';
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _isError = true;
-        _message = 'Couldn\'t save your check-in. Your selection is kept.';
-      });
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final today = ref.watch(todayCheckInProvider);
-    return today.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, _) => Center(
-        child: FilledButton(
-          onPressed: () => ref.invalidate(todayCheckInProvider),
-          child: const Text('Retry loading'),
-        ),
-      ),
-      data: (saved) {
-        _seed(saved);
-        return _buildForm(context);
-      },
-    );
-  }
-
-  Widget _buildForm(BuildContext context) {
     return ResponsivePage(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            'How are you feeling today?',
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: List.generate(5, (index) {
-              final score = index + 1;
-              return ChoiceChip(
-                selected: _score == score,
-                label: Text('$score'),
-                onSelected: (_) => setState(() => _score = score),
-              );
-            }),
-          ),
-          const SizedBox(height: 20),
-          Text('Tags', style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final tag in _tagOptions)
-                FilterChip(
-                  label: Text(tag),
-                  selected: _tags.contains(tag),
-                  onSelected: (selected) {
-                    setState(() {
-                      if (selected) {
-                        if (_tags.length < 5) _tags.add(tag);
-                      } else {
-                        _tags.remove(tag);
-                      }
-                    });
-                  },
-                ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          TextField(
-            controller: _noteController,
-            maxLength: MoodValidator.maxNoteLength,
-            maxLines: 4,
-            decoration: const InputDecoration(
-              labelText: 'Optional private note',
-              alignLabelWithHint: true,
-            ),
-          ),
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: _saving ? null : _save,
+          Semantics(
+            header: true,
             child: Text(
-              _isError && _message != null ? 'Retry' : 'Save check-in',
+              firstName == null
+                  ? _greeting(now)
+                  : '${_greeting(now)}, $firstName',
+              style: textTheme.headlineSmall,
             ),
           ),
-          if (_message != null) ...[
-            const SizedBox(height: 12),
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                _message!,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: _isError ? AppTheme.error : AppTheme.mint,
-                ),
-              ),
+          const SizedBox(height: 4),
+          Text(
+            DateFormat('EEEE, MMMM d').format(now),
+            style: textTheme.bodyMedium?.copyWith(
+              color: AppTheme.secondaryText,
             ),
-          ],
+          ),
+          const SizedBox(height: 20),
+          const MoodCheckInCard(),
           const SizedBox(height: 20),
           CrisisSupportCard(
             onOpen: () => Navigator.of(context).pushNamed(AppRoutes.crisis),
           ),
         ],
       ),
+    );
+  }
+
+  static String _greeting(DateTime now) {
+    if (now.hour >= 5 && now.hour < 12) return 'Good morning';
+    if (now.hour >= 12 && now.hour < 17) return 'Good afternoon';
+    return 'Good evening';
+  }
+}
+
+/// The Today mood card: tap a mood to open the check-in sheet, or edit the
+/// day's existing check-in.
+class MoodCheckInCard extends ConsumerWidget {
+  const MoodCheckInCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todayCheckInProvider);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+
+    final Widget body = today.when(
+      skipLoadingOnReload: true,
+      loading: () => const _Loading(key: ValueKey('loading')),
+      error: (_, _) => _LoadError(
+        key: const ValueKey('error'),
+        onRetry: () => ref.invalidate(todayCheckInProvider),
+      ),
+      data: (saved) => saved == null
+          ? _NotCheckedIn(
+              key: const ValueKey('empty'),
+              onMood: (score) =>
+                  showMoodCheckInSheet(context, initialScore: score),
+            )
+          : _CheckedIn(
+              key: const ValueKey('checked-in'),
+              checkIn: saved,
+              onEdit: () => showMoodCheckInSheet(context, existing: saved),
+            ),
+    );
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        // Reduced motion: no transition at all. (AnimatedSize must not be
+        // given a zero duration, so it is left out instead.)
+        child: reduceMotion
+            ? body
+            : AnimatedSize(
+                duration: const Duration(milliseconds: 250),
+                curve: Curves.easeOutCubic,
+                alignment: Alignment.topCenter,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  child: body,
+                ),
+              ),
+      ),
+    );
+  }
+}
+
+class _Loading extends StatelessWidget {
+  const _Loading({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: 24),
+      child: Column(
+        children: [
+          CircularProgressIndicator(),
+          SizedBox(height: 12),
+          Text('Loading today\'s check-in…'),
+        ],
+      ),
+    );
+  }
+}
+
+class _LoadError extends StatelessWidget {
+  const _LoadError({super.key, required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text('Couldn\'t load today\'s check-in.'),
+        const SizedBox(height: 12),
+        OutlinedButton(onPressed: onRetry, child: const Text('Retry loading')),
+      ],
+    );
+  }
+}
+
+class _NotCheckedIn extends StatelessWidget {
+  const _NotCheckedIn({super.key, required this.onMood});
+
+  final ValueChanged<int> onMood;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('How are you feeling today?', style: textTheme.titleLarge),
+        const SizedBox(height: 4),
+        Text(
+          'Check in to start your streak',
+          style: textTheme.bodyMedium?.copyWith(color: AppTheme.secondaryText),
+        ),
+        const SizedBox(height: 16),
+        MoodScaleRow(selected: null, onSelected: onMood, compact: true),
+      ],
+    );
+  }
+}
+
+class _CheckedIn extends StatelessWidget {
+  const _CheckedIn({super.key, required this.checkIn, required this.onEdit});
+
+  final MoodCheckIn checkIn;
+  final VoidCallback onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final color = MoodStyle.color(checkIn.score);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          label:
+              'Today\'s check-in: ${MoodScale.semantics(checkIn.score)}'
+              '${checkIn.syncPending ? '. Saved offline, will sync' : ''}',
+          excludeSemantics: true,
+          child: Row(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: color.withValues(alpha: 0.18),
+                ),
+                child: Icon(MoodStyle.icon(checkIn.score), color: color),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Feeling ${MoodScale.label(checkIn.score).toLowerCase()}',
+                      style: textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 2),
+                    Row(
+                      children: [
+                        Icon(
+                          checkIn.syncPending
+                              ? Icons.cloud_upload_outlined
+                              : Icons.check_circle_outline_rounded,
+                          size: 16,
+                          color: checkIn.syncPending
+                              ? AppTheme.warning
+                              : AppTheme.mint,
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            checkIn.syncPending
+                                ? 'Saved offline · will sync'
+                                : 'Checked in today',
+                            style: textTheme.bodySmall?.copyWith(
+                              color: AppTheme.secondaryText,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (checkIn.tags.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final tag in checkIn.tags)
+                Chip(label: Text(tag), visualDensity: VisualDensity.compact),
+            ],
+          ),
+        ],
+        const SizedBox(height: 14),
+        OutlinedButton.icon(
+          onPressed: onEdit,
+          icon: const Icon(Icons.edit_outlined, size: 18),
+          label: const Text('Edit check-in'),
+        ),
+      ],
     );
   }
 }
