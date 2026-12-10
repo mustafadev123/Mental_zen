@@ -1,7 +1,8 @@
 // Firebase client configuration for project mental-zen-desihackers.
 // Equivalent to the file `flutterfire configure` generates. These values
 // identify the Firebase project; they are not secrets. Access to data is
-// enforced by firestore.rules and storage.rules.
+// enforced by firestore.rules. Cloud Storage is not used: export is built
+// on the device and shared through the system share sheet.
 // ignore_for_file: type=lint
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'

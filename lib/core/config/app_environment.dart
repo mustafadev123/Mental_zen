@@ -28,6 +28,5 @@ abstract final class AppEnvironment {
 
   static const int authEmulatorPort = 9099;
   static const int firestoreEmulatorPort = 18080;
-  static const int storageEmulatorPort = 9199;
   static const int functionsEmulatorPort = 5001;
 }
