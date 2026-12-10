@@ -1,0 +1,101 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mental_zen/core/providers/core_providers.dart';
+import 'package:mental_zen/core/routing/app_routes.dart';
+import 'package:mental_zen/core/theme/app_theme.dart';
+import 'package:mental_zen/features/app_shell/app_shell.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+Widget _app() {
+  return ProviderScope(
+    overrides: [
+      authStateProvider.overrideWith((ref) => Stream<User?>.value(null)),
+    ],
+    child: MaterialApp(
+      theme: AppTheme.dark,
+      onGenerateRoute: AppRoutes.onGenerateRoute,
+      home: const MainNavigationShell(),
+    ),
+  );
+}
+
+void main() {
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
+  testWidgets('bottom navigation reaches all four tabs', (tester) async {
+    _setSize(tester, const Size(390, 844));
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NavigationBar), findsOneWidget);
+
+    await tester.tap(find.text('Journal'));
+    await tester.pumpAndSettle();
+    expect(find.text('Write your first entry.'), findsOneWidget);
+
+    await tester.tap(find.text('Insights').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Not enough data yet'), findsOneWidget);
+
+    await tester.tap(find.text('Resources').last);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Mental Zen is not a substitute for professional care.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('profile opens settings, reminders and privacy', (tester) async {
+    _setSize(tester, const Size(390, 844));
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Profile and settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Profile and settings'), findsOneWidget);
+
+    await tester.tap(find.text('Reminders'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reminders are off'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Privacy and data'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your data stays yours'), findsOneWidget);
+  });
+
+  testWidgets('crisis support is one tap from Today', (tester) async {
+    _setSize(tester, const Size(390, 844));
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Open').first);
+    await tester.tap(find.text('Open').first);
+    await tester.pumpAndSettle();
+    expect(find.text('988 Suicide & Crisis Lifeline'), findsOneWidget);
+  });
+
+  testWidgets('landscape uses a navigation rail', (tester) async {
+    _setSize(tester, const Size(844, 390));
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+}
+
+void _setSize(WidgetTester tester, Size size) {
+  tester.view
+    ..physicalSize = size
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}

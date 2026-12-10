@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
 import 'core/config/app_environment.dart';
+import 'core/routing/app_routes.dart';
 import 'features/app_shell/app_shell.dart';
 import 'features/auth/presentation/auth_gate.dart';
 import 'screens/welcome_screen.dart';
@@ -62,6 +63,7 @@ class MentalZenApp extends StatelessWidget {
       themeMode: ThemeMode.dark,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
+      onGenerateRoute: AppRoutes.onGenerateRoute,
       home: WelcomeScreen(onContinue: _openApplication),
     );
   }
