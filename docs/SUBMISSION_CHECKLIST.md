@@ -14,8 +14,8 @@
 - [x] Analyzer B evaluation run (gpt-4o-mini, 2026-12-10)
 - [ ] Annotators A and B label `evaluation/wellness/annotations/` (Cohen's κ)
 - [ ] Raters fill in `evaluation/prompts/ratings_template.csv` and `evaluation/wellness/ratings_template.csv`
-- [ ] Deploy the Firestore rules to `mental-zen-desihackers`
-- [ ] Set up the Remote Config parameters in the console ([FIREBASE_SETUP.md](FIREBASE_SETUP.md))
+- [x] Deploy the Firestore rules to `mental-zen-desihackers` (2026-12-10)
+- [x] Set up the Remote Config parameters in the console ([FIREBASE_SETUP.md](FIREBASE_SETUP.md))
 - [ ] AI_DISCLOSURE.md, CONTRIBUTIONS.md and UX_EVALUATION.md filled in honestly
 - [ ] Demo video recorded ([DEMO_SCRIPT.md](DEMO_SCRIPT.md))
 - [ ] Final commit pushed, and CI green on GitHub

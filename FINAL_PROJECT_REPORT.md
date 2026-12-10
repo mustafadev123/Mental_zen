@@ -80,6 +80,5 @@ The labels follow the written rules, so these results show the engine matches it
 
 - [ ] Two annotators label the 150 entries (gives Cohen's κ).
 - [ ] Three raters fill in the blinded usefulness sheets for prompts and insights.
-- [ ] Redeploy the Firestore rules: `firebase deploy --only firestore:rules --project mental-zen-desihackers`.
 - [ ] Fill in [AI_DISCLOSURE.md](AI_DISCLOSURE.md), [CONTRIBUTIONS.md](CONTRIBUTIONS.md) and [docs/UX_EVALUATION.md](docs/UX_EVALUATION.md).
 - [ ] Record the demo ([docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)).
