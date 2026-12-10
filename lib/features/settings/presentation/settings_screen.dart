@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/widgets/responsive_page.dart';
+import '../../auth/application/auth_providers.dart';
 
 /// Profile and Settings, opened from the avatar on Today. Links to
 /// Reminders and Privacy and Data.
@@ -56,7 +57,7 @@ class SettingsScreen extends ConsumerWidget {
             if (user != null)
               OutlinedButton.icon(
                 onPressed: () async {
-                  await ref.read(firebaseAuthProvider).signOut();
+                  await ref.read(authRepositoryProvider).signOut();
                   if (context.mounted) {
                     Navigator.of(context).popUntil((route) => route.isFirst);
                   }

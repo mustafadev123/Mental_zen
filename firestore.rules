@@ -10,12 +10,19 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
+    // users/{uid}: createdAt, timezone, aiConsent {prompts, insights}.
     function isValidUserProfile() {
-      return request.resource.data.keys().hasOnly(['displayName', 'createdAt', 'updatedAt'])
-        && request.resource.data.createdAt is timestamp
-        && request.resource.data.updatedAt is timestamp
-        && (!request.resource.data.keys().hasAny(['displayName'])
-          || request.resource.data.displayName is string);
+      let d = request.resource.data;
+      return d.keys().hasOnly(['createdAt', 'updatedAt', 'timezone', 'aiConsent'])
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp
+        && d.timezone is string
+        && d.timezone.size() > 0
+        && d.timezone.size() <= 64
+        && d.aiConsent is map
+        && d.aiConsent.keys().hasOnly(['prompts', 'insights'])
+        && d.aiConsent.prompts is bool
+        && d.aiConsent.insights is bool;
     }
 
     function isValidMood() {
@@ -55,8 +62,10 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow read: if isOwner(uid);
-      allow create: if isOwner(uid) && isValidUserProfile();
-      allow update: if isOwner(uid) && isValidUserProfile();
+      allow create: if isOwner(uid) && isValidUserProfile()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(uid) && isValidUserProfile()
+        && request.resource.data.createdAt == resource.data.createdAt;
       allow delete: if false;
 
       match /entries/{entryId} {

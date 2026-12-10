@@ -11,7 +11,6 @@ import 'core/config/app_environment.dart';
 import 'core/routing/app_routes.dart';
 import 'features/app_shell/app_shell.dart';
 import 'features/auth/presentation/auth_gate.dart';
-import 'screens/welcome_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -64,15 +63,9 @@ class MentalZenApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       onGenerateRoute: AppRoutes.onGenerateRoute,
-      home: WelcomeScreen(onContinue: _openApplication),
-    );
-  }
-
-  void _openApplication() {
-    navigatorKey.currentState?.push(
-      MaterialPageRoute<void>(
-        builder: (context) => const AuthGate(child: MainNavigationShell()),
-      ),
+      // Navigation map: start at Sign In (or onboarding on first run), then
+      // Today. The gate swaps screens as the auth state changes.
+      home: const AuthGate(child: MainNavigationShell()),
     );
   }
 }

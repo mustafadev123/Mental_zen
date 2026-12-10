@@ -1,33 +1,40 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'login_screen.dart';
+import '../../../core/providers/core_providers.dart';
+import '../../../core/theme/app_theme.dart';
+import '../application/auth_providers.dart';
+import 'onboarding_screen.dart';
+import 'sign_in_screen.dart';
 
-class AuthGate extends StatelessWidget {
+/// Routes between Sign In, first-run onboarding and the app:
+/// signed out → Sign In; signed in without a profile → onboarding;
+/// otherwise → [child].
+class AuthGate extends ConsumerWidget {
   const AuthGate({super.key, required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    if (Firebase.apps.isEmpty) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(firebaseReadyProvider)) {
       return const FirebaseSetupScreen();
     }
 
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const LoadingScreen();
-        }
-        if (snapshot.hasError) {
-          return const AuthenticationErrorScreen();
-        }
-        if (snapshot.data == null) {
-          return const LoginScreen();
-        }
-        return child;
+    final auth = ref.watch(authStateProvider);
+    return auth.when(
+      loading: () => const LoadingScreen(),
+      error: (_, _) => const AuthenticationErrorScreen(),
+      data: (user) {
+        if (user == null) return const SignInScreen();
+        final profile = ref.watch(userProfileProvider);
+        return profile.when(
+          loading: () => const LoadingScreen(),
+          error: (_, _) => AuthenticationErrorScreen(
+            onRetry: () => ref.invalidate(userProfileProvider),
+          ),
+          data: (value) => value == null ? const OnboardingScreen() : child,
+        );
       },
     );
   }
@@ -54,7 +61,7 @@ class FirebaseSetupScreen extends StatelessWidget {
                     const Icon(
                       Icons.cloud_off_outlined,
                       size: 48,
-                      color: Color(0xFFA5B4FC),
+                      color: AppTheme.periwinkle,
                     ),
                     const SizedBox(height: 16),
                     Text(
@@ -64,16 +71,10 @@ class FirebaseSetupScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     const Text(
-                      'Mental Zen has not been given a real Firebase project '
+                      'Mental Zen has not been given a Firebase project '
                       'configuration. Private account screens remain protected '
                       'until FlutterFire configuration is completed.',
                       textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 20),
-                    FilledButton.icon(
-                      onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(Icons.arrow_back_rounded),
-                      label: const Text('Back'),
                     ),
                   ],
                 ),
@@ -93,52 +94,41 @@ class LoadingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.spa_rounded, size: 80, color: Color(0xFFA5B4FC)),
-            SizedBox(height: 24),
-            Text(
-              'Mental Zen',
-              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'Your private space for mental wellness.',
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 32),
-            CircularProgressIndicator(),
-          ],
-        ),
+        child: CircularProgressIndicator(semanticsLabel: 'Loading Mental Zen'),
       ),
     );
   }
 }
 
 class AuthenticationErrorScreen extends StatelessWidget {
-  const AuthenticationErrorScreen({super.key});
+  const AuthenticationErrorScreen({super.key, this.onRetry});
+
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: Center(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.error_outline, size: 64, color: Color(0xFFF87171)),
-              SizedBox(height: 16),
+              const Icon(Icons.error_outline, size: 56, color: AppTheme.error),
+              const SizedBox(height: 16),
               Text(
-                'Authentication unavailable',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                'Couldn\'t load your account',
+                style: Theme.of(context).textTheme.headlineSmall,
               ),
-              SizedBox(height: 12),
-              Text(
-                'Please check your connection and restart the application.',
+              const SizedBox(height: 12),
+              const Text(
+                'Check your connection and try again.',
                 textAlign: TextAlign.center,
               ),
+              if (onRetry != null) ...[
+                const SizedBox(height: 16),
+                FilledButton(onPressed: onRetry, child: const Text('Retry')),
+              ],
             ],
           ),
         ),
