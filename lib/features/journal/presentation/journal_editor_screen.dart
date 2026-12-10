@@ -372,10 +372,15 @@ class _JournalEditorScreenState extends ConsumerState<JournalEditorScreen> {
                 tooltip: 'More options',
                 onSelected: (value) => switch (value) {
                   'tags' => _editTags(),
+                  'crisis' => Navigator.of(context).pushNamed(AppRoutes.crisis),
                   _ => _delete(),
                 },
                 itemBuilder: (_) => [
                   const PopupMenuItem(value: 'tags', child: Text('Edit tags')),
+                  const PopupMenuItem(
+                    value: 'crisis',
+                    child: Text('Crisis support'),
+                  ),
                   PopupMenuItem(
                     value: 'delete',
                     child: Text(_id == null ? 'Discard' : 'Delete entry'),

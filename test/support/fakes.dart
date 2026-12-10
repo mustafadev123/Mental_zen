@@ -4,10 +4,12 @@ import 'package:mental_zen/domain/models/journal_entry.dart';
 import 'package:mental_zen/domain/models/mood_check_in.dart';
 import 'package:mental_zen/domain/models/reflective_prompt.dart';
 import 'package:mental_zen/domain/models/user_profile.dart';
+import 'package:mental_zen/domain/models/wellness_resource.dart';
 import 'package:mental_zen/domain/repositories/insight_repository.dart';
 import 'package:mental_zen/domain/repositories/journal_repository.dart';
 import 'package:mental_zen/domain/repositories/mood_repository.dart';
 import 'package:mental_zen/domain/repositories/profile_repository.dart';
+import 'package:mental_zen/domain/repositories/resource_repository.dart';
 import 'package:mental_zen/domain/repositories/save_outcome.dart';
 import 'package:mental_zen/domain/services/clock.dart';
 import 'package:mental_zen/domain/services/timezone_source.dart';
@@ -263,4 +265,81 @@ class InMemoryProfileRepository implements ProfileRepository {
     );
     _changes.add(null);
   }
+}
+
+class InMemoryResourceRepository implements ResourceRepository {
+  InMemoryResourceRepository([List<WellnessResource>? resources])
+    : resources = resources ?? sampleResources;
+
+  final List<WellnessResource> resources;
+  final Set<String> saved = {};
+  final _changes = StreamController<void>.broadcast();
+  bool failNext = false;
+  SaveOutcome outcome = SaveOutcome.synced;
+
+  static final sampleResources = [
+    const WellnessResource(
+      id: '988-lifeline',
+      title: '988 Suicide & Crisis Lifeline',
+      category: ResourceCategory.crisis,
+      summary: 'Call or text 988, any time.',
+      source: '988 Lifeline',
+      sourceUrl: 'https://988lifeline.org/',
+      steps: [],
+      isCrisis: true,
+    ),
+    const WellnessResource(
+      id: 'box-breathing',
+      title: 'Box breathing',
+      category: ResourceCategory.breathing,
+      summary: 'Breathe in, hold, out and hold for four counts each.',
+      source: 'Cleveland Clinic',
+      sourceUrl: 'https://health.clevelandclinic.org/box-breathing-benefits',
+      steps: ['Breathe in for 4.', 'Hold for 4.', 'Breathe out for 4.'],
+      isCrisis: false,
+    ),
+    const WellnessResource(
+      id: 'nhlbi-sleep-habits',
+      title: 'Healthy sleep habits',
+      category: ResourceCategory.sleep,
+      summary: 'Small routines that support better sleep.',
+      source: 'NHLBI',
+      sourceUrl: 'https://www.nhlbi.nih.gov/health/sleep/healthy-sleep-habits',
+      steps: [],
+      isCrisis: false,
+    ),
+  ];
+
+  @override
+  Stream<List<WellnessResource>> watchResources() =>
+      Stream.value(List.of(resources));
+
+  @override
+  Stream<Set<String>> watchSaved() async* {
+    yield Set.of(saved);
+    await for (final _ in _changes.stream) {
+      yield Set.of(saved);
+    }
+  }
+
+  Future<SaveOutcome> _write(void Function() change) async {
+    if (failNext) {
+      failNext = false;
+      throw Exception('write failed');
+    }
+    change();
+    _changes.add(null);
+    return outcome;
+  }
+
+  @override
+  Future<SaveOutcome> save(String resourceId) =>
+      _write(() => saved.add(resourceId));
+
+  @override
+  Future<SaveOutcome> unsave(String resourceId) =>
+      _write(() => saved.remove(resourceId));
+
+  @override
+  Future<SaveOutcome> clearSaved() => _write(saved.clear);
 }

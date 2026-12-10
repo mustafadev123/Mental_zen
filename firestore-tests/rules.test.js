@@ -312,3 +312,45 @@ describe('insights (prompt feedback)', () => {
     await assertSucceeds(deleteDoc(doc(alice, path)));
   });
 });
+
+describe('saved resources and the resource catalog', () => {
+  const path = 'users/alice/savedResources/box-breathing';
+
+  test('the owner can save, save again and remove a bookmark', async () => {
+    const alice = db('alice');
+    await assertSucceeds(setDoc(doc(alice, path), { savedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(doc(alice, path), { savedAt: serverTimestamp() }));
+    await assertSucceeds(getDoc(doc(alice, path)));
+    await assertSucceeds(deleteDoc(doc(alice, path)));
+  });
+
+  test('others cannot read or write bookmarks', async () => {
+    await assertSucceeds(setDoc(doc(db('alice'), path), { savedAt: serverTimestamp() }));
+    await assertFails(getDoc(doc(db('bob'), path)));
+    await assertFails(setDoc(doc(db('bob'), path), { savedAt: serverTimestamp() }));
+    await assertFails(deleteDoc(doc(db('bob'), path)));
+    await assertFails(getDoc(doc(db(null), path)));
+  });
+
+  test('a bookmark holds only a server savedAt and a plain id', async () => {
+    const alice = db('alice');
+    await assertFails(setDoc(doc(alice, path), { savedAt: Timestamp.fromMillis(0) }));
+    await assertFails(
+      setDoc(doc(alice, path), { savedAt: serverTimestamp(), note: 'private' }),
+    );
+    await assertFails(setDoc(doc(alice, path), {}));
+    await assertFails(
+      setDoc(doc(alice, 'users/alice/savedResources/Bad_Id!'), { savedAt: serverTimestamp() }),
+    );
+  });
+
+  test('resources are readable when signed in and never writable', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'resources/box-breathing'), { title: 'Box breathing' });
+    });
+    await assertSucceeds(getDoc(doc(db('alice'), 'resources/box-breathing')));
+    await assertFails(getDoc(doc(db(null), 'resources/box-breathing')));
+    await assertFails(setDoc(doc(db('alice'), 'resources/new'), { title: 'Mine' }));
+    await assertFails(deleteDoc(doc(db('alice'), 'resources/box-breathing')));
+  });
+});

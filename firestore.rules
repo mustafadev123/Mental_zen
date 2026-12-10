@@ -183,9 +183,13 @@ service cloud.firestore {
       }
 
       match /savedResources/{resourceId} {
-        allow read: if isOwner(uid);
-        allow create, delete: if isOwner(uid);
-        allow update: if false;
+        // A bookmark only: {savedAt} stamped by the server. Saving again is
+        // the same write, so create and update share one shape.
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && resourceId.matches('^[a-z0-9-]{1,64}$')
+          && request.resource.data.keys().hasOnly(['savedAt'])
+          && request.resource.data.savedAt == request.time;
       }
     }
 

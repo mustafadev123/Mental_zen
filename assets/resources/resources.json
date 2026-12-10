@@ -1,0 +1,138 @@
+[
+  {
+    "id": "box-breathing",
+    "title": "Box breathing",
+    "category": "breathing",
+    "summary": "A four-count breathing pattern you can use anywhere to slow down when you feel tense.",
+    "steps": [
+      "Breathe all the way out.",
+      "Breathe in through your nose for a count of 4.",
+      "Hold your breath for a count of 4.",
+      "Breathe out for a count of 4.",
+      "Hold for a count of 4, then repeat for 3 to 4 rounds."
+    ],
+    "source": "Cleveland Clinic",
+    "sourceUrl": "https://health.clevelandclinic.org/box-breathing-benefits",
+    "isCrisis": false
+  },
+  {
+    "id": "nhs-breathing",
+    "title": "Breathing exercise for stress",
+    "category": "breathing",
+    "summary": "Slow, regular belly breathing that you can practise for a few minutes a day.",
+    "steps": [
+      "Get comfortable, sitting or lying down.",
+      "Breathe in gently through your nose, letting the breath fill your belly without forcing it.",
+      "Breathe out through your mouth.",
+      "If it helps, count steadily from 1 to 5 as you breathe in and again as you breathe out.",
+      "Keep going for at least 5 minutes."
+    ],
+    "source": "NHS",
+    "sourceUrl": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
+    "isCrisis": false
+  },
+  {
+    "id": "grounding-54321",
+    "title": "5-4-3-2-1 grounding",
+    "category": "grounding",
+    "summary": "Use your senses to bring your attention back to the present moment.",
+    "steps": [
+      "Take a few slow, deep breaths.",
+      "Name 5 things you can see.",
+      "Name 4 things you can touch.",
+      "Name 3 things you can hear.",
+      "Name 2 things you can smell.",
+      "Name 1 thing you can taste."
+    ],
+    "source": "University of Rochester Medical Center",
+    "sourceUrl": "https://www.urmc.rochester.edu/behavioral-health-partners/bhp-blog/april-2018/5-4-3-2-1-coping-technique-for-anxiety",
+    "isCrisis": false
+  },
+  {
+    "id": "nhlbi-sleep-habits",
+    "title": "Healthy sleep habits",
+    "category": "sleep",
+    "summary": "Simple routines that make it easier to get enough sleep.",
+    "steps": [
+      "Go to bed and wake up at the same time every day, within about an hour on weekends.",
+      "Spend the hour before bed on quiet activities, away from bright screens.",
+      "Avoid heavy meals and alcohol a few hours before bed, and caffeine later in the day.",
+      "Get outside and be active during the day.",
+      "Keep your bedroom quiet, cool and dark."
+    ],
+    "source": "National Heart, Lung, and Blood Institute (NIH)",
+    "sourceUrl": "https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits",
+    "isCrisis": false
+  },
+  {
+    "id": "nhlbi-how-much-sleep",
+    "title": "How much sleep is enough?",
+    "category": "sleep",
+    "summary": "Most adults need 7 to 9 hours of sleep a night; teens need 8 to 10.",
+    "steps": [],
+    "source": "National Heart, Lung, and Blood Institute (NIH)",
+    "sourceUrl": "https://www.nhlbi.nih.gov/health/sleep/how-much-sleep",
+    "isCrisis": false
+  },
+  {
+    "id": "nimh-caring",
+    "title": "Caring for your mental health",
+    "category": "stress",
+    "summary": "Everyday self-care: moving your body, keeping a sleep routine, relaxing and staying connected.",
+    "steps": [
+      "Get regular exercise; even short walks add up.",
+      "Keep a consistent sleep schedule.",
+      "Try a relaxation or breathing activity.",
+      "Stay connected with people who support you."
+    ],
+    "source": "National Institute of Mental Health",
+    "sourceUrl": "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health",
+    "isCrisis": false
+  },
+  {
+    "id": "nimh-stress",
+    "title": "I'm so stressed out!",
+    "category": "stress",
+    "summary": "How stress differs from anxiety, and ways to cope, from keeping a journal to reaching out.",
+    "steps": [
+      "Keep a journal.",
+      "Try a relaxation or mindfulness activity.",
+      "Exercise, eat regular meals and keep a sleep routine.",
+      "Notice and challenge unhelpful thoughts.",
+      "Reach out to friends or family who support you."
+    ],
+    "source": "National Institute of Mental Health",
+    "sourceUrl": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet",
+    "isCrisis": false
+  },
+  {
+    "id": "988-lifeline",
+    "title": "988 Suicide & Crisis Lifeline",
+    "category": "crisis",
+    "summary": "Call or text 988, or chat online. Free, confidential and available 24/7 in the US.",
+    "steps": [],
+    "source": "988 Suicide & Crisis Lifeline",
+    "sourceUrl": "https://988lifeline.org/",
+    "isCrisis": true
+  },
+  {
+    "id": "crisis-text-line",
+    "title": "Crisis Text Line",
+    "category": "crisis",
+    "summary": "Text HOME to 741741 to reach a trained crisis counselor, 24/7, free and confidential (US).",
+    "steps": [],
+    "source": "Crisis Text Line",
+    "sourceUrl": "https://www.crisistextline.org/",
+    "isCrisis": true
+  },
+  {
+    "id": "find-a-helpline",
+    "title": "Find a helpline outside the US",
+    "category": "crisis",
+    "summary": "Free, confidential helplines by phone, text or chat in more than 175 countries.",
+    "steps": [],
+    "source": "Find A Helpline",
+    "sourceUrl": "https://findahelpline.com/",
+    "isCrisis": true
+  }
+]

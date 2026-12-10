@@ -17,6 +17,9 @@ Widget _app() {
       authStateProvider.overrideWith((ref) => Stream<User?>.value(null)),
       moodRepositoryProvider.overrideWithValue(InMemoryMoodRepository()),
       journalRepositoryProvider.overrideWithValue(InMemoryJournalRepository()),
+      resourceRepositoryProvider.overrideWithValue(
+        InMemoryResourceRepository(),
+      ),
       timezoneSourceProvider.overrideWithValue(const FixedTimezone()),
     ],
     child: MaterialApp(
@@ -45,10 +48,7 @@ void main() {
 
     await tester.tap(find.text('Resources').last);
     await tester.pumpAndSettle();
-    expect(
-      find.text('Mental Zen is not a substitute for professional care.'),
-      findsOneWidget,
-    );
+    expect(find.text('Browse'), findsOneWidget);
   });
 
   testWidgets('profile opens settings, reminders and privacy', (tester) async {

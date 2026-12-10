@@ -1,13 +1,18 @@
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/repositories/firestore_insight_repository.dart';
 import '../../data/repositories/firestore_journal_repository.dart';
 import '../../data/repositories/firestore_mood_repository.dart';
+import '../../data/repositories/firestore_resource_repository.dart';
+import '../../data/services/bundled_resources.dart';
 import '../../domain/models/journal_entry.dart';
 import '../../domain/models/mood_check_in.dart';
+import '../../domain/models/wellness_resource.dart';
 import '../../domain/repositories/insight_repository.dart';
 import '../../domain/repositories/journal_repository.dart';
 import '../../domain/repositories/mood_repository.dart';
+import '../../domain/repositories/resource_repository.dart';
 import '../../domain/services/mood_validator.dart';
 import '../../domain/services/text_cipher.dart';
 import '../security/journal_encryption.dart';
@@ -101,3 +106,21 @@ final recentCheckInsProvider = StreamProvider<List<MoodCheckIn>>((ref) {
       .watch(moodRepositoryProvider)
       .watchRange(from, ref.watch(todayIdProvider));
 });
+
+final resourceRepositoryProvider = Provider<ResourceRepository>(
+  (ref) => FirestoreResourceRepository(
+    ref.watch(firestoreProvider),
+    () => BundledResources.load(rootBundle),
+    uid: _requireUid(ref),
+  ),
+);
+
+/// All resources, bundled copy first, then collection updates.
+final resourcesProvider = StreamProvider<List<WellnessResource>>(
+  (ref) => ref.watch(resourceRepositoryProvider).watchResources(),
+);
+
+/// Ids of saved resources.
+final savedResourceIdsProvider = StreamProvider<Set<String>>(
+  (ref) => ref.watch(resourceRepositoryProvider).watchSaved(),
+);
