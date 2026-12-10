@@ -15,6 +15,7 @@ import '../../mood/presentation/mood_style.dart';
 import '../../today/application/prompt_providers.dart';
 import 'insight_card.dart';
 import 'mood_chart.dart';
+import 'wellness_section.dart';
 
 /// Screen 5: Insights. Week/Month toggle, a mood chart with gaps, mood by
 /// tag with sample counts, and pattern insights. A trend is shown only with
@@ -137,6 +138,8 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
                 ],
                 const SizedBox(height: 24),
                 const _PatternsSection(),
+                const SizedBox(height: 28),
+                const WellnessInsightsSection(),
               ];
             },
           ),

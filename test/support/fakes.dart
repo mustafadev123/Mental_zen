@@ -227,6 +227,21 @@ class InMemoryInsightRepository implements InsightRepository {
     _changes.add(null);
     return SaveOutcome.synced;
   }
+
+  int deleteAllCalls = 0;
+
+  @override
+  Future<int> deleteAll() async {
+    if (failNext) {
+      failNext = false;
+      throw Exception('delete failed');
+    }
+    deleteAllCalls++;
+    final removed = feedback.values.fold<int>(0, (n, m) => n + m.length);
+    feedback.clear();
+    _changes.add(null);
+    return removed;
+  }
 }
 
 class InMemoryProfileRepository implements ProfileRepository {

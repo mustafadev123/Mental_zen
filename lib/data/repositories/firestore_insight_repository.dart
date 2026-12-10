@@ -82,4 +82,20 @@ class FirestoreInsightRepository implements InsightRepository {
       }
     }
   }
+
+  @override
+  Future<int> deleteAll() async {
+    var removed = 0;
+    // Batches hold at most 500 writes.
+    while (true) {
+      final page = await _insights.limit(400).get();
+      if (page.docs.isEmpty) return removed;
+      final batch = _db.batch();
+      for (final doc in page.docs) {
+        batch.delete(doc.reference);
+      }
+      await batch.commit();
+      removed += page.docs.length;
+    }
+  }
 }

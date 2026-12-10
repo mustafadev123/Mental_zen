@@ -3,8 +3,11 @@ import {getAuth} from "firebase-admin/auth";
 import {getFirestore} from "firebase-admin/firestore";
 import {getMessaging} from "firebase-admin/messaging";
 import {onCall, HttpsError} from "firebase-functions/v2/https";
+import {defineSecret} from "firebase-functions/params";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 
+import {analyzeWellness, Consent} from "./insights/analyze";
+import {openAiModel} from "./insights/model";
 import {notificationFor, RUN_INTERVAL_MINUTES} from "./reminders/policy";
 import {ReminderSender, runReminders} from "./reminders/runner";
 
@@ -59,4 +62,41 @@ export const sendReminders = onSchedule(
     const summary = await runReminders(getFirestore(), new Date(), fcmSender);
     console.log("reminders: run complete", summary);
   },
+);
+
+/** OpenAI key: Secret Manager when deployed, .secret.local in the emulator. */
+const openAiKey = defineSecret("OPENAI_API_KEY");
+
+/**
+ * Analyzer B of Wellness Insights. Receives text already redacted on the
+ * device, checks consent and crisis language, calls the model with a strict
+ * schema and filters every card. Kill switch: INSIGHTS_MODEL_ENABLED=false
+ * in functions/.env; the model name is OPENAI_MODEL.
+ */
+export const analyzeWellnessEntries = onCall(
+  {secrets: [openAiKey], timeoutSeconds: 60},
+  (request) => analyzeWellness(
+    {
+      async consent(uid) {
+        const profile = await getFirestore().doc(`users/${uid}`).get();
+        const ai = profile.get("aiConsent") as Partial<Consent> | undefined;
+        if (!profile.exists || !ai) return null;
+        return {
+          insights: ai.insights === true,
+          insightsModel: ai.insightsModel === true,
+          insightsPaused: ai.insightsPaused === true,
+        };
+      },
+      model() {
+        const key = openAiKey.value();
+        const model = process.env.OPENAI_MODEL ?? "";
+        if (process.env.INSIGHTS_MODEL_ENABLED === "false" || !key || !model) {
+          return null;
+        }
+        return openAiModel({apiKey: key, model});
+      },
+    },
+    request.auth?.uid,
+    request.data,
+  ),
 );

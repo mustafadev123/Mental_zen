@@ -76,6 +76,7 @@ flutter:
 
   assets:
     - assets/resources/
+    - assets/nlp/
 
   fonts:
     - family: Inter

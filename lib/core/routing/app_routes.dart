@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/insights/presentation/insight_detail_screen.dart';
+import '../../features/insights/presentation/wellness_consent_screen.dart';
 import '../../features/journal/presentation/journal_editor_screen.dart';
 import '../../features/privacy/presentation/privacy_screen.dart';
 import '../../features/reminders/presentation/reminders_screen.dart';
@@ -26,6 +27,7 @@ abstract final class AppRoutes {
   static const journalEditor = '/journal/editor';
   static const insightDetail = '/insights/detail';
   static const crisis = '/crisis';
+  static const wellnessConsent = '/insights/wellness-consent';
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     final Widget? page = switch (settings.name) {
@@ -33,6 +35,7 @@ abstract final class AppRoutes {
       AppRoutes.reminders => const RemindersScreen(),
       AppRoutes.privacy => const PrivacyScreen(),
       AppRoutes.crisis => const CrisisSupportScreen(),
+      AppRoutes.wellnessConsent => const WellnessConsentScreen(),
       AppRoutes.journalEditor => JournalEditorScreen(
         args: settings.arguments is JournalEditorArgs
             ? settings.arguments! as JournalEditorArgs

@@ -71,4 +71,12 @@ abstract final class PromptSafetyFilter {
   }
 
   static bool passes(String text) => violation(text) == null;
+
+  /// The same rules for statements (insight cards): at most [maxWords]
+  /// words, no diagnostic, causal or absolute terms; need not be a question.
+  static String? statementViolation(String text) {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return 'empty';
+    return violation(trimmed.endsWith('?') ? trimmed : '$trimmed?');
+  }
 }

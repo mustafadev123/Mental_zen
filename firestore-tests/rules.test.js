@@ -427,3 +427,42 @@ describe('reminder settings and log', () => {
     await assertFails(deleteDoc(doc(alice, 'users/alice/reminderLog/2026-12-09_0900')));
   });
 });
+
+describe('AI consent (Wellness Insights)', () => {
+  const profile = (aiConsent) => ({
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+    timezone: 'America/New_York',
+    aiConsent,
+  });
+
+  test('accepts the model opt-in and pause flags', async () => {
+    const alice = db('alice');
+    await assertSucceeds(
+      setDoc(
+        doc(alice, 'users/alice'),
+        profile({ prompts: true, insights: true, insightsModel: true, insightsPaused: false }),
+      ),
+    );
+  });
+
+  test('rejects unknown, missing or non-boolean consent flags', async () => {
+    const alice = db('alice');
+    await assertFails(
+      setDoc(doc(alice, 'users/alice'), profile({ prompts: true, insights: true, share: true })),
+    );
+    await assertFails(setDoc(doc(alice, 'users/alice'), profile({ prompts: true })));
+    await assertFails(
+      setDoc(
+        doc(alice, 'users/alice'),
+        profile({ prompts: true, insights: true, insightsModel: 'yes' }),
+      ),
+    );
+    await assertFails(
+      setDoc(
+        doc(alice, 'users/alice'),
+        profile({ prompts: true, insights: true, insightsPaused: 1 }),
+      ),
+    );
+  });
+});

@@ -119,9 +119,13 @@ service cloud.firestore {
         && d.timezone.size() > 0
         && d.timezone.size() <= 64
         && d.aiConsent is map
-        && d.aiConsent.keys().hasOnly(['prompts', 'insights'])
+        && d.aiConsent.keys().hasAll(['prompts', 'insights'])
+        && d.aiConsent.keys().hasOnly(['prompts', 'insights', 'insightsModel',
+          'insightsPaused'])
         && d.aiConsent.prompts is bool
-        && d.aiConsent.insights is bool;
+        && d.aiConsent.insights is bool
+        && d.aiConsent.get('insightsModel', false) is bool
+        && d.aiConsent.get('insightsPaused', false) is bool;
     }
 
     // moods/{yyyy-MM-dd}: one check-in per local day; note is ciphertext.

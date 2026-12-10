@@ -14,4 +14,8 @@ abstract interface class InsightRepository {
     PromptFeedback feedback, {
     required String localDate,
   });
+
+  /// Deletes every derived insight (Wellness Insights' "Delete derived
+  /// insights"). Returns how many were removed.
+  Future<int> deleteAll();
 }

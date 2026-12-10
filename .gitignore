@@ -43,6 +43,7 @@ functions/service-account*.json
 functions/.env
 functions/.env.*
 !functions/.env.example
+functions/.secret.local
 functions/node_modules/
 functions/lib/
 **/google-services.json
