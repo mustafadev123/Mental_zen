@@ -2,8 +2,12 @@ import 'dart:async';
 
 import 'package:mental_zen/domain/models/journal_entry.dart';
 import 'package:mental_zen/domain/models/mood_check_in.dart';
+import 'package:mental_zen/domain/models/reflective_prompt.dart';
+import 'package:mental_zen/domain/models/user_profile.dart';
+import 'package:mental_zen/domain/repositories/insight_repository.dart';
 import 'package:mental_zen/domain/repositories/journal_repository.dart';
 import 'package:mental_zen/domain/repositories/mood_repository.dart';
+import 'package:mental_zen/domain/repositories/profile_repository.dart';
 import 'package:mental_zen/domain/repositories/save_outcome.dart';
 import 'package:mental_zen/domain/services/clock.dart';
 import 'package:mental_zen/domain/services/timezone_source.dart';
@@ -186,4 +190,77 @@ class InMemoryJournalRepository implements JournalRepository {
         moodRef: draft.moodRef,
         syncPending: outcome == SaveOutcome.pendingSync,
       );
+}
+
+class InMemoryInsightRepository implements InsightRepository {
+  /// localDate → prompt key → feedback.
+  final Map<String, Map<String, PromptFeedback>> feedback = {};
+  final List<ReflectivePrompt> recorded = [];
+  final _changes = StreamController<void>.broadcast();
+  bool failNext = false;
+
+  @override
+  Stream<Map<String, PromptFeedback>> watchFeedback(String localDate) async* {
+    yield Map.of(feedback[localDate] ?? const {});
+    await for (final _ in _changes.stream) {
+      yield Map.of(feedback[localDate] ?? const {});
+    }
+  }
+
+  @override
+  Future<SaveOutcome> recordFeedback(
+    ReflectivePrompt prompt,
+    PromptFeedback value, {
+    required String localDate,
+  }) async {
+    if (failNext) {
+      failNext = false;
+      throw Exception('write failed');
+    }
+    recorded.add(prompt);
+    (feedback[localDate] ??= {})[prompt.key] = value;
+    _changes.add(null);
+    return SaveOutcome.synced;
+  }
+}
+
+class InMemoryProfileRepository implements ProfileRepository {
+  InMemoryProfileRepository([this.profile]);
+
+  UserProfile? profile;
+  final _changes = StreamController<void>.broadcast();
+
+  @override
+  Stream<UserProfile?> watch(String uid) async* {
+    yield profile;
+    await for (final _ in _changes.stream) {
+      yield profile;
+    }
+  }
+
+  @override
+  Future<void> completeOnboarding({
+    required String uid,
+    required String timezone,
+    required bool remindersOptIn,
+  }) async {
+    profile = UserProfile(
+      uid: uid,
+      timezone: timezone,
+      aiConsent: const AiConsent(),
+    );
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> updateConsent(String uid, AiConsent consent) async {
+    final current = profile!;
+    profile = UserProfile(
+      uid: current.uid,
+      timezone: current.timezone,
+      aiConsent: consent,
+      createdAt: current.createdAt,
+    );
+    _changes.add(null);
+  }
 }

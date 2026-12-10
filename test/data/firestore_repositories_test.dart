@@ -5,10 +5,12 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mental_zen/core/security/journal_encryption.dart';
+import 'package:mental_zen/data/repositories/firestore_insight_repository.dart';
 import 'package:mental_zen/data/repositories/firestore_journal_repository.dart';
 import 'package:mental_zen/data/repositories/firestore_mood_repository.dart';
 import 'package:mental_zen/domain/models/journal_entry.dart';
 import 'package:mental_zen/domain/models/mood_check_in.dart';
+import 'package:mental_zen/domain/models/reflective_prompt.dart';
 import 'package:mental_zen/domain/repositories/journal_repository.dart';
 
 const _uid = 'alice';
@@ -220,6 +222,55 @@ void main() {
       }
       final range = await moods.watchRange('2026-12-01', '2026-12-31').first;
       expect(range.map((m) => m.localDate), ['2026-12-01', '2026-12-02']);
+    });
+  });
+
+  group('insights', () {
+    const prompt = ReflectivePrompt(
+      key: 'low_tag-exams',
+      question: 'Days tagged "exams" were more often low days for you?',
+      basis: 'Low mood on 4 of 5 days tagged exams, vs. 6 of 14 overall.',
+      pattern: PromptPattern.lowTag,
+      source: PromptSource.pattern,
+      confidence: PromptConfidence.high,
+      tag: 'exams',
+    );
+
+    test(
+      'feedback creates one insight per prompt and day, then updates it',
+      () async {
+        final insights = FirestoreInsightRepository(db, uid: _uid);
+        await insights.recordFeedback(
+          prompt,
+          PromptFeedback.helpful,
+          localDate: '2026-12-09',
+        );
+        await insights.recordFeedback(
+          prompt,
+          PromptFeedback.notHelpful,
+          localDate: '2026-12-09',
+        );
+
+        final docs = await db.collection('users/$_uid/insights').get();
+        expect(docs.docs, hasLength(1));
+        final data = docs.docs.single.data();
+        expect(data['type'], 'low_tag');
+        expect(data['confidence'], 'high');
+        expect(data['source'], 'pattern');
+        expect(data['feedback'], 'not_helpful');
+        expect(data['basis'], prompt.basis);
+
+        final feedback = await insights.watchFeedback('2026-12-09').first;
+        expect(feedback, {'low_tag-exams': PromptFeedback.notHelpful});
+        expect(await insights.watchFeedback('2026-12-08').first, isEmpty);
+      },
+    );
+
+    test('document ids are safe for any tag name', () {
+      expect(
+        FirestoreInsightRepository.docId('2026-12-09', 'low_tag-a/b c'),
+        '2026-12-09_low_tag-a-b-c',
+      );
     });
   });
 }

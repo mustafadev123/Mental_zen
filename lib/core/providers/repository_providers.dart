@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/repositories/firestore_insight_repository.dart';
 import '../../data/repositories/firestore_journal_repository.dart';
 import '../../data/repositories/firestore_mood_repository.dart';
 import '../../domain/models/journal_entry.dart';
 import '../../domain/models/mood_check_in.dart';
+import '../../domain/repositories/insight_repository.dart';
 import '../../domain/repositories/journal_repository.dart';
 import '../../domain/repositories/mood_repository.dart';
 import '../../domain/services/mood_validator.dart';
@@ -80,3 +82,22 @@ final journalMoodScoresProvider = StreamProvider<Map<String, int>>((ref) {
 final checkInForDayProvider = StreamProvider.family<MoodCheckIn?, String>(
   (ref, localDate) => ref.watch(moodRepositoryProvider).watchDay(localDate),
 );
+
+final insightRepositoryProvider = Provider<InsightRepository>(
+  (ref) => FirestoreInsightRepository(
+    ref.watch(firestoreProvider),
+    uid: _requireUid(ref),
+  ),
+);
+
+/// Check-ins of the last 90 days, oldest first: the prompt engine uses the
+/// last 14, the streak the rest. Notes are not decrypted for this.
+final recentCheckInsProvider = StreamProvider<List<MoodCheckIn>>((ref) {
+  final now = ref.watch(clockProvider).now();
+  final from = MoodValidator.dateId(
+    DateTime(now.year, now.month, now.day - 89),
+  );
+  return ref
+      .watch(moodRepositoryProvider)
+      .watchRange(from, ref.watch(todayIdProvider));
+});

@@ -1,202 +1,278 @@
-import '../models/mood_check_in.dart';
-import '../models/reflective_prompt.dart';
+import 'dart:math' as math;
 
+import '../models/mood_check_in.dart';
+import '../models/mood_scale.dart';
+import '../models/reflective_prompt.dart';
+import 'baseline_prompts.dart';
+import 'crisis_safety.dart';
+import 'mood_validator.dart';
+
+/// Featured AI Logic (Section 5): a rule-based pattern heuristic that turns
+/// mood scores and tags (never journal or note text) into one labelled
+/// reflective question, explains its basis, and abstains when data is sparse.
+/// It is not a trained model or a clinical tool.
 class ReflectivePromptEngine {
   const ReflectivePromptEngine();
 
-  ReflectivePrompt analyze(List<MoodCheckIn> history, DateTime today) {
-    final start = DateUtilsOnly.subtractDays(today, 13);
-    final valid = <String, MoodCheckIn>{};
-    for (final item in history) {
-      if (item.score < 1 || item.score > 5) continue;
-      final date = DateTime.tryParse(item.localDate);
-      if (date == null) continue;
-      final local = DateTime(date.year, date.month, date.day);
-      if (local.isBefore(start) || local.isAfter(today)) continue;
-      valid[item.localDate] = item;
-    }
+  static const int windowDays = 14;
+  static const int minCheckIns = PromptDecision.requiredCheckIns;
+  static const int minTagDays = 3;
+  static const int minTrendCheckIns = 10;
+  static const double minLift = 0.25;
+  static const double highLift = 0.35;
+  static const double minSlope = 0.10;
 
-    final entries = valid.values.toList()
-      ..sort((a, b) => a.localDate.compareTo(b.localDate));
+  /// Slopes at or above this (with ≥ 10 check-ins) are high confidence. The
+  /// proposal defines confidence for tag patterns only; this is our
+  /// documented choice for trends.
+  static const double highSlope = 0.20;
 
-    if (entries.length < 7) {
-      return ReflectivePrompt(
-        question: 'What would make today feel a little more manageable?',
-        pattern: PromptPattern.steady,
-        confidence: PromptConfidence.low,
-        basis:
-            'Insufficient data: ${entries.length} of 7 check-ins in the 14-day window.',
-        source: 'Rule-based prompt engine',
+  /// Boundary values such as Lift = 0.25 must qualify even though floating
+  /// point gives 0.24999…
+  static const double _epsilon = 1e-9;
+
+  /// [history] may contain anything; invalid entries are skipped.
+  /// [todayNote] is checked on the device against the crisis phrase list.
+  PromptDecision decide(
+    List<MoodCheckIn> history,
+    DateTime today, {
+    String? todayNote,
+  }) {
+    final day = DateTime(today.year, today.month, today.day);
+    final (valid, skipped) = _validWindow(history, day);
+
+    if (todayNote != null && CrisisSafety.containsCrisisPhrase(todayNote)) {
+      return PromptDecision(
+        prompts: const [],
+        validCheckIns: valid.length,
+        skippedCheckIns: skipped,
+        abstainReason: AbstainReason.crisis,
       );
     }
 
-    final candidates = <_Candidate>[];
-    final allTags = entries.expand((entry) => entry.tags).toSet();
-    final lowAll =
-        entries.where((entry) => entry.score <= 2).length / entries.length;
-    final highAll =
-        entries.where((entry) => entry.score >= 4).length / entries.length;
-
-    for (final tag in allTags) {
-      final tagged = entries
-          .where((entry) => entry.tags.contains(tag))
-          .toList();
-      if (tagged.isEmpty) continue;
-      final lowTagged = tagged.where((entry) => entry.score <= 2).length;
-      final lowLift = (lowTagged / tagged.length) - lowAll;
-      if (lowTagged >= 3 && lowLift >= 0.25) {
-        candidates.add(
-          _Candidate(
-            score: lowLift * (tagged.length / 5).clamp(0, 1),
-            pattern: PromptPattern.lowMoodTag,
-            tag: tag,
-            mostRecentTag: tagged.last.localDate,
-            count: tagged.length,
-            lift: lowLift,
-            lowCount: lowTagged,
-            overallCount: entries.where((entry) => entry.score <= 2).length,
-            overallDays: entries.length,
-          ),
-        );
-      }
-
-      final highTagged = tagged.where((entry) => entry.score >= 4).length;
-      final highLift = (highTagged / tagged.length) - highAll;
-      if (highTagged >= 3 && highLift >= 0.25) {
-        candidates.add(
-          _Candidate(
-            score: highLift * (tagged.length / 5).clamp(0, 1),
-            pattern: PromptPattern.positiveMoodTag,
-            tag: tag,
-            mostRecentTag: tagged.last.localDate,
-            count: tagged.length,
-            lift: highLift,
-            lowCount: highTagged,
-            overallCount: entries.where((entry) => entry.score >= 4).length,
-            overallDays: entries.length,
-          ),
-        );
-      }
-    }
-
-    if (entries.length >= 10) {
-      final slope = _leastSquaresSlope(entries);
-      if (slope.abs() >= 0.10) {
-        candidates.add(
-          _Candidate(
-            score: slope.abs().clamp(0, 0.5),
-            pattern: PromptPattern.trend,
-            count: entries.length,
-            lift: slope.abs(),
-          ),
-        );
-      }
-    }
-
-    if (candidates.isEmpty) {
-      return ReflectivePrompt(
-        question: 'What feels steady in your life this week?',
-        pattern: PromptPattern.steady,
-        confidence: PromptConfidence.low,
-        basis: 'No eligible pattern across ${entries.length} valid check-ins.',
-        source: 'Rule-based prompt engine',
+    if (valid.length < minCheckIns) {
+      final progress =
+          '${valid.length} of $minCheckIns check-ins in the last '
+          '$windowDays days';
+      final skippedNote = skipped == 0
+          ? ''
+          : ' $skipped ${skipped == 1 ? 'check-in was' : 'check-ins were'} '
+                'skipped as invalid.';
+      return PromptDecision(
+        prompts: BaselinePrompts.rotationFrom(
+          day,
+          basis:
+              'A personal prompt needs $minCheckIns check-ins; you have '
+              '$progress.$skippedNote',
+        ),
+        validCheckIns: valid.length,
+        skippedCheckIns: skipped,
+        abstainReason: AbstainReason.notEnoughCheckIns,
       );
     }
 
-    candidates.sort((a, b) {
-      final score = b.score.compareTo(a.score);
-      if (score != 0) return score;
-      if (a.tag != null && b.tag != null) {
-        final recent = b.mostRecentTag.compareTo(a.mostRecentTag);
-        if (recent != 0) return recent;
-        return a.tag!.compareTo(b.tag!);
-      }
-      return a.pattern.index.compareTo(b.pattern.index);
-    });
-    final winner = candidates.first;
+    final candidates = [..._tagCandidates(valid), ?_trendCandidate(valid)]
+      ..sort(_compare);
 
-    if (winner.pattern == PromptPattern.trend) {
-      return ReflectivePrompt(
-        question: 'What changes have you noticed alongside this mood trend?',
-        pattern: PromptPattern.trend,
-        confidence: PromptConfidence.medium,
-        basis:
-            'Trend across ${winner.count} valid check-ins; absolute least-squares slope ${winner.lift.toStringAsFixed(2)}.',
-        source: 'Rule-based prompt engine',
-      );
-    }
-
-    final confidence = winner.count >= 5 && winner.lift >= 0.35
-        ? PromptConfidence.high
-        : winner.count >= 3 && winner.lift >= 0.25
-        ? PromptConfidence.medium
-        : PromptConfidence.low;
-    final low = winner.pattern == PromptPattern.lowMoodTag;
-    final tag = winner.tag!;
-    final count = low ? winner.lowCount : winner.lowCount;
-    final label = low ? 'Low' : 'High';
-    return ReflectivePrompt(
-      question: low
-          ? 'What support might help when $tag shows up in a difficult day?'
-          : 'What is helping you make room for $tag on good days?',
-      pattern: winner.pattern,
-      confidence: confidence,
-      basis:
-          '$label mood on $count of ${winner.count} days tagged $tag, compared with ${winner.overallCount} of ${winner.overallDays} days overall.',
-      source: 'Rule-based prompt engine',
+    return PromptDecision(
+      prompts: [
+        for (final c in candidates) c.prompt,
+        if (candidates.isEmpty) _steady(valid.length),
+        ...BaselinePrompts.rotationFrom(day),
+      ],
+      validCheckIns: valid.length,
+      skippedCheckIns: skipped,
     );
   }
 
-  double _leastSquaresSlope(List<MoodCheckIn> entries) {
-    if (entries.length < 2) return 0;
-    final base = DateTime.parse(entries.first.localDate);
-    var sumX = 0.0;
-    var sumY = 0.0;
-    var sumXY = 0.0;
-    var sumXX = 0.0;
-    for (final entry in entries) {
-      final date = DateTime.parse(entry.localDate);
-      final x = date.difference(base).inDays.toDouble();
-      final y = entry.score.toDouble();
-      sumX += x;
-      sumY += y;
-      sumXY += x * y;
-      sumXX += x * x;
+  /// Valid check-ins in the window (today and the 13 days before), oldest
+  /// first, and how many were skipped as invalid. Entries older than the
+  /// window are ignored, not counted as invalid.
+  (List<MoodCheckIn>, int) _validWindow(
+    List<MoodCheckIn> history,
+    DateTime today,
+  ) {
+    final first = DateTime(today.year, today.month, today.day - windowDays + 1);
+    final byDay = <String, MoodCheckIn>{};
+    var skipped = 0;
+    for (final checkIn in history) {
+      final date = MoodValidator.isDateId(checkIn.localDate)
+          ? DateTime.parse(checkIn.localDate)
+          : null;
+      if (date == null || !MoodScale.isValid(checkIn.score)) {
+        skipped++;
+        continue;
+      }
+      if (date.isAfter(today)) {
+        skipped++;
+        continue;
+      }
+      if (date.isBefore(first)) continue;
+      if (byDay.containsKey(checkIn.localDate)) skipped++;
+      byDay[checkIn.localDate] = checkIn;
     }
-    final count = entries.length.toDouble();
-    final denominator = count * sumXX - sumX * sumX;
-    if (denominator == 0) return 0;
-    return (count * sumXY - sumX * sumY) / denominator;
+    final valid = byDay.values.toList()
+      ..sort((a, b) => a.localDate.compareTo(b.localDate));
+    return (valid, skipped);
+  }
+
+  List<_Candidate> _tagCandidates(List<MoodCheckIn> valid) {
+    final n = valid.length;
+    final lowAll = valid.where((c) => c.score <= 2).length;
+    final highAll = valid.where((c) => c.score >= 4).length;
+    final tags = {for (final c in valid) ...c.tags};
+    final candidates = <_Candidate>[];
+
+    for (final tag in tags) {
+      final tagged = valid.where((c) => c.tags.contains(tag)).toList();
+      final count = tagged.length;
+      if (count < minTagDays) continue;
+      final lastUsed = tagged.last.localDate;
+
+      for (final low in [true, false]) {
+        final hits = tagged
+            .where((c) => low ? c.score <= 2 : c.score >= 4)
+            .length;
+        final overall = low ? lowAll : highAll;
+        final lift = hits / count - overall / n;
+        final confidence = tagConfidence(count, lift);
+        if (confidence == null) continue;
+        final score = lift * math.min(count / 5, 1);
+        final pattern = low ? PromptPattern.lowTag : PromptPattern.highTag;
+        candidates.add(
+          _Candidate(
+            score: score,
+            lastUsed: lastUsed,
+            tag: tag,
+            prompt: ReflectivePrompt(
+              key: '${pattern.id}-$tag',
+              question: low
+                  ? 'Days tagged "$tag" were more often low days for you. '
+                        'What tends to happen on those days, and what might '
+                        'make them a little easier?'
+                  : 'Days tagged "$tag" were more often good days for you. '
+                        'What about them seems to help, and how could you '
+                        'make a little more room for that?',
+              basis: low
+                  ? 'Low mood on $hits of $count days tagged $tag, vs. '
+                        '$overall of $n overall.'
+                  : 'Good or great mood on $hits of $count days tagged '
+                        '$tag, vs. $overall of $n overall.',
+              pattern: pattern,
+              source: PromptSource.pattern,
+              confidence: confidence,
+              tag: tag,
+              score: score,
+            ),
+          ),
+        );
+      }
+    }
+    return candidates;
+  }
+
+  /// High if count ≥ 5 and Lift ≥ 0.35; medium if count ≥ 3 and Lift ≥ 0.25;
+  /// otherwise low, which means abstain (null).
+  static PromptConfidence? tagConfidence(int count, double lift) {
+    if (count >= 5 && lift >= highLift - _epsilon) return PromptConfidence.high;
+    if (count >= minTagDays && lift >= minLift - _epsilon) {
+      return PromptConfidence.medium;
+    }
+    return null;
+  }
+
+  _Candidate? _trendCandidate(List<MoodCheckIn> valid) {
+    if (valid.length < minTrendCheckIns) return null;
+    final slope = leastSquaresSlope(valid);
+    if (slope.abs() < minSlope - _epsilon) return null;
+    final down = slope < 0;
+    final score = math.min(slope.abs(), 0.5);
+    final pattern = down ? PromptPattern.trendDown : PromptPattern.trendUp;
+    return _Candidate(
+      score: score,
+      lastUsed: valid.last.localDate,
+      tag: '',
+      prompt: ReflectivePrompt(
+        key: pattern.id,
+        question: down
+            ? 'Your check-ins have been drifting lower over the last two '
+                  'weeks. What has been taking the most energy lately, and '
+                  'what support might help?'
+            : 'Your check-ins have been drifting higher over the last two '
+                  'weeks. What do you think has been helping?',
+        basis:
+            'Mood went ${down ? 'down' : 'up'} by about '
+            '${slope.abs().toStringAsFixed(2)} points a day across '
+            '${valid.length} check-ins in the last $windowDays days.',
+        pattern: pattern,
+        source: PromptSource.pattern,
+        confidence: slope.abs() >= highSlope - _epsilon
+            ? PromptConfidence.high
+            : PromptConfidence.medium,
+        score: score,
+      ),
+    );
+  }
+
+  ReflectivePrompt _steady(int n) => ReflectivePrompt(
+    key: PromptPattern.steady.id,
+    question:
+        'Your moods have been fairly steady over the last two weeks. What is '
+        'one small thing that has helped you keep going?',
+    basis:
+        'No clear pattern in your $n check-ins over the last $windowDays '
+        'days.',
+    pattern: PromptPattern.steady,
+    source: PromptSource.pattern,
+  );
+
+  /// Highest score first; ties go to the most recently used tag, then
+  /// alphabetical order.
+  static int _compare(_Candidate a, _Candidate b) {
+    if ((a.score - b.score).abs() > _epsilon) return b.score.compareTo(a.score);
+    final recent = b.lastUsed.compareTo(a.lastUsed);
+    if (recent != 0) return recent;
+    return a.tag.compareTo(b.tag);
+  }
+
+  /// Least-squares slope of mood per calendar day (x = days since the first
+  /// check-in, so missing days are gaps, not zeros).
+  static double leastSquaresSlope(List<MoodCheckIn> checkIns) {
+    if (checkIns.length < 2) return 0;
+    final base = DateTime.parse(checkIns.first.localDate);
+    final xs = [
+      for (final c in checkIns)
+        // Calendar days, immune to DST: compare UTC dates.
+        DateTime.utc(
+          DateTime.parse(c.localDate).year,
+          DateTime.parse(c.localDate).month,
+          DateTime.parse(c.localDate).day,
+        ).difference(DateTime.utc(base.year, base.month, base.day)).inDays,
+    ];
+    final ys = [for (final c in checkIns) c.score];
+    final n = checkIns.length;
+    final meanX = xs.reduce((a, b) => a + b) / n;
+    final meanY = ys.reduce((a, b) => a + b) / n;
+    var covariance = 0.0;
+    var variance = 0.0;
+    for (var i = 0; i < n; i++) {
+      covariance += (xs[i] - meanX) * (ys[i] - meanY);
+      variance += (xs[i] - meanX) * (xs[i] - meanX);
+    }
+    return variance == 0 ? 0 : covariance / variance;
   }
 }
 
 class _Candidate {
-  _Candidate({
+  const _Candidate({
     required this.score,
-    required this.pattern,
-    this.tag,
-    this.count = 0,
-    this.lift = 0,
-    this.lowCount = 0,
-    this.overallCount = 0,
-    this.overallDays = 0,
-    this.mostRecentTag = '',
+    required this.lastUsed,
+    required this.tag,
+    required this.prompt,
   });
 
   final double score;
-  final PromptPattern pattern;
-  final String? tag;
-  final int count;
-  final double lift;
-  final int lowCount;
-  final int overallCount;
-  final int overallDays;
-  final String mostRecentTag;
-}
-
-abstract final class DateUtilsOnly {
-  static DateTime subtractDays(DateTime date, int days) {
-    final local = DateTime(date.year, date.month, date.day);
-    return local.subtract(Duration(days: days));
-  }
+  final String lastUsed;
+  final String tag;
+  final ReflectivePrompt prompt;
 }

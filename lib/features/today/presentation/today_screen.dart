@@ -9,12 +9,15 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/responsive_page.dart';
 import '../../../domain/models/mood_check_in.dart';
 import '../../../domain/models/mood_scale.dart';
+import '../application/prompt_providers.dart';
 import '../../mood/presentation/mood_check_in_sheet.dart';
 import '../../mood/presentation/mood_style.dart';
 import '../../resources/presentation/crisis_support_card.dart';
+import 'reflective_prompt_card.dart';
 
 /// Screen 2: Today. Start screen after sign-in: greeting, the daily mood
-/// check-in card and a crisis-support shortcut.
+/// check-in card, the current streak, today's reflective prompt with "Why?"
+/// and a crisis-support shortcut.
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
@@ -25,6 +28,7 @@ class TodayScreen extends ConsumerWidget {
     final firstName = (name == null || name.isEmpty)
         ? null
         : name.split(RegExp(r'\s+')).first;
+    final streak = ref.watch(streakProvider);
     final textTheme = Theme.of(context).textTheme;
 
     return ResponsivePage(
@@ -47,9 +51,38 @@ class TodayScreen extends ConsumerWidget {
               color: AppTheme.secondaryText,
             ),
           ),
+          if (streak > 0) ...[
+            const SizedBox(height: 10),
+            Semantics(
+              label: 'Check-in streak: $streak ${streak == 1 ? 'day' : 'days'}',
+              excludeSemantics: true,
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.local_fire_department_outlined,
+                    size: 18,
+                    color: AppTheme.mint,
+                  ),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      streak >= 90
+                          ? '90+ day check-in streak'
+                          : '$streak-day check-in streak',
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: AppTheme.mint,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 20),
           const MoodCheckInCard(),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+          const ReflectivePromptCard(),
+          const SizedBox(height: 16),
           CrisisSupportCard(
             onOpen: () => Navigator.of(context).pushNamed(AppRoutes.crisis),
           ),

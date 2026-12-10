@@ -261,9 +261,54 @@ describe('profile and server-owned data', () => {
     await assertFails(deleteDoc(doc(alice, 'users/alice')));
   });
 
-  test('clients cannot write insights or the reminder log', async () => {
+  test('clients cannot write the reminder log', async () => {
     const alice = db('alice');
-    await assertFails(setDoc(doc(alice, 'users/alice/insights/i1'), { text: 'x' }));
     await assertFails(setDoc(doc(alice, 'users/alice/reminderLog/r1'), { action: 'sent' }));
+  });
+});
+
+describe('insights (prompt feedback)', () => {
+  const path = `users/alice/insights/${today}_low_tag-exams`;
+  const insight = (overrides = {}) => ({
+    key: 'low_tag-exams',
+    type: 'low_tag',
+    text: 'Days tagged "exams" were more often low days for you. What tends to happen on those days?',
+    basis: 'Low mood on 4 of 5 days tagged exams, vs. 6 of 14 overall.',
+    confidence: 'high',
+    source: 'pattern',
+    localDate: today,
+    feedback: 'helpful',
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+    ...overrides,
+  });
+
+  test('the owner can record feedback; others cannot', async () => {
+    await assertSucceeds(setDoc(doc(db('alice'), path), insight()));
+    await assertFails(getDoc(doc(db('bob'), path)));
+    await assertFails(setDoc(doc(db('bob'), `users/alice/insights/x`), insight()));
+  });
+
+  test('schema: types, sources, confidence and feedback values', async () => {
+    const alice = db('alice');
+    await assertFails(setDoc(doc(alice, path), insight({ type: 'diagnosis' })));
+    await assertFails(setDoc(doc(alice, path), insight({ source: 'gpt' })));
+    await assertFails(setDoc(doc(alice, path), insight({ confidence: 'certain' })));
+    await assertFails(setDoc(doc(alice, path), insight({ feedback: 'love it' })));
+    await assertFails(setDoc(doc(alice, path), insight({ body: 'journal text' })));
+    await assertFails(setDoc(doc(alice, path), insight({ localDate: dateId(3) })));
+    await assertFails(setDoc(doc(alice, path), insight({ text: 'x'.repeat(401) })));
+  });
+
+  test('only the feedback can change, and insights can be deleted', async () => {
+    const alice = db('alice');
+    await assertSucceeds(setDoc(doc(alice, path), insight()));
+    await assertSucceeds(
+      updateDoc(doc(alice, path), { feedback: 'not_helpful', updatedAt: serverTimestamp() }),
+    );
+    await assertFails(
+      updateDoc(doc(alice, path), { text: 'Changed?', updatedAt: serverTimestamp() }),
+    );
+    await assertSucceeds(deleteDoc(doc(alice, path)));
   });
 });

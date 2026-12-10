@@ -54,6 +54,26 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    // insights/{localDate}_{key}: a prompt the user reacted to (Section 8).
+    // Derived from mood scores and tags only; never journal or note text.
+    function isValidInsight() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['key', 'type', 'text', 'basis', 'confidence',
+          'source', 'localDate', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['key', 'type', 'text', 'basis', 'confidence',
+          'source', 'localDate', 'feedback', 'createdAt', 'updatedAt'])
+        && d.key is string && d.key.size() > 0 && d.key.size() <= 60
+        && d.type in ['low_tag', 'high_tag', 'trend_down', 'trend_up',
+          'steady', 'general']
+        && d.text is string && d.text.size() > 0 && d.text.size() <= 400
+        && d.basis is string && d.basis.size() > 0 && d.basis.size() <= 300
+        && d.confidence in ['low', 'medium', 'high']
+        && d.source in ['pattern', 'general', 'llm']
+        && isDateId(d.localDate) && notFuture(d.localDate)
+        && (!d.keys().hasAny(['feedback'])
+          || d.feedback in ['helpful', 'not_helpful']);
+    }
+
     // users/{uid}: createdAt, timezone, aiConsent {prompts, insights}.
     function isValidUserProfile() {
       let d = request.resource.data;
@@ -134,9 +154,17 @@ service cloud.firestore {
           && timestampsOnUpdate();
       }
 
+      // Prompt feedback. Only the feedback can change after creation; the
+      // user can delete any insight.
       match /insights/{insightId} {
         allow read: if isOwner(uid);
-        allow write: if false;
+        allow create: if isOwner(uid) && isValidInsight()
+          && timestampsOnCreate();
+        allow update: if isOwner(uid) && isValidInsight()
+          && timestampsOnUpdate()
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['feedback', 'updatedAt']);
+        allow delete: if isOwner(uid);
       }
 
       match /reminderLog/{logId} {
