@@ -50,17 +50,23 @@ Future<void> main() async {
       await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false);
     } catch (_) {}
     final host = AppEnvironment.emulatorHost;
+    // FlutterFire maps 127.0.0.1 to 10.0.2.2 (the Android emulator) unless
+    // told not to; an explicit EMULATOR_HOST (adb reverse) is used as is.
+    final mapHost = AppEnvironment.emulatorHostOverride.isEmpty;
     await FirebaseAuth.instance.useAuthEmulator(
       host,
       AppEnvironment.authEmulatorPort,
+      automaticHostMapping: mapHost,
     );
     FirebaseFirestore.instance.useFirestoreEmulator(
       host,
       AppEnvironment.firestoreEmulatorPort,
+      automaticHostMapping: mapHost,
     );
     FirebaseFunctions.instance.useFunctionsEmulator(
       host,
       AppEnvironment.functionsEmulatorPort,
+      automaticHostMapping: mapHost,
     );
   }
 

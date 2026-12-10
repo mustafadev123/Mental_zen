@@ -1,4 +1,5 @@
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../domain/services/wellness/wellness_model.dart';
 
@@ -22,12 +23,19 @@ class FirebaseWellnessModelClient implements WellnessModelClient {
         cards: (data['cards'] as List<Object?>?) ?? const [],
       );
     } on FirebaseFunctionsException catch (e) {
+      // Debug builds only; the code and message carry no journal text.
+      if (kDebugMode) {
+        debugPrint('analyzeWellnessEntries failed: ${e.code} ${e.message}');
+      }
       throw WellnessModelException(switch (e.code) {
         'failed-precondition' => WellnessModelFailure.off,
         'permission-denied' => WellnessModelFailure.notAllowed,
         _ => WellnessModelFailure.unavailable,
       });
-    } catch (_) {
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint('analyzeWellnessEntries failed: ${e.runtimeType} $e');
+      }
       throw const WellnessModelException(WellnessModelFailure.unavailable);
     }
   }

@@ -118,6 +118,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               child: AutofillGroup(
                 child: Form(
                   key: _formKey,
+                  // An error clears as soon as the field is fixed.
+                  autovalidateMode: AutovalidateMode.onUserInteractionIfError,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [

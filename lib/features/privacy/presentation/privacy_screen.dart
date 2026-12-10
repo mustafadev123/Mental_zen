@@ -360,7 +360,8 @@ class _DataSectionState extends ConsumerState<_DataSection> {
     setState(() => _deleting = true);
     try {
       await deleteAllMyData(ref);
-      // Signed out: the gate shows Sign In.
+      // Signed out: close the pushed screens so the gate's Sign In shows.
+      if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
     } on RecentLoginRequired {
       if (!mounted) return;
       setState(() => _deleting = false);
@@ -381,6 +382,7 @@ class _DataSectionState extends ConsumerState<_DataSection> {
               onPressed: () {
                 Navigator.of(dialogContext).pop();
                 ref.read(authRepositoryProvider).signOut();
+                Navigator.of(context).popUntil((route) => route.isFirst);
               },
               child: const Text('Sign out'),
             ),

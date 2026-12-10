@@ -25,8 +25,15 @@ class SettingsScreen extends ConsumerWidget {
               Card(
                 child: ListTile(
                   leading: const Icon(Icons.person_outline_rounded),
-                  title: Text(user.displayName ?? 'Signed in'),
-                  subtitle: Text(user.email ?? ''),
+                  // Email accounts have an empty display name.
+                  title: Text(
+                    (user.displayName?.trim().isNotEmpty ?? false)
+                        ? user.displayName!
+                        : (user.email ?? 'Signed in'),
+                  ),
+                  subtitle: (user.displayName?.trim().isNotEmpty ?? false)
+                      ? Text(user.email ?? '')
+                      : null,
                 ),
               ),
             const SizedBox(height: 12),

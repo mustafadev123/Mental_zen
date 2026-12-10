@@ -29,7 +29,7 @@ The design is in [ARCHITECTURE.md](ARCHITECTURE.md).
 | Insights: trend chart with gaps, mood by tag, insight detail | Done |
 | Resources and crisis support, saved items, offline | Done |
 | Reminders with quiet hours: FCM scheduler and delivery log | Done; the scheduler runs on the emulator (see deviations) |
-| Wellness Insights (Master's feature): consent, Analyzer A, Analyzer B, evaluation | Done; Analyzer B's evaluation needs an OpenAI key run |
+| Wellness Insights (Master's feature): consent, Analyzer A, Analyzer B, evaluation | Done; both analyzers evaluated |
 | Recovery passphrase (key backup), JSON export, delete all data | Done |
 | Remote Config kill switch and thresholds, Analytics events, Crashlytics | Done (active only in production) |
 | CI: format, analyze, tests with coverage, rules and Functions tests, evaluations | Done |
@@ -48,10 +48,11 @@ The full table is in [ARCHITECTURE.md](ARCHITECTURE.md#deviations-from-the-propo
 
 These were run on the final code:
 - `flutter analyze`: no issues.
-- `flutter test`: 264 Flutter tests pass (see [TESTING.md](TESTING.md)).
+- `flutter test`: 265 Flutter tests pass (see [TESTING.md](TESTING.md)).
 - Firestore rules: 36 emulator tests pass.
 - Cloud Functions: 40 tests pass, including the cascade delete and scheduler tests against the emulator.
 - Both evaluation tools produce deterministic reports.
+- A full end-to-end run on a physical Android phone found 8 bugs, all fixed (see [TESTING.md](TESTING.md#device-end-to-end-test-2026-12-10)).
 
 ## Evaluation results
 
@@ -73,9 +74,10 @@ The labels follow the written rules, so these results show the engine matches it
 - 0/25 personal details remain readable after redaction.
 - At the tuned threshold, A overclaims 0.8 times per 100 analyses and finds 8% of planted patterns. It is cautious, not sensitive.
 
+**Wellness Insights (Analyzer B, gpt-4o-mini):** finds 58% of planted patterns, but 87% of its 299 cards are unsupported (216 overclaims per 100 analyses). It stays quiet on only 2 of 55 histories with no pattern. See [AI_FEATURE.md](AI_FEATURE.md) for what this means for the design.
+
 ## Still to do (team)
 
-- [ ] Run Analyzer B's evaluation with the OpenAI key (`node functions/eval/run-model-eval.js`), then rerun `dart run tool/evaluate_wellness.dart`.
 - [ ] Two annotators label the 150 entries (gives Cohen's κ).
 - [ ] Three raters fill in the blinded usefulness sheets for prompts and insights.
 - [ ] Redeploy the Firestore rules: `firebase deploy --only firestore:rules --project mental-zen-desihackers`.

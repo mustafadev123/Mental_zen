@@ -147,8 +147,14 @@ Future<void> showResourceSheet(
     useSafeArea: true,
     builder: (sheetContext) {
       final textTheme = Theme.of(sheetContext).textTheme;
+      // useSafeArea pads only the top; keep actions above the nav bar.
       return SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          0,
+          20,
+          24 + MediaQuery.paddingOf(sheetContext).bottom,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

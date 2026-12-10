@@ -2,13 +2,18 @@
 
 **Setup:**
 - Emulators are running (`./start-development.ps1`, or the commands in the README).
-- The app is running on an Android emulator.
-- A second account with 10+ seeded check-ins and entries is ready for the insights part.
+- The app is running on an Android emulator, or on a phone over USB. For a phone:
+  - run `adb reverse tcp:9099 tcp:9099`, then the same for 18080 and 5001;
+  - run the app with `flutter run --dart-define=EMULATOR_HOST=127.0.0.1`.
+- `npm --prefix functions run demo:seed` creates the demo account with about 3 weeks of synthetic data:
+  - sign in as `alex.demo@mentalzen.test` with password `DemoPass123!`;
+  - the recovery passphrase is `calm river morning`;
+  - the first sign-in on a device shows the restore step, which is worth showing in the demo.
 
 1. **Sign up and onboarding (1 min):** create an account, set the recovery passphrase, and point out the warning. Skip the app lock, or turn it on to show the PIN.
 2. **Today (1.5 min):**
    - Make a check-in with a mood, tags and a note, and show the completion animation.
-   - Switch to the seeded account to show the reflective prompt, **Why?** (its basis), and feedback.
+   - Switch to the seeded account (Alex) to show the reflective prompt, **Why?** (its basis), and feedback.
 3. **Journal (1.5 min):**
    - Write an entry and show the autosave status.
    - Open the Firestore emulator UI and show the body is ciphertext.

@@ -44,6 +44,36 @@ Results and their limits are discussed in [AI_FEATURE.md](AI_FEATURE.md).
 - `npm --prefix functions run reminders:run -- --at 2026-12-01T09:00:00Z` runs one scheduler pass against the emulator and prints what it would send.
 - The demo walk-through is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
+## Device end-to-end test (2026-12-10)
+
+The full flow was run on a Samsung SM-S731U1 against the emulators:
+- `adb reverse` for ports 9099, 18080 and 5001;
+- `--dart-define=EMULATOR_HOST=127.0.0.1`;
+- an OpenAI key, for Analyzer B.
+
+It covered:
+- sign-up, onboarding and the passphrase;
+- restore on a "new device", including a wrong passphrase;
+- check-in, prompt and "Why?";
+- the journal with autosave and tags;
+- every Insights view, Wellness Insights on the phone and through the AI model;
+- resources and crisis support;
+- reminders and a scheduler pass with its delivery log;
+- export, app lock with PIN, the crisis-phrase pause, and Delete all data (the `deleteMyAccount` Function).
+
+Bugs found and fixed:
+
+| Bug | Fix |
+|---|---|
+| A physical phone couldn't reach the emulators: FlutterFire rewrote 127.0.0.1 to 10.0.2.2, and Android blocked plain HTTP | Host mapping turned off when `EMULATOR_HOST` is set; plain HTTP allowed in the debug manifest only |
+| The Android Functions SDK rejected the placeholder emulator API key | Well-formed fake key in the demo options |
+| Bottom sheets and scrolling pages drew their last button under the 3-button navigation bar | Bottom safe-area padding in every sheet and in `ResponsivePage` |
+| An empty progress bar ("0 of 7 check-ins") looked full, because the M3 track used the mint accent | The theme sets the track color |
+| After Delete all data, the user was signed out but still saw the Privacy screen | The app returns to the root screen (regression test added) |
+| A sign-in field error stayed after the field was fixed | `AutovalidateMode.onUserInteractionIfError` |
+| "Check in to start your streak" was shown during a 13-day streak | "Check in to keep your streak going" when a streak exists |
+| Email accounts showed a blank name line on the profile card | The email is shown as the title |
+
 ## CI
 
 [.github/workflows/flutter-ci.yml](.github/workflows/flutter-ci.yml) runs on every push and pull request. It has two jobs:

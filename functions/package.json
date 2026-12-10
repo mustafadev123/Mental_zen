@@ -12,7 +12,8 @@
     "test": "jest --runInBand",
     "lint": "eslint --ext .ts src",
     "reminders:run": "npm run build && node scripts/run-reminders.js",
-    "eval:model": "npm run build && node eval/run-model-eval.js"
+    "eval:model": "npm run build && node eval/run-model-eval.js",
+    "demo:seed": "node scripts/seed-demo.js"
   },
   "dependencies": {
     "firebase-admin": "^13.6.0",

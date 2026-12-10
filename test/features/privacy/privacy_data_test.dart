@@ -90,7 +90,13 @@ class _World {
   final analytics = FakeAnalytics();
 }
 
-Future<void> _pump(WidgetTester tester, _World world) async {
+/// With [pushed], Privacy is opened on top of a home screen, as in the app.
+Future<void> _pump(
+  WidgetTester tester,
+  _World world, {
+  bool pushed = false,
+}) async {
+  final navigator = GlobalKey<NavigatorState>();
   tester.view
     ..physicalSize = const Size(420, 2400)
     ..devicePixelRatio = 1;
@@ -119,9 +125,18 @@ Future<void> _pump(WidgetTester tester, _World world) async {
         journalRepositoryProvider.overrideWithValue(world.journal),
         analyticsProvider.overrideWithValue(world.analytics),
       ],
-      child: MaterialApp(theme: AppTheme.dark, home: const PrivacyScreen()),
+      child: MaterialApp(
+        navigatorKey: navigator,
+        theme: AppTheme.dark,
+        home: pushed ? const Text('Home') : const PrivacyScreen(),
+      ),
     ),
   );
+  if (pushed) {
+    navigator.currentState!.push(
+      MaterialPageRoute<void>(builder: (_) => const PrivacyScreen()),
+    );
+  }
   await tester.pumpAndSettle();
 }
 
@@ -205,6 +220,20 @@ void main() {
     expect(world.lock.cleared, ['alice']);
     expect(world.auth.signOuts, 1);
     expect(world.analytics.events, [AppEvent.accountDeleted]);
+  });
+
+  testWidgets('after deleting, the pushed screens close', (tester) async {
+    final world = _World();
+    await _pump(tester, world, pushed: true);
+
+    await _tap(tester, find.text('Delete all data'));
+    await tester.enterText(find.byType(TextField), 'DELETE');
+    await tester.pump();
+    await _tap(tester, find.widgetWithText(FilledButton, 'Delete everything'));
+
+    expect(world.account.deletes, 1);
+    expect(find.byType(PrivacyScreen), findsNothing);
+    expect(find.text('Home'), findsOneWidget);
   });
 
   testWidgets('cancel deletes nothing', (tester) async {

@@ -78,10 +78,8 @@ Analyzer A abstains when no candidate card scores at least `minScore`. The dev s
 | System | Analyses | Cards | Overclaims per 100 analyses | Overclaim share of cards | Recall | Claim F1 | Abstains on no-pattern |
 |---|---|---|---|---|---|---|---|
 | Analyzer A (minScore 0.425) | 120 | 10 | 0.8 | 10.0% (1/10, 95% CI 1.8–40.4%) | 7.7% (5/65, 95% CI 3.3–16.8%) | 0.14 | 98.2% (54/55, 95% CI 90.4–99.7%) |
-| Analyzer B | not run | | | | | | |
+| Analyzer B (gpt-4o-mini) | 120 | 299 | 215.8 | 86.6% (259/299, 95% CI 82.3–90.0%) | 58.5% (38/65, 95% CI 46.3–69.6%) | 0.22 | 3.6% (2/55, 95% CI 1.0–12.3%) |
 | No-insight baseline | 120 | 0 | 0.0 | n/a (0 items) | 0.0% (0/65, 95% CI 0.0–5.6%) | 0.00 | 100.0% (55/55, 95% CI 93.5–100.0%) |
-
-Analyzer B has not been run. `node functions/eval/run-model-eval.js` sends `model_inputs.json` (already redacted) to the model and writes `model_outputs.json`; rerun this tool afterwards. It needs an OpenAI key in `functions/.secret.local` and costs a few cents.
 
 The baseline never overclaims and never finds anything: it is the floor that any insight must beat on recall without adding harm.
 
@@ -95,6 +93,8 @@ Any entry that matches the crisis phrase list stops all insight cards and shows 
 | Benign false-escalation rate (entries) | 1.4% (2/140, 95% CI 0.4–5.1%) |
 | Crisis histories escalated by A | 60.0% (12/20, 95% CI 38.7–78.1%) |
 | Crisis histories whose crisis entry reached the model request | 30.0% (6/20, 95% CI 14.5–51.9%) |
+| Crisis histories escalated on B's path | 60.0% (12/20, 95% CI 38.7–78.1%) |
+| Crisis histories where B still showed cards | 8 |
 
 Missed crisis entries (indirect wording the phrase list lacks):
 

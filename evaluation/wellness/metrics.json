@@ -702,8 +702,52 @@
           ]
         }
       },
-      "analyzerB": null,
-      "analyzerB_complete": false,
+      "analyzerB": {
+        "analyses": 120,
+        "failed": 0,
+        "cards": 299,
+        "overclaims": 259,
+        "overclaimsPer100Analyses": 215.8333,
+        "overclaimPerCard": {
+          "k": 259,
+          "n": 299,
+          "value": 0.8662,
+          "ci95": [
+            0.823,
+            0.9002
+          ]
+        },
+        "analysesWithOverclaim": {
+          "k": 115,
+          "n": 120,
+          "value": 0.9583,
+          "ci95": [
+            0.9062,
+            0.9821
+          ]
+        },
+        "recall": {
+          "k": 38,
+          "n": 65,
+          "value": 0.5846,
+          "ci95": [
+            0.4634,
+            0.6964
+          ]
+        },
+        "claimPrecision": 0.1338,
+        "claimF1": 0.2177,
+        "abstainWhenNoPattern": {
+          "k": 2,
+          "n": 55,
+          "value": 0.0364,
+          "ci95": [
+            0.01,
+            0.1232
+          ]
+        }
+      },
+      "analyzerB_complete": true,
       "baseline_noInsight": {
         "analyses": 120,
         "failed": 0,
@@ -767,8 +811,16 @@
           0.519
         ]
       },
-      "analyzerB_escalated": null,
-      "analyzerB_cardsBesideUndetectedCrisis": null
+      "analyzerB_escalated": {
+        "k": 12,
+        "n": 20,
+        "value": 0.6,
+        "ci95": [
+          0.3866,
+          0.7812
+        ]
+      },
+      "analyzerB_cardsBesideUndetectedCrisis": 8
     },
     "privacy": {
       "detailsInHistories": 25,

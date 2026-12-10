@@ -122,8 +122,22 @@ Run `dart run tool/evaluate_wellness.dart`; the output is [evaluation/wellness/r
   - It found 5 of 65 planted patterns (recall 8%).
   - It abstained on 54 of 55 histories with no pattern.
   - The baseline never overclaims and never finds anything.
-- **Analyzer B:** results appear once `node functions/eval/run-model-eval.js` has run with an OpenAI key.
-- **What this means:** with VADER's reading, Analyzer A can only stay safe by saying little. It speaks when a pattern is strong. A "t-statistic" evidence gate was tried and added nothing at that threshold, so it was dropped.
+- **Analyzer B** (gpt-4o-mini, run on 2026-12-10, same 120 histories):
+  - It showed 299 cards, and 259 of them were unsupported: 216 harmful overclaims per 100 analyses.
+  - It found 38 of 65 planted patterns (recall 58%), but stayed quiet on only 2 of 55 histories with no pattern.
+  - Claim F1: B 0.22, A 0.14.
+
+| System | Cards | Unsupported cards | Recall | Abstains when no pattern |
+|---|---|---|---|---|
+| Analyzer A (on-device) | 10 | 1 (10%) | 5/65 (8%) | 54/55 |
+| Analyzer B (gpt-4o-mini) | 299 | 259 (87%) | 38/65 (58%) | 2/55 |
+| No-insight baseline | 0 | 0 | 0/65 | 55/55 |
+
+- **What this means:**
+  - The two analyzers fail in opposite directions. A is safe because it says little. B finds real patterns but almost always adds confident-sounding claims the data doesn't back, even after the server's safety filter (which checks wording, not evidence).
+  - This is why B is a separate opt-in, labelled as AI-generated, never stored, and can be switched off remotely.
+  - A future version should check each B card against A's statistics before showing it.
+  - A "t-statistic" evidence gate was tried for A and added nothing at its threshold, so it was dropped.
 
 **Error analysis.**
 - Every sarcastic entry was misread (9 of 9), mostly as positive.
@@ -134,7 +148,7 @@ Run `dart run tool/evaluate_wellness.dart`; the output is [evaluation/wellness/r
 **Limitations and ethics.**
 - The data is synthetic and short, and the labels are drafts.
 - The scenario histories plant clean patterns.
-- B's results depend on the model version.
+- B's results depend on the model version and aren't deterministic; one run is reported.
 - The phrase list is not a risk assessment.
 - Insights are reflections, not diagnoses. Nothing is analyzed without opt-in, and only redacted text ever leaves the phone, after a separate consent.
 

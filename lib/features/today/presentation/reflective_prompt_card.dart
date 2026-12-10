@@ -255,7 +255,11 @@ Future<void> showPromptWhySheet(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (_) => _WhySheet(prompt: prompt, decision: decision),
+    // useSafeArea pads only the top; keep actions above the nav bar.
+    builder: (_) => SafeArea(
+      top: false,
+      child: _WhySheet(prompt: prompt, decision: decision),
+    ),
   );
 }
 

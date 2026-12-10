@@ -113,8 +113,11 @@ Future<List<String>?> showTagSheet(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (context) =>
-        _TagSheet(initial: initial, title: title, saveLabel: saveLabel),
+    // useSafeArea pads only the top; keep actions above the nav bar.
+    builder: (context) => SafeArea(
+      top: false,
+      child: _TagSheet(initial: initial, title: title, saveLabel: saveLabel),
+    ),
   );
 }
 

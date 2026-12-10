@@ -11,7 +11,7 @@
 
 ## Team actions
 
-- [ ] OpenAI key in `functions/.secret.local` and model in `functions/.env`; run Analyzer B's evaluation, then rerun `dart run tool/evaluate_wellness.dart`
+- [x] Analyzer B evaluation run (gpt-4o-mini, 2026-12-10)
 - [ ] Annotators A and B label `evaluation/wellness/annotations/` (Cohen's κ)
 - [ ] Raters fill in `evaluation/prompts/ratings_template.csv` and `evaluation/wellness/ratings_template.csv`
 - [ ] Deploy the Firestore rules to `mental-zen-desihackers`

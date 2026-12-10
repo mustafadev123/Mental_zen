@@ -12,7 +12,9 @@ abstract final class AppEnvironment {
   static const String demoProjectId = 'demo-mental-zen';
 
   static FirebaseOptions get demoOptions => const FirebaseOptions(
-    apiKey: 'demo-api-key',
+    // Well-formed but fake: the Android Functions SDK rejects keys that do
+    // not look like an API key, even for the emulators.
+    apiKey: 'AIzaSyDemoKeyForLocalEmulatorsOnly00000',
     appId: '1:000000000000:web:demo',
     messagingSenderId: '000000000000',
     projectId: demoProjectId,

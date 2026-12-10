@@ -31,8 +31,11 @@ Future<SaveOutcome?> showMoodCheckInSheet(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (_) =>
-        MoodCheckInSheet(existing: existing, initialScore: initialScore),
+    // useSafeArea pads only the top; keep actions above the nav bar.
+    builder: (_) => SafeArea(
+      top: false,
+      child: MoodCheckInSheet(existing: existing, initialScore: initialScore),
+    ),
   );
 }
 

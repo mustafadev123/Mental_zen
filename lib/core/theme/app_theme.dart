@@ -44,6 +44,11 @@ abstract final class AppTheme {
     );
 
     return base.copyWith(
+      // The M3 default track is secondaryContainer (mint here), which made
+      // an empty bar look full.
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        linearTrackColor: surfaceHigh,
+      ),
       textTheme: base.textTheme
           .apply(bodyColor: primaryText, displayColor: primaryText)
           .copyWith(

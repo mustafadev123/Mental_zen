@@ -23,7 +23,11 @@ class ResponsivePage extends StatelessWidget {
           physics: onRefresh == null
               ? null
               : const AlwaysScrollableScrollPhysics(),
-          padding: EdgeInsets.all(constraints.maxWidth >= 600 ? 32 : 20),
+          // Plus the system nav bar inset, which SingleChildScrollView does
+          // not add on its own (edge-to-edge Android).
+          padding:
+              EdgeInsets.all(constraints.maxWidth >= 600 ? 32 : 20) +
+              EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
           child: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(

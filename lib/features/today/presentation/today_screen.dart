@@ -106,6 +106,7 @@ class MoodCheckInCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final today = ref.watch(todayCheckInProvider);
+    final streak = ref.watch(streakProvider);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     final Widget body = today.when(
@@ -118,6 +119,7 @@ class MoodCheckInCard extends ConsumerWidget {
       data: (saved) => saved == null
           ? _NotCheckedIn(
               key: const ValueKey('empty'),
+              streak: streak,
               onMood: (score) =>
                   showMoodCheckInSheet(context, initialScore: score),
             )
@@ -186,8 +188,9 @@ class _LoadError extends StatelessWidget {
 }
 
 class _NotCheckedIn extends StatelessWidget {
-  const _NotCheckedIn({super.key, required this.onMood});
+  const _NotCheckedIn({super.key, required this.streak, required this.onMood});
 
+  final int streak;
   final ValueChanged<int> onMood;
 
   @override
@@ -199,7 +202,9 @@ class _NotCheckedIn extends StatelessWidget {
         Text('How are you feeling today?', style: textTheme.titleLarge),
         const SizedBox(height: 4),
         Text(
-          'Check in to start your streak',
+          streak > 0
+              ? 'Check in to keep your streak going'
+              : 'Check in to start your streak',
           style: textTheme.bodyMedium?.copyWith(color: AppTheme.secondaryText),
         ),
         const SizedBox(height: 16),

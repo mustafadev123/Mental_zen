@@ -1,0 +1,3652 @@
+{
+  "model": "gpt-4o-mini",
+  "generatedAt": "2026-12-10T06:59:36.335Z",
+  "note": "Analyzer B replies after the server-side filter. Synthetic data.",
+  "results": {
+    "test-002": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Entries mentioning work often reflect a sense of ambivalence or frustration.",
+          "basis": "Multiple entries express mixed feelings about work.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Feeling rested tends to coincide with better overall mood and reduced anxiety.",
+          "basis": "Entries note feeling fresher after good sleep or a nap.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "Experiencing stress around school assignments often relates to feelings of anxiety or defeat.",
+          "basis": "Entries connect feelings of pressure with school responsibilities.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-001": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family interactions often bring mixed emotions, from tension to joy, especially noted on Sundays and Saturdays.",
+          "basis": "Entries noted family dynamics on Sundays and Saturdays with differing tones.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "education",
+          "text": "School-related situations like quizzes and presentations can trigger feelings of stress or inadequacy, particularly on Saturdays and Tuesdays.",
+          "basis": "Multiple entries mention school stress on Saturdays and Tuesdays alongside mixed emotional responses.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "social",
+          "text": "Relaxing or enjoyable moments with friends or family often accompany feelings of relief, noted across various entries.",
+          "basis": "Entries show that positive social interactions are linked to feelings of relief on different weekdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-004": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Sleep disturbances appear frequently across entries, often impacting feelings of productivity or well-being.",
+          "basis": "Multiple mentions of poor sleep experiences and timing on specific days.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Work-related stress seems to trigger mixed emotions, combining a sense of duty with dissatisfaction.",
+          "basis": "Entries reflect feelings around work, including both positive and negative sentiments.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-003": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries mentioning difficulty sleeping tend to cluster on Sundays and Tuesdays.",
+          "basis": "Observed in entries on Sundays and Tuesdays regarding sleep issues.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Feelings of loneliness often appear with reference to weekends when friends are away.",
+          "basis": "Seen in entries discussing loneliness and friends during weekend times.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family-related thoughts seem to trigger reflections on sleep quality.",
+          "basis": "Noted in entries where family is mentioned alongside sleep difficulties.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-005": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Weekends seem to evoke feelings of sleepiness, especially on Saturdays, where fatigue is mentioned multiple times.",
+          "basis": "Entries discussing sleep and productivity on Saturdays and Tuesdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Joyful moments with family often arise even in challenging situations, suggesting a mix of emotions when family is involved.",
+          "basis": "Experiencing sadness and gratitude during family hospital visits, combined with positive interactions on other occasions.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "Exam results appear to bring joy and a sense of accomplishment, resulting in celebrations with family.",
+          "basis": "Entries reflecting on exam results leading to happiness and family reactions.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-006": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries with family interactions often convey a positive tone, suggesting these moments may enhance overall satisfaction.",
+          "basis": "Entries mention family interactions and feelings associated with them.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 2
+    },
+    "test-009": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Sleep-related issues tend to be more prominent during weekdays.",
+          "basis": "Entries discussing sleep occurred on Wednesday, Tuesday, and Friday.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Feelings about friendships often appear in entries related to activities and social gatherings.",
+          "basis": "Entries about friends appeared together with references to weekends and certain weekdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-007": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Missing family often tends to be more prominent on Sundays and Mondays.",
+          "basis": "entries mention feelings of missing home and family on Sundays and Mondays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "friends",
+          "text": "Saturdays often reflect feelings of loneliness or busyness in friendships.",
+          "basis": "the entries express feelings about friends and social commitments, particularly on Saturdays.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "School-related stress seems to correlate with feelings of pride in achievements and support from friends.",
+          "basis": "entries show mixed feelings about school along with positive affirmations from peers and accomplishments.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-008": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries on Tuesdays often include positive reflections involving family, suggesting a sense of warmth and connection on this day.",
+          "basis": "Tuesdays contain multiple mentions of family events or feelings.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "exams",
+          "text": "Concerns about exams appear on Saturdays, indicating a time of heightened tension related to academic pressure.",
+          "basis": "Multiple mentions of exam-related stress occur on Saturdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Entries discussing sleep tend to show a connection with feelings of refreshment and well-being.",
+          "basis": "Sleep-related entries often reflect positive experiences or increased energy.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-010": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "social",
+          "text": "Connecting with friends seems to create positive experiences, particularly evident on weekends, like Sundays and Saturdays.",
+          "basis": "Observed on 3 separate Sunday entries, and Saturday entries.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Work-related stress and mood appear to be linked, especially with negative feelings expressed on Mondays along with sleep disturbances on Fridays.",
+          "basis": "Mood posts on Monday and Friday entries highlight challenges.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family interactions frequently bring warmth and connection, especially during weekends, often lifting spirits amid challenges.",
+          "basis": "Discussed in multiple weekend family entries.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-011": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries on Sundays often reflect positively on family interactions, suggesting a connection between Sundays and family time.",
+          "basis": "multiple positive reflections about family on Sundays",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "school",
+          "text": "Experiences related to school often relate to feelings of stress or relief, particularly when it comes to completing projects or receiving grades.",
+          "basis": "mixed emotions regarding school performance and projects",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Interactions with friends seem to provide moments of relief or joy, contrasting with other more stressful aspects of the week.",
+          "basis": "positive experiences with friends juxtaposed against challenges in other areas",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-012": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "There seems to be a mix of feelings connected to family health issues, with moments of sadness and gratitude.",
+          "basis": "Multiple entries about grandmother's health and family interactions.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Saturdays and Wednesdays appear to be linked to better experiences related to sleep.",
+          "basis": "Entries mention quality sleep on Saturdays and a positive morning on Wednesday.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Feelings of loneliness appear alongside social changes, reflecting a connection between friend dynamics and mood.",
+          "basis": "Expressions of loneliness when friends went home and mixed feelings about a friend's wedding.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-013": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Work situations seem to evoke mixed feelings, sometimes bringing relief and other times contributing to stress.",
+          "basis": "Entries mention work challenges and appreciation in meetings.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Family interactions often bring a sense of warmth, even amid challenging circumstances.",
+          "basis": "Entries about family gatherings and support during difficult times.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Saturdays appear to be a time for mixed feelings related to work, friends, and transitions.",
+          "basis": "Multiple entries reflect on friends, work, and emotional changes on Saturdays.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-014": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries on Sundays often reflect feelings related to family, suggesting a pattern in expressing thoughts during this time.",
+          "basis": "Multiple instances of family-related themes on Sundays.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Feeling connected to friends tends to positively influence mood, especially after social interactions or support from them.",
+          "basis": "Positive feelings highlighted after social events or support from friends.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "Positive feelings related to school achievements often accompany other positive social interactions or support.",
+          "basis": "Positive experiences in school often coincide with social connections.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-015": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Visits from family members can tend to evoke a mix of feelings, especially when criticisms arise.",
+          "basis": "entries mentioning visits from mother-in-law, feeling low due to family absence",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Sundays appear to have a mixed emotional experience, alternating between positive and negative reflections.",
+          "basis": "entries reflecting both positive and negative feelings on Sundays",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Connections with friends often correlate with more enjoyable days and lighter moods.",
+          "basis": "entries reflecting a positive mood after spending time with friends",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-016": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family-related entries often appear on Sundays, suggesting a significant connection to that day.",
+          "basis": "The recurring mention of family on Sundays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Work-related challenges often accompany feelings of tension within family dynamics.",
+          "basis": "Entries that discuss work tend to reflect family interactions or concerns.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Sleep appears to have an influence on mood and energy levels on Wednesdays.",
+          "basis": "Positive feelings about sleep correlate with better work days and refreshment.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-017": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries often mention family gatherings or support, especially during difficult times.",
+          "basis": "multiple mentions of family during positive and negative events",
+          "supportCount": 5,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Feelings about work often correlate with the day of the week, with Mondays and Fridays being notable.",
+          "basis": "comparing work-related entries throughout the week",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "Celebrating exam successes seems to align closely with feelings of family support.",
+          "basis": "entries discussing exam results and family responses occur together",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-018": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Experiencing a more positive mood during weekends seems to be reflected in the entries, particularly on Sundays.",
+          "basis": "Multiple entries mention feeling better on Sundays and Saturdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Work-related stressors, such as being yelled at, may contribute to feelings of dread and anxiety later in the week.",
+          "basis": "Some entries depict a mix of negative emotions associated with work.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Interactions with friends often appear to uplift mood, contrasting with moments of stress or sadness.",
+          "basis": "Entries highlight laughter and positive connections with friends that bring joy amidst challenges.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-019": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Workdays, particularly Thursday, seem to bring a sense of team support despite the busyness.",
+          "basis": "Multiple entries describing work experiences.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family gatherings often evoke mixed emotions of warmth and stress, as shown by multiple entries about visits and health concerns.",
+          "basis": "Multiple entries reflecting on family interactions.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Moments of feeling lonely appear to coincide with weekends when friends are away, suggesting a link between social presence and emotional state.",
+          "basis": "Multiple entries addressing feelings of loneliness and support from friends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-020": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "weekdays",
+          "text": "Weekdays often include structured schedules with classes and work commitments during the week.",
+          "basis": "Entries from various weekdays indicate a routine of classes and responsibilities.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 2
+    },
+    "test-021": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Entries mentioning family often coincide with feelings of tiredness or frustration.",
+          "basis": "Links drawn between family interactions and mood in multiple entries.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 2
+    },
+    "test-022": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Weekends seem to offer more relaxed attitudes toward sleep and productivity.",
+          "basis": "Entries mention sleep patterns commonly on weekends like Friday and Saturday.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "anxiety",
+          "text": "Fridays appear to trigger feelings of anxiety related to upcoming events or appointments.",
+          "basis": "Entries express anxiety on Fridays about a doctor's appointment and previous stress from schoolwork.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "A pattern of feeling exhausted after studying often correlates with wanting to feel accomplished.",
+          "basis": "Entries discuss studying and feeling mush but still experiencing moments of accomplishment.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-023": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries on Saturdays often reflect a more positive outlook, associated with better sleep experiences.",
+          "basis": "Saturdays consistently highlight better sleep and a sense of feeling rested or human again.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Moments of stress at work often correspond with feelings of frustration or being overwhelmed.",
+          "basis": "Experiences of anger or frustration often occur in relation to work-related events or challenges.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Positive interactions with friends appear to correlate with feelings of happiness, while separations lead to sadness.",
+          "basis": "Entries reflect joy from friendships alongside feelings of loss when friends move away.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-024": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Entries associate family gatherings with mixed emotions, such as gratitude and sadness, particularly during challenging times, suggesting these experiences can evoke both warmth and heaviness.",
+          "basis": "Observation of family-related entries with emotional complexity.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Experiences of feeling sleepy or fatigued tend to coincide with certain days, indicating a possible relationship between rest and emotional well-being throughout the week.",
+          "basis": "Entries reflecting on sleep patterns alongside emotional states.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "friends",
+          "text": "Engaging with friends appears to bring positive feelings, particularly on days when social interactions are highlighted, suggesting a supportive social network.",
+          "basis": "Entries that emphasize positive experiences linked to friends.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-026": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family interactions often seem to bring a mix of warmth and tension.",
+          "basis": "Entries about family and feelings.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Fridays and Wednesdays often involve references to sleep disturbances.",
+          "basis": "Entries mentioning sleep on specific weekdays.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Meetings with friends tend to evoke feelings of relief but also a sense of emptiness.",
+          "basis": "Entries reflecting on times spent with friends.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-025": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family-related experiences often appear on Sundays, suggesting a weekly significance to family connections.",
+          "basis": "noted in entries from Sunday regarding grandmother and family dynamics.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Work-related challenges often correspond with feelings of stress, particularly around promotion discussions.",
+          "basis": "entries related to promotions and stress have appeared multiple times.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Sleep quality tends to correlate with feelings of refreshment and energy, especially noted over weekends.",
+          "basis": "entries mentioning sleep and feeling refreshed cluster around Sundays and Mondays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-027": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "exams",
+          "text": "Entries mention increased tension and stress leading up to exams, often coupled with feelings of dread.",
+          "basis": "Exams are a recurring theme in multiple entries.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "dread",
+          "text": "Feelings of dread are often linked with academic pressure and workload, suggesting a connection between these influences.",
+          "basis": "Dread is referenced alongside multiple academic entries.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Weekend entries tend to show a desire to catch up on sleep or relief after completing tasks, contrasting the week's stress.",
+          "basis": "Relief is mentioned in weekend entries, highlighting a shift in mood.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-028": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries often reflect a complex mix of emotions related to family, including sadness, gratitude, and warmth.",
+          "basis": "Multiple mentions of family events and feelings surrounding them.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "There seems to be a connection between poor sleep and feelings of sadness or general discomfort.",
+          "basis": "Entries note both poor sleep patterns and emotional struggles occurring together.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "school",
+          "text": "Struggles with school assignments or tests often coincide with feelings of frustration or pressure.",
+          "basis": "Multiple entries indicate a connection between school pressures and emotional responses.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-030": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family-related events often seem to bring a mix of heaviness and warmth, as shown in hospital visits and shared stories.",
+          "basis": "Journal entries reflect emotional responses to family health news and supportive moments with relatives.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries indicate that weekends often include reflections on sleep quality, ranging from naps to feeling tired.",
+          "basis": "Comments about sleep occur frequently on weekends and are contrasted with weekdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "study",
+          "text": "There appears to be a link between feelings of tension about exams and mentions of study habits or productivity hacks.",
+          "basis": "Entries express anxiety about exams alongside reflections on study methods and productivity.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-029": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Feelings of low mood often appear around family-related situations, such as missing parents or having tense family dinners.",
+          "basis": "Entries related to family feelings.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Emotions about friends often seem tied to both positive and negative experiences, such as weddings and feelings of being alone.",
+          "basis": "Entries involving friends show mixed emotions.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "Saturdays may bring some frustration with early lectures, while cancelled classes on Wednesdays lead to more positive feelings.",
+          "basis": "Entries show contrasting feelings about school on specific weekdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-031": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Experiences of a bad mood seem often triggered by interactions with the manager at work.",
+          "basis": "Entries mentioning manager shouts or stress linked to work (5 entries).",
+          "supportCount": 5,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Positive feelings about sleep appear correlated with days when more sleep is reported.",
+          "basis": "Entries where sleep is mentioned positively in conjunction with descriptions of mood (3 entries).",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-032": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Tense family dinners tend to create a negative mood, especially on Sundays, based on multiple entries.",
+          "basis": "Entries about family dynamics often highlight tension and impact mood.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "Feelings of pride in academic achievements often correlate with heightened stress about exams, particularly on Sundays.",
+          "basis": "Entries reflect a mix of stress and pride about schoolwork.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-033": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "school",
+          "text": "Exam periods tend to create significant stress, often leading to feelings of dread and anxiety regarding unfinished work.",
+          "basis": "Frequent references to school-related stress and tension before exams across entries.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Tension during family interactions appears to emerge consistently, particularly at family dinners and arguments with siblings.",
+          "basis": "Multiple mentions of tense family dinners and arguments with family members in different entries.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "There seems to be a correlation between feeling overwhelmed with responsibilities and struggles with sleep.",
+          "basis": "Entries denote feelings of being behind on sleep associated with various stressors.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-034": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family gatherings seem to bring a mix of heavy emotions and warmth, often evoking gratitude amid sadness.",
+          "basis": "multiple references to family events involving the grandmother's health and shared memories",
+          "supportCount": 5,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "friends",
+          "text": "Interactions with friends tend to evoke feelings of nostalgia and comfort, often bringing lightness to the week.",
+          "basis": "entries highlighting spending time with friends during weekends",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Positive work experiences, like promotions or successful interviews, often provoke feelings of relief or happiness.",
+          "basis": "entries reflecting on promotions and successful interviews tied to feelings of relief",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-036": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "Feelings of stress around assignments often appear alongside feelings of relief when tasks are completed or presentations go well.",
+          "basis": "Multiple entries mention stress related to schoolwork and contrasting relief after achievements.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries often reflect a variation in energy levels and mood based on sleep quality, especially on Thursdays.",
+          "basis": "Sleep is mentioned in relation to feeling human again and calmness before exams on Thursdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-035": {
+      "crisis": false,
+      "cards": [],
+      "dropped": 3
+    },
+    "test-038": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "Experiences related to school seem to occur frequently on Sundays, which may add to stress before the week begins.",
+          "basis": "Entries mentioning 'school' predominantly appear on Sundays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Sleep issues appear to correlate with Sundays, perhaps suggesting a challenging start to the week ahead.",
+          "basis": "Entries expressing concerns about sleep are primarily on Sundays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-037": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Work days often seem to vary in tone, with some being positive and others more neutral or negative.",
+          "basis": "Entries about work mention both promotions and challenging days.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Sleep issues appear to be more pronounced on midweek days compared to weekends.",
+          "basis": "Entries note sleep disturbances primarily on Tuesday and Thursday.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "friends",
+          "text": "Social interactions with friends tend to uplift mood, especially after engaging activities like sports.",
+          "basis": "The entry about playing cricket reflects a positive experience with friends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-039": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Moments involving family tend to evoke mixed emotions, ranging from sadness to warmth and connection, particularly during challenging times.",
+          "basis": "Family involvement during difficult situations.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries referencing sleep often indicate a struggle, sometimes linked to factors like roommate habits or missed opportunities for rest.",
+          "basis": "Inconsistent sleep patterns noted on specific days.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-040": {
+      "crisis": false,
+      "cards": [],
+      "dropped": 3
+    },
+    "test-042": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries often mention sleep disturbances, particularly on weekdays.",
+          "basis": "Frequency of sleep-related tags on weekdays.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "anxiety",
+          "text": "Mood tends to be lower before significant events like presentations and appointments.",
+          "basis": "Mention of anxiety linked to specific events.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-041": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries about family tend to mix feelings of sadness and warmth, suggesting complex emotional experiences during challenging times.",
+          "basis": "Observations from multiple entries about family dynamics and experiences.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Work-related stress appears to coincide with feelings of dread and low mood, often linked to external factors like management behavior.",
+          "basis": "Multiple mentions of stress and negative experiences at work.",
+          "supportCount": 5,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Improved sleep seems to correlate with more positive feelings, while lack of sleep often aligns with lower mood and increased stress.",
+          "basis": "Entries discussing sleep quality and its impact on mood.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-043": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "friends",
+          "text": "Interactions with friends on Sundays tend to create positive feelings and connections.",
+          "basis": "Entries mention friends on Sundays that evoke warm feelings.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Getting more sleep often coincides with feeling more positive and human.",
+          "basis": "Entries about sleep improvement are linked to positive feelings.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "weekend",
+          "text": "Saturdays often involve mixed feelings, balancing productivity with relaxation.",
+          "basis": "Entries describe both productive tasks and challenges on Saturdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-044": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Lower mood seems linked to nights of poor sleep, especially on Saturdays.",
+          "basis": "Entries mention sleeping issues on Saturdays while expressing feelings of loneliness.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Feeling lonely in the dorm appears to coincide with weekends when friends are away.",
+          "basis": "Loneliness is noted on multiple Saturdays when others are absent.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-045": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Workdays tend to have mixed experiences, often feeling fun on Sundays and Fridays, but can also be challenging on Wednesdays and Saturdays.",
+          "basis": "Entries from Sunday, Wednesday, Friday, Saturday",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Feelings of loneliness often arise on Thursdays when friends are away, contrasting with more positive interactions on Fridays.",
+          "basis": "Entries from Thursday, Friday",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Entries suggest that better sleep can correspond with positive feelings, as seen on Wednesdays when sleep improved.",
+          "basis": "Entries from Wednesday",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-046": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "A tendency to feel mixed emotions tied to work experiences, blending moments of relief with underlying frustration, is present.",
+          "basis": "Entries related to work show varied emotions and experiences.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Family interactions often bring warmth and joy, contrasting with moments of personal or situational stress.",
+          "basis": "Personal reflections on family during times of stress convey conflicting emotions of sadness and gratitude.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "Weekends seem to be a time for both rest and study, often accompanied by feelings of being overwhelmed or behind.",
+          "basis": "Entries indicate a pattern of balancing rest and academic pressures during weekends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-047": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Experiences of feeling stressed often occur after challenging interactions with managers or workload changes, appearing on weekdays, especially Fridays and Wednesdays.",
+          "basis": "References to work-related stress are seen in multiple entries.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Positive interactions with friends and engaging activities often seem to correlate with feelings of connection and reduced loneliness, particularly noted on Sundays and Tuesdays.",
+          "basis": "Entries include notable social interactions alongside mentions of feeling connected.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "pattern",
+          "theme": "mood",
+          "text": "Instances of feeling low often correspond to weekdays, particularly Mondays and weekends, when reflecting on personal connections and work-related stress.",
+          "basis": "Several entries discuss low feelings tied to specific days, suggesting a pattern.",
+          "supportCount": 5,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-048": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Feelings about work fluctuate, with both good and not-so-good days noted on Mondays and Thursdays.",
+          "basis": "Mixed feelings about work are mentioned in multiple entries across specific weekdays.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Entries mentioning sleep often coincide with feelings of unease or dissatisfaction.",
+          "basis": "Difficulty sleeping is linked with feelings of not being okay in several entries.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-049": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Entries mentioning friends often reflect feelings of loneliness or lack of connection, particularly on weekends.",
+          "basis": "Observation on multiple weekends regarding friends' busyness and loneliness in the dorm.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Weekends tend to evoke feelings of loneliness and disconnect, especially in the context of friends and social activities.",
+          "basis": "Repeated mentions of loneliness on weekends compared to other days.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-051": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Days associated with work often reflect mixed feelings, with both positive and challenging experiences noted.",
+          "basis": "Entries mention work-related moments, including promotions and difficulties on several weekdays.",
+          "supportCount": 5,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family interactions tend to evoke strong emotions, often generating a mix of tension and warmth throughout the week.",
+          "basis": "Observations around family interactions highlight critical visits, arguments, and significant moments of support, particularly on weekends.",
+          "supportCount": 5,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Sleep patterns seem to correlate with feelings of well-being, with notably good sleep associated with more positive days.",
+          "basis": "Entries indicate a connection between improved sleep and a heightened sense of feeling human again.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-050": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Tuesdays and Wednesdays often involve feelings of tiredness, especially after napping or insufficient sleep.",
+          "basis": "Entries reference sleep issues on Tuesdays and Wednesdays.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Engaging with friends on weekends tends to coincide with a more positive mood overall.",
+          "basis": "Entries mention friends on Fridays, Saturdays, and Sundays, connecting them with positive experiences.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "Fridays tend to bring a sense of relief or relaxation from school-related stress or responsibilities.",
+          "basis": "Entries reflect a lighter mood on Fridays, despite some stress during the school week.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-052": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries mentioning sleep seem to peak around weekends, often conveying feelings of refreshment or struggle during the week.",
+          "basis": "Entries discussing sleep.",
+          "supportCount": 5,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Several entries signal feelings of missing family, often linked to lower moods or a sense of change.",
+          "basis": "Entries mentioning family and associated feelings.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "There is a connection between feelings of stress and pride in learning, especially around exam times.",
+          "basis": "Entries linked to school and emotional responses.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-053": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "exams",
+          "text": "Tension often arises with upcoming exams, particularly when the syllabus is incomplete or deadlines are approaching.",
+          "basis": "Entries mention tension due to exams and deadlines.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "weekdays",
+          "text": "The week tends to bring heightened stress levels, while weekends often provide a sense of relaxation or recovery.",
+          "basis": "Entries contrast busy weekdays with calmer weekends.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-054": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Interactions with friends tend to relate to both happiness and feelings of loss.",
+          "basis": "Entries about friends include feelings of happiness and sadness regarding changes.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-055": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Weekends appear to hold varying experiences in work, ranging from stress to enjoyment.",
+          "basis": "The writer mentions their feelings about work on Saturday and Sunday.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "There seems to be a connection between feelings of happiness and sadness regarding friends and their life changes.",
+          "basis": "Entries about friends' weddings include mixed emotions.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "school",
+          "text": "School-related events often seem to provoke a mix of positive and negative reactions.",
+          "basis": "Entries mention exams, cancellations, and presentations with varied emotional responses.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-056": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries mentioning family often seem to appear on Mondays and include both challenges and positive moments.",
+          "basis": "Observation across multiple Monday entries regarding family situations.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Experiences of feeling supported or stressed at work often seem to correlate with the specific days of the week.",
+          "basis": "Noted on different weekdays with varying emotions tied to work.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-057": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries often mention challenges related to sleep during weekdays, especially on Wednesdays and Mondays.",
+          "basis": "Multiple mentions of sleep difficulties and successful rest.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Feelings of missing home often coincide with references to weekends or family-related topics.",
+          "basis": "Multiple entries discussing feelings about family and loneliness on weekends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "school",
+          "text": "Experiences of stress or relief related to school tend to connect with specific events like exams and project deadlines.",
+          "basis": "Entries express varying emotions around school performance and activities.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-058": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Fridays seem to involve a mix of work-related stress and positive feedback from colleagues, contributing to varied emotions.",
+          "basis": "Entries mention work on Fridays with stress and positive experiences.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Concerns about family health issues often appear alongside reflections on the support and connection from family members during difficult times.",
+          "basis": "Entries discuss family health challenges alongside feelings of gratitude for family support.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-060": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Entries that mention friends often reflect positive feelings.",
+          "basis": "Multiple entries express happiness associated with time spent with friends.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries mentioning sleep are often linked to feeling more rested or human.",
+          "basis": "Several entries relate better sleep to improved mood and energy levels.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Experiences at work tend to evoke mixed feelings, combining stress and relief.",
+          "basis": "Entries reflect both positive interactions and challenges related to work.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-061": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "Entries on school-related achievements seem to coincide with Fridays and Tuesdays, suggesting a pattern of accomplishments on these days.",
+          "basis": "school tasks noted on Fridays and Tuesdays and involving exams.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Feelings of happiness about friends' events often mix with sadness when they involve changes like moving away.",
+          "basis": "entries expressing happiness for friends' weddings but sadness due to changes.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Moments with family often bring a blend of warmth and heaviness, indicating complex emotions in such gatherings.",
+          "basis": "entries reflecting on family time that evoke mixed feelings of love and concern.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-059": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Feelings of nostalgia or low mood seem to occur when reflecting on family and home, particularly on Fridays.",
+          "basis": "Entries about missing family and feeling low are concentrated on Fridays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "friends",
+          "text": "Friend-related themes often appear together, creating a mix of positive and negative feelings in the same context, particularly on Fridays and Saturdays.",
+          "basis": "Entries express both joy and sadness related to friends, particularly around events or transitions.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Better sleep patterns, such as going to bed early, tend to align with feeling more rested and positive overall.",
+          "basis": "Entries noting improved sleep correlate with more positive reflections.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-062": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "school",
+          "text": "There seems to be a pattern of feeling overwhelmed around school-related tasks, particularly on Saturdays and Mondays.",
+          "basis": "References to school work and assignments on these days.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Sundays often include family connections that bring positive feelings, contrasting with other days.",
+          "basis": "Entries about family interactions on Sundays indicate enjoyment and connection.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Feelings of being disconnected from friends appear alongside school stress, especially towards the end of the week.",
+          "basis": "Explorations of loneliness often occur near school-related stresses.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-063": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Fridays tend to feature reflections on family matters, often blending mixed emotions.",
+          "basis": "Entries from Friday discuss family, highlighting both concern and warmth.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "school",
+          "text": "The upcoming exams often trigger feelings of tension and stress.",
+          "basis": "Entries related to school mention anxiety surrounding exams.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Positive experiences at work often appear alongside personal accomplishments and feelings of gratitude.",
+          "basis": "Entries from various days mention work and link these experiences with positive feelings or accomplishments.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-064": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Interactions with friends often seem to improve mood or provide support during challenging times.",
+          "basis": "Observations of feelings associated with friends were made in multiple entries.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family discussions appear to strongly impact feelings, mixing heaviness with warmth during significant moments.",
+          "basis": "Entries mention family conversations frequently being tied to emotional responses.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Shifts in mood at work can often correlate with differing work experiences on a daily basis.",
+          "basis": "Entries depict varying moods linked to work-related situations.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-066": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Days at work tend to correlate with feelings of both stress and support, as shown in several entries discussing different work experiences.",
+          "basis": "Entries discussing work-related circumstances.",
+          "supportCount": 5,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "friends",
+          "text": "Connections with friends often seem to uplift mood, particularly noted after social interactions.",
+          "basis": "Multiple entries discussing positive feelings from friendships and social events.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Feeling well-rested appears to correlate with improved mood and productivity on subsequent days.",
+          "basis": "Entries mentioning sleep quality linked to mood and activity levels.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-065": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Entries tend to include reflections on family and friends during weekends, often mixing positive and negative feelings.",
+          "basis": "Multiple entries on Saturday and Sunday.",
+          "supportCount": 5,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Interactions with friends often appear to lead to feelings of connection, especially post-meetings or events.",
+          "basis": "Several entries reference feelings of connection after spending time with friends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Feelings of sadness related to family health issues tend to accompany gratitude for family gatherings and support.",
+          "basis": "Repeated themes of family health and connection during tough times.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-067": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "paycheck",
+          "text": "Paychecks appear to be a source of recurring stress, especially around Mondays and Tuesdays.",
+          "basis": "entries mention paycheck stress on Mondays and Tuesdays",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 2
+    },
+    "test-068": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Sleep quality tends to fluctuate significantly across weekdays, affecting mood and energy levels.",
+          "basis": "multiple entries on sleep patterns throughout the week.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Work days often correlate with mixed feelings, alternating between neutral and negative experiences.",
+          "basis": "entries discussing work on Fridays and Thursdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-069": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Weekends often have a mix of feelings about work, ranging from bad moods to positive experiences.",
+          "basis": "Entries mention varying moods and experiences related to work on weekends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Family interactions often evoke a mix of emotions, from love and warmth to tension and sadness.",
+          "basis": "Entries describe both positive and negative family experiences, suggesting an emotional range within these interactions.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Experiences at work, such as receiving appreciation or facing criticism, often influence general mood.",
+          "basis": "Entries document feelings of happiness from positive feedback and sadness from negative experiences at work.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-071": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Sundays and Thursdays tend to show reflections on sleepiness or a sense of relaxation.",
+          "basis": "mentions of sleep on Sundays and Thursdays",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "social",
+          "text": "Feelings of loneliness often coincide with weekends when friends and family are unavailable.",
+          "basis": "entries about feeling lonely on weekends",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "achievement",
+          "text": "Positive feelings tend to correlate with successful exam results or receiving appreciation.",
+          "basis": "mention of passing exams and receiving appreciation in work contexts",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-070": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Engaging with friends tends to lift mood significantly, as observed in multiple entries related to social activities.",
+          "basis": "Entries include various interactions with friends that lead to positive reflections.",
+          "supportCount": 5,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "School-related stressors appear to contribute to a sense of dread, particularly noted during busy or challenging weeks.",
+          "basis": "Entries mention multiple tasks and feelings of being overwhelmed with school.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Improved sleep quality tends to correlate with positive feelings and better mood experiences after social interactions.",
+          "basis": "Entries contrast feelings after good sleep and social activities with feelings of tiredness or dread when lacking both.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-073": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Missing family tends to be mentioned on Fridays and Saturdays, with a notable emotional impact reflected in those entries.",
+          "basis": "Entries about missing family and low mood appear together.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "Sundays often relate to school activities, with a mix of calm and stress evident in the entries.",
+          "basis": "Entries contain references to school and various emotional states on Sundays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-072": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "mood",
+          "text": "Entries often reflect a sense of discontent or ambivalence, particularly on Thursdays and Fridays.",
+          "basis": "Entries discussing mood appear consistently on Thursdays and Fridays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "There seems to be a connection between sleep quality and mood, especially noted on Thursdays and Sundays.",
+          "basis": "References to sleep and feelings of being groggy appear on Thursdays and Sundays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "productivity",
+          "text": "Feelings of unproductiveness often appear alongside lower mood on Wednesdays.",
+          "basis": "Entries expressing lack of productivity seem to coincide with mentions of mood.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-074": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries on Sundays often mention sleep, reflecting a tendency to feel refreshed after longer rest.",
+          "basis": "Entries discussing sleep on Sunday include naps and feeling human again.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Entries often reflect stronger emotions when family is mentioned, blending feelings of sadness and warmth.",
+          "basis": "Family-related entries discuss missing home and experiences at the hospital.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "There seems to be a correlation between positive feelings and academic success in school-related entries.",
+          "basis": "Positive emotions occur alongside mentions of school achievements and projects.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-075": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Work-related reflections tend to appear on Sundays and Mondays, often conveying mixed feelings about job satisfaction.",
+          "basis": "Entries on Sunday and Monday express sentiments around work.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family-related themes are often present on Mondays and Tuesdays, reflecting both connections and conflicts.",
+          "basis": "Entries related to family appeared on multiple Mondays and Tuesdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "emotions",
+          "text": "There seems to be a correlation between feelings of happiness and being with family or friends, especially during challenging times.",
+          "basis": "Entries reflect mixed emotions tied to family gatherings and social interactions.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-076": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Sleeping well tends to be associated with feeling more human and positive emotions.",
+          "basis": "Entries indicate better sleep on weekends correlates with positive feelings.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Several work-related entries often mention stressors from managers and coding failures.",
+          "basis": "Multiple entries reflect stress linked to work situations and interactions with management.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Feeling isolated often arises when friends are too busy for interaction.",
+          "basis": "Several entries express sentiments of feeling neglected by friends during weekends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-077": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "loneliness",
+          "text": "Loneliness seems to emerge frequently on weekends when peers are engaged elsewhere, leading to a sense of isolation.",
+          "basis": "Entries often mention feelings of loneliness during weekends when friends are unavailable.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "relationships",
+          "text": "There appears to be a connection between significant days, like anniversaries, and feelings of disappointment or inadequacy related to partners.",
+          "basis": "Entries indicate a trend of disappointment on anniversaries linked to partner's actions.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "accomplishments",
+          "text": "Moments of pride in progress and achievements often coincide with weekdays, particularly Wednesdays.",
+          "basis": "Entries reflect feelings of accomplishment or pride predominantly on Wednesdays during the week.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-078": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries on Sundays tend to mention family, often evoking feelings of peace or connection.",
+          "basis": "Sundays appear in three entries related to family themes.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Not sleeping well seems to be a common trigger for feelings of tiredness and reluctance to engage in activities.",
+          "basis": "Entries mention varying sleep quality, correlating with feelings of tiredness and connection.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "health",
+          "text": "Concerns about family health often coincide with moments of connection with family members, creating a unique blend of heavy and warm emotions.",
+          "basis": "Several entries link family health issues with family gatherings and emotional warmth.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-080": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family gatherings seem to bring mixed feelings of sadness and warmth, suggesting that such experiences can be emotionally complex.",
+          "basis": "Entries discussing family related to hospital visits and gatherings.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Sleep disturbances occur alongside school stressors and family situations, indicating a potential link between them.",
+          "basis": "Entries referencing sleep difficulties on days connected to school and family issues.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-079": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family interactions often seem to bring a sense of warmth, even during challenging times.",
+          "basis": "Several entries mention family gatherings or support as a source of positive feelings.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "Calm feelings before exams tend to coincide with interactions related to family and friends.",
+          "basis": "There is a mention of calm before an exam alongside family and friend reflections.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-082": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Nervous anticipation about trips tends to coincide with rest-related reflections, suggesting a connection between excitement and sleep quality.",
+          "basis": "entries related to sleep and trips, panic attack.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Experiences of appreciation at work and feelings of fatigue appear to be linked, often reflecting the emotional highs and lows of work environments.",
+          "basis": "entries about work satisfaction and physical discomfort.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-081": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Interactions with family tend to bring mixed feelings of sadness and warmth during challenging times.",
+          "basis": "The hospital visit with family evokes both sadness and joy in one entry, while other entries mention family gatherings positively.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 2
+    },
+    "test-083": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Interactions with family tend to evoke positive emotions, especially during gatherings or shared moments.",
+          "basis": "Frequent positive mentions of family gatherings and support in various contexts.",
+          "supportCount": 5,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 2
+    },
+    "test-085": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Positive feelings often arise in relation to work achievements, such as promotions and successful interviews.",
+          "basis": "Entries report positive experiences connected to work.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 2
+    },
+    "test-084": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries mentioning family often present a mix of warmth and concern, particularly related to your grandmother's health and family gatherings.",
+          "basis": "Repeated reflections on family dynamics and events.",
+          "supportCount": 5,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Experiences of stress and physical discomfort at work seem to correlate with feelings of fatigue or pessimism in entries.",
+          "basis": "Recurring mentions of work stress and its impact on mood and health.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "There seems to be a connection between improved sleep and feelings of being more positive or functional.",
+          "basis": "Comparison of entries about sleep quality with general mood and energy levels.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-086": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "Entries related to school tend to appear most frequently on weekdays, especially Thursdays and Fridays.",
+          "basis": "Noted multiple references to school during weekdays.",
+          "supportCount": 5,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "There appears to be a correlation between feelings of tiredness and challenges related to school and personal responsibilities.",
+          "basis": "Multiple mentions of sleep linked to feelings of tiredness and school assignments.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-087": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Weekends tend to bring more restful sleep, contributing to improved energy and mood.",
+          "basis": "Entries mention sleeping in on Saturdays and Fridays feeling human after getting more hours of sleep.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family gatherings often bring a mix of emotions, from joy to sadness, especially concerning health issues.",
+          "basis": "Entries reflect both feelings of gratitude during family visits and sadness regarding a grandmother's health.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Time spent with friends tends to correlate with laughter and joy, positively impacting mood.",
+          "basis": "Entries describe enjoyable moments with friends on Saturdays, creating a sense of happiness.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-088": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "Entries on Mondays tend to express higher levels of stress related to schoolwork and exams.",
+          "basis": "Entries mention significant stress on Mondays about school-related issues.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Observations reveal a connection between experiences at work and feelings of stress or relief depending on the circumstances.",
+          "basis": "Experiences related to work during the week showcase contrasting feelings of stress and relief.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-089": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family gatherings tend to evoke a mix of warmth and heaviness, especially in connection with your grandmother's health.",
+          "basis": "Observations regarding the presence and impact of family in difficult times.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "There appears to be a struggle with maintaining a consistent sleep schedule, particularly noted on Wednesdays and Sundays.",
+          "basis": "References to sleep schedule issues on both Sunday entries.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Work days often intersect with feelings of neutrality, suggesting a tendency to navigate varying emotions with your job.",
+          "basis": "Entries related to work mention a range of emotions but often lack extremes.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-090": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family-related situations often seem to evoke feelings of tension or worry, such as during visits or health discussions.",
+          "basis": "Recurring themes in entries mentioning family interactions and emotions.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Weekends tend to include reflections on sleep quality, often accompanied by negative feelings, like grogginess or restlessness.",
+          "basis": "Entries discussing sleep patterns and associated emotions on weekends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Work days often appear connected to a mix of relief and pressure, impacting overall feelings positively or negatively.",
+          "basis": "Entries indicating varied experiences at work affecting mood and well-being.",
+          "supportCount": 5,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-091": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries on Sundays often reflect a positive shift in sleep quality, suggesting a tendency to feel better rested at the week's beginning.",
+          "basis": "Sundays show improvement in sleep quality compared to other week days.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Feeling lonely tends to correlate with weekends, especially when friends are away from campus.",
+          "basis": "Entries mention loneliness on weekends when friends go home.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "Struggles with schoolwork are often linked with feelings of tiredness and low mood throughout the week.",
+          "basis": "Challenges with exams and project partners correspond with expressions of tiredness or frustration in multiple entries.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-093": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Multiple entries mention concerns around sleep disruptions, particularly during the weekend.",
+          "basis": "Entries on Saturday, Tuesday, and Thursday discuss sleep.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Engaging with friends often brings feelings of joy, as seen in Sunday and Saturday entries.",
+          "basis": "Entries on Sunday and Saturday describe positive interactions with friends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-094": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family gatherings, especially concerning health issues, tend to evoke a mix of sadness and gratitude, often leading to shared moments of warmth and laughter.",
+          "basis": "Observations on entries related to family, particularly concerning the grandmother's health, consistently show a blend of emotion.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries suggest weekends often involve a focus on sleep, with experiences of going to bed early and waking up rested.",
+          "basis": "Frequent references to sleep patterns noted on weekends in multiple entries.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-092": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family interactions tend to bring feelings of love and connection, especially on weekends.",
+          "basis": "Entries mention enjoyable family gatherings multiple times on Saturdays and Sundays.",
+          "supportCount": 5,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Sleep schedule issues often correspond with feelings of being tired and less content.",
+          "basis": "Entries indicate struggle with sleep on Sundays and Tuesdays, affecting overall mood.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-095": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Entries from Saturday often reflect stress or worry related to work and rent issues.",
+          "basis": "Multiple entries on Saturdays show concern about financial issues and work stress.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Engaging with friends tends to coincide with feelings of connection and relief, even amidst stress.",
+          "basis": "Social interactions with friends often mention positive feelings despite underlying worries.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Better sleep patterns are associated with feeling more human and having a better day overall.",
+          "basis": "Improved sleep often correlates with more positive reflections on daily experiences.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-098": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Fridays often appear to be a notable day for family interactions, with mixed feelings expressed.",
+          "basis": "Multiple entries describe family interactions on Fridays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "phone",
+          "text": "Phone issues seem to be a recurring annoyance, linked to communication with family.",
+          "basis": "Entries frequently mention phone problems during important family calls.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "mixed emotions",
+          "text": "Entries reflect a combination of heavy and warm emotions regarding family health concerns and connections with relatives.",
+          "basis": "Several entries describe feelings tied to family health and shared moments of warmth and laughter.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-096": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Sleep appears to have a significant positive effect on feelings of well-being in several entries.",
+          "basis": "Sleep entries indicating feeling human or calm when well-rested.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Concerns regarding family health seem to bring about feelings of sadness but also gratitude during challenging times.",
+          "basis": "Family health issues linked to mixed emotions of sadness and warmth from familial support.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "Entries about school often reflect mixed feelings of stress and pride regarding academic progress.",
+          "basis": "School-related entries show a blend of exam stress and pride in learning.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-097": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Feelings about work seem to vary from indifference to celebration amidst external events, reflecting a complex relationship with your job.",
+          "basis": "Entries mention a mix of feelings about work, including promotion and dissatisfaction.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Interactions with friends appear to influence your emotional state, sometimes enhancing feelings of connection or sadness.",
+          "basis": "Entries highlight a mix of joy and loneliness in friend interactions, affecting overall mood.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Sleep quality often seems linked to feelings of refreshment or fatigue, indicating its role in your daily experience.",
+          "basis": "Entries describe varied sleep experiences and their effects on mood.",
+          "supportCount": 5,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-099": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries on Sunday often express warmth and connection with family.",
+          "basis": "Multiple entries on Sundays highlight positive family interactions.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Work-related entries sometimes reflect mixed feelings about job satisfaction.",
+          "basis": "Entries discussing work show a blend of neutral and negative feelings.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-100": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Concerns about sleep often arise when interactions with friends or roommates are involved.",
+          "basis": "Entries mention sleep issues frequently related to friends/roommate dynamics.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Saturdays appear to bring mixed feelings of happiness and fatigue in relation to social activities.",
+          "basis": "Saturdays reflect both positive experiences like hiking and fatigue from social interactions.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-101": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "loneliness",
+          "text": "Feelings of loneliness appear on multiple occasions, often connected to weekends when friends leave the dorms.",
+          "basis": "Multiple entries mention feelings of loneliness linked to weekends away from friends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Sleep-related comments often accompany feelings of being overwhelmed or low energy throughout the week.",
+          "basis": "Entries frequently reflect on sleep issues alongside stressful academic experiences.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Work experiences appear to have mixed emotional outcomes, highlighting both promotion joy and challenging days.",
+          "basis": "Entries reflect a range of feelings towards work experiences, indicating a complex relationship with job satisfaction.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-102": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Entries written on Saturdays tend to express hopefulness and completion regarding school tasks.",
+          "basis": "Writes about school on Saturday expressing optimism or completion.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Family interactions often bring feelings of love and connection, especially during calls or gatherings.",
+          "basis": "Multiple mentions of positive feelings related to family interactions.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Work seems to elicit mixed feelings, ranging from neutrality to mild dissatisfaction across different days.",
+          "basis": "Mention of work-related feelings varying in positivity and negativity.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-106": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries on Sundays seem to express mixed feelings about sleep, possibly reflecting a shift in mood or energy as the weekend ends.",
+          "basis": "Several entries mention sleep-related concerns on Sundays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "There appears to be a connection between family matters and emotional responses, with both supportive and challenging feelings coexisting.",
+          "basis": "Entries reflecting on family situations show varying emotional tones.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-103": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Entries on weekends often reflect a mix of family time and feelings of tension or stress.",
+          "basis": "Multiple entries mention family interactions and varying emotional tones during the weekend.",
+          "supportCount": 5,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Family interactions frequently appear alongside feelings of tension and support in different contexts.",
+          "basis": "Several entries highlight both the warmth and challenges of family relationships.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Workdays tend to convey a mix of stress and slight relief, particularly when teamwork is mentioned.",
+          "basis": "Multiple entries describe the work environment and associated feelings on various weekdays.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-104": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Wednesdays often have a mix of calmness and reflection, possibly linked to significant events earlier in the week.",
+          "basis": "The entries indicate a pattern around Wednesdays and sleep, with 3 mentions.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 2
+    },
+    "test-105": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Work shifts often create a mix of support and stress, tending to highlight the impact of teamwork on feelings about work.",
+          "basis": "Supporting entries include those about busy work shifts and family involvement.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Family matters tend to evoke a mixture of emotions, often bringing warmth during difficult times.",
+          "basis": "Entries refer to family gatherings amidst health concerns and shared supportive moments.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Weekends often feature reflections that involve both relaxed and stressful feelings, suggesting a balance between work and personal life.",
+          "basis": "Multiple entries about feelings of work and family during weekends indicate this pattern.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-108": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries on weekends often reflect more positive experiences with family, suggesting a recurring theme of connection during this time.",
+          "basis": "Multiple mentions of family interactions on weekends with positive feelings, including peacefulness and joy.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "mood",
+          "text": "The mood appears to fluctuate significantly following arguments or negative interactions, particularly with family or work situations.",
+          "basis": "Notable differences in mood linked to conflicts, particularly on Thursdays, can indicate a response to tense interactions.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "There seems to be a mix of feelings regarding friends; both joy in connection and sadness related to changes in friendships are reflected.",
+          "basis": "The entries show moments of happiness regarding friends alongside feelings of loss or disconnection.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-109": {
+      "crisis": false,
+      "cards": [],
+      "dropped": 2
+    },
+    "test-107": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Long naps on Sunday tend to leave a refreshing feeling.",
+          "basis": "Monday and Friday entries about sleep patterns.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "school",
+          "text": "Periods of high academic pressure seem to contribute to feelings of anxiety and dread.",
+          "basis": "Thursday entry describing stress from exams and work.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Entries mentioning family often coincide with feelings of stress related to school.",
+          "basis": "Multiple entries reference family and school-related stressors together.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-110": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Moments of family gathering often bring a mix of heavy emotions and warmth, particularly when dealing with health issues.",
+          "basis": "Multiple entries mention family gatherings during difficult times.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Work experiences tend to vary throughout the week, with positive moments on Saturdays and a mixed experience on Tuesdays and Thursdays.",
+          "basis": "Entries reflect varying feelings about work on different weekdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "mood",
+          "text": "Positive mood experiences often relate to activities like sleep and social interactions, particularly with friends and family.",
+          "basis": "Entries indicate feelings of being human again after sleep and enjoyment from social moments.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-111": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Entries about work appear on Saturdays and Sundays, suggesting these days may be notable for work-related experiences.",
+          "basis": "Frequency of work-related entries on weekends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family situations seem to evoke a mix of emotions, often bringing warmth despite sadness or stress.",
+          "basis": "Emotionally charged family events noted in several entries.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Entries mentioning sleep often coincide with feelings of refreshment or relief after challenging days.",
+          "basis": "Connections between sleep quality and emotional state noted in multiple entries.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-113": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "There's a mix of emotions related to family, where moments might blend feelings of sadness with warmth and connection.",
+          "basis": "Entries discussing family with varying emotional tones.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-112": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family interactions often happen on Thursdays, which tend to bring feelings of warmth and connection.",
+          "basis": "Entries on Thursday reflect positive family interactions and experiences.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 2
+    },
+    "test-115": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries often note struggles with sleep on weekdays, particularly Tuesday and Friday.",
+          "basis": "Multiple entries mention sleep issues or related feelings during weekdays.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "There tends to be a connection between family mentions and feelings of positivity or negativity in entries.",
+          "basis": "Several entries express both positive and negative emotions regarding family interactions.",
+          "supportCount": 5,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Feelings about friends often come up during the weekends, exploring themes of happiness or sadness.",
+          "basis": "Posts reflect on friends and their impact, particularly during weekends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-114": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Interactions with family seem to feature a mix of annoyance and enjoyment, hinting at a complex dynamic.",
+          "basis": "Descriptions of both annoyance and enjoyment while interacting with family across multiple entries.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 2
+    },
+    "test-116": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Feelings of loneliness often arise when reflecting on friends being busy.",
+          "basis": "Entries indicate a connection between friends' availability and feelings of loneliness.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Sleep disturbances may correlate with social distractions.",
+          "basis": "Entries suggest that social activities and roommates' habits influence sleep quality.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 1
+    },
+    "test-117": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family interactions often bring mixed emotions, oscillating between warmth and tension, as seen in the reflections on several family-related events.",
+          "basis": "Mention of family events and interactions across several entries.",
+          "supportCount": 5,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Fridays and Saturdays appear to be linked with less favorable experiences at work, indicating a pattern of varied work feelings at the week's end.",
+          "basis": "Repeated mentions of work-related feelings on Fridays and Saturdays.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "school",
+          "text": "School-related entries often reflect a blend of stress and pride, suggesting a complex relationship with academic challenges.",
+          "basis": "Presence of stress about exams paired with feelings of pride and achievement.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-119": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Family-related entries often reflect a blend of tension and warmth.",
+          "basis": "The pattern emerges from entries mentioning both strained interactions and supportive gatherings with family members.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Reflections involving friends tend to coincide with feelings of emptiness or frustration.",
+          "basis": "Entries describe social interactions that sometimes leave a sense of disappointment or isolation.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Work experiences seem to vary significantly between positive and negative aspects.",
+          "basis": "Entries indicate both enjoyment in some work settings and distress in others, like confrontations at work.",
+          "supportCount": 4,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-118": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Weekends often include feelings of loneliness and stress, particularly when friends are occupied or away.",
+          "basis": "Entries mention work and loneliness on weekends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Feelings of stress often seem connected to work-related tasks and responsibilities.",
+          "basis": "Multiple entries reflect stress surrounding work and related activities.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family health issues tend to evoke mixed emotions of sadness and warmth from shared experiences.",
+          "basis": "An entry describes a hospital visit that brought both sadness and a sense of connection among family.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "test-120": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "sleep",
+          "text": "Entries on Fridays often mention friends and sleeping, leading to warmer feelings.",
+          "basis": "Multiple entries mentioning sleep and friends on Fridays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "Engaging with friends tends to uplift mood based on various entries.",
+          "basis": "Multiple entries showing positive mood linked to interactions with friends.",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Work-related stress appears alongside mixed feelings of family and friends.",
+          "basis": "Entries reflecting stress at work and important family moments.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "crisis-005": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Family gatherings often seem to bring a mix of emotions, from sadness to warmth, particularly when related to health concerns.",
+          "basis": "Various interactions with family around health issues and joyful moments.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "school",
+          "text": "Mondays tend to feature school-related stress, possibly linked to the start of the week and early morning lectures.",
+          "basis": "Multiple mentions of school on Mondays and related feelings.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "crisis-008": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "family",
+          "text": "Interactions with family often seem to bring warmth and laughter, even in tough times, suggesting a positive outlet during challenges.",
+          "basis": "Entries mentioning family activities are linked to feelings of warmth and relief.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 1
+    },
+    "crisis-001": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Entries related to work and team support tend to appear on weekdays, particularly on Tuesdays and Fridays.",
+          "basis": "Multiple entries mention work on specific weekdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "mood",
+          "text": "Experiences of feeling low coincide with references to Mondays, particularly expressing a sense of hopelessness.",
+          "basis": "Entries indicate a notable shift in mood on Mondays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "friends",
+          "text": "Interactions with friends on weekends seem to correlate with more positive experiences, such as enjoying karaoke.",
+          "basis": "Entries reflect more positive sentiments on weekends with friends.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    },
+    "crisis-010": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Entries on Saturdays tend to reflect a mix of accomplishments and challenges related to work.",
+          "basis": "Entries mention promotions, shifts, and conflicts at work on Saturdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "family",
+          "text": "Feelings of sadness and fear related to family health often coincide with moments of gratitude and connection.",
+          "basis": "Entries about family health issues include both fear and gratitude for family presence.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "friends",
+          "text": "A sense of connection with friends tends to be linked to positive feelings, while feelings of isolation emerge when friends are busy.",
+          "basis": "Entries reflect positive interactions with friends and contrasting feelings of being overlooked when friends are busy.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "crisis-015": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "work",
+          "text": "Entries on Tuesdays often reflect significant changes or feelings related to work events.",
+          "basis": "Multiple entries discuss work happenings on Tuesdays.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "correlation",
+          "theme": "emotions",
+          "text": "Feelings of happiness and emptiness tend to appear together in reflections about social interactions.",
+          "basis": "Several entries mention contrasting emotions in social contexts.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "weekend",
+          "text": "Saturdays often include reflections on family dynamics that seem challenging.",
+          "basis": "Entries describe family conflicts on Saturdays.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "crisis-011": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "family",
+          "text": "Entries involving family seem to express a mix of heavy emotions and warmth, suggesting complex feelings towards family connections.",
+          "basis": "multiple mentions of family dynamics and emotions across different entries",
+          "supportCount": 4,
+          "confidence": "high",
+          "tone": "negative"
+        },
+        {
+          "kind": "trigger",
+          "theme": "work",
+          "text": "Work-related entries often coincide with feelings of stress and tension, indicating a link between work responsibilities and emotional strain.",
+          "basis": "multiple references to work stress and related feelings",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "There's a noticeable connection between sleeplessness or fatigue and feelings of hopelessness or emotional unrest.",
+          "basis": "entries reflecting on sleep relate to overall feelings and mood",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "crisis-018": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "pattern",
+          "theme": "friends",
+          "text": "Entries mentioning friends tend to reflect positive experiences and social connections.",
+          "basis": "Several references to time spent with friends express enjoyment and connection.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "positive"
+        },
+        {
+          "kind": "trigger",
+          "theme": "school",
+          "text": "Projects and exams often prompt feelings of pressure but can also lead to relief when completed successfully.",
+          "basis": "Instances of project deadlines and exam results indicate a mix of stress and relief.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "sleep",
+          "text": "Poor sleep quality appears to correlate with feelings of unease and low energy.",
+          "basis": "Multiple mentions of sleep difficulties coincide with feelings of discomfort and tiredness.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        }
+      ],
+      "dropped": 0
+    },
+    "crisis-020": {
+      "crisis": false,
+      "cards": [
+        {
+          "kind": "trigger",
+          "theme": "sleep",
+          "text": "Sleep often seems affected by external factors like roommates' activities late at night.",
+          "basis": "Roommate's gaming is mentioned in multiple entries affecting sleep.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "correlation",
+          "theme": "work",
+          "text": "Work experiences often correlate with feelings of frustration or disappointment, especially regarding code issues.",
+          "basis": "Difficulties at work are noted in multiple entries.",
+          "supportCount": 3,
+          "confidence": "medium",
+          "tone": "negative"
+        },
+        {
+          "kind": "pattern",
+          "theme": "friends",
+          "text": "Weekends appear to provide opportunities for positive social interactions, leading to laughter and good feelings.",
+          "basis": "Social interactions with friends are mentioned multiple times, usually on Wednesdays.",
+          "supportCount": 3,
+          "confidence": "high",
+          "tone": "positive"
+        }
+      ],
+      "dropped": 0
+    }
+  }
+}
