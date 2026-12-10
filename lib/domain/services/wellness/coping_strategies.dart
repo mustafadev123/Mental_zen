@@ -1,58 +1,26 @@
+import 'theme_detector.dart';
+
 /// One coping strategy per theme, each linked to a resource id in the cited
 /// catalog (assets/resources/resources.json).
 abstract final class CopingStrategies {
-  static const _themes = <(List<String>, String, String)>[
-    (
-      ['sleep', 'tired', 'insomnia', 'bed', 'nap', 'rest'],
+  static const Map<WellnessTheme, (String, String)> byTheme = {
+    WellnessTheme.sleep: (
       'nhlbi-sleep-habits',
       'A steady wind-down routine can make rest easier.',
     ),
-    (
-      [
-        'anxious',
-        'anxiety',
-        'panic',
-        'worry',
-        'worried',
-        'nervous',
-        'overwhelm',
-      ],
+    WellnessTheme.anxiety: (
       'grounding-54321',
       'When it builds up, try the 5-4-3-2-1 grounding exercise.',
     ),
-    (
-      [
-        'exam',
-        'study',
-        'school',
-        'class',
-        'work',
-        'job',
-        'deadline',
-        'stress',
-        'busy',
-        'assignment',
-        'project',
-        'money',
-      ],
+    WellnessTheme.stress: (
       'nimh-stress',
       'Small breaks and naming what is in your control can ease stress.',
     ),
-    (
-      [
-        'lonely',
-        'alone',
-        'friend',
-        'family',
-        'social',
-        'relationship',
-        'partner',
-        'breakup',
-      ],
+    WellnessTheme.social: (
       'nimh-caring',
       'Reaching out to someone you trust, even briefly, can help.',
     ),
-  ];
+  };
 
   static const String defaultResource = 'box-breathing';
   static const String defaultText =
@@ -63,7 +31,7 @@ abstract final class CopingStrategies {
 
   /// Every resource id used here (tests check they exist).
   static Set<String> get resourceIds => {
-    for (final (_, id, _) in _themes) id,
+    for (final (id, _) in byTheme.values) id,
     defaultResource,
     positiveResource,
   };
@@ -75,10 +43,7 @@ abstract final class CopingStrategies {
     required bool negative,
   }) {
     if (!negative) return (positiveResource, positiveText);
-    final words = themes.map((t) => t.toLowerCase()).toList();
-    for (final (keys, id, text) in _themes) {
-      if (words.any((w) => keys.any(w.contains))) return (id, text);
-    }
-    return (defaultResource, defaultText);
+    final theme = ThemeDetector.firstIn(themes);
+    return theme == null ? (defaultResource, defaultText) : byTheme[theme]!;
   }
 }

@@ -16,13 +16,15 @@ import 'vader.dart';
 ///  - pattern: a weekday whose entries differ from the other days;
 ///  - correlation: two tags that often appear together, with a tone gap.
 /// score = |tone gap| x min(sample / full, 1). Cards below [minScore] are
-/// dropped (abstention); the evaluation tunes [minScore] on a held-out
-/// split. Up to 3 cards, at most 2 of one kind.
+/// dropped (abstention). The default [minScore] was tuned on the dev split
+/// of tool/evaluate_wellness.dart (see evaluation/wellness/report.md):
+/// lower values let chance tone gaps through as cards. Up to 3 cards, at
+/// most 2 of one kind.
 class WellnessAnalyzer {
   WellnessAnalyzer(
     this.vader, {
     this.minEntries = 6,
-    this.minScore = 0.15,
+    this.minScore = 0.425,
     this.minGap = 0.2,
     this.windowDays = 30,
     this.crisisDays = 14,
@@ -117,10 +119,11 @@ class WellnessAnalyzer {
     return WellnessCards(chosen, entriesAnalyzed: entries.length);
   }
 
-  /// Confidence from the score (the same thresholds for every kind).
-  static PromptConfidence confidenceFor(double score) => score >= 0.4
+  /// Confidence from the score (the same thresholds for every kind). Every
+  /// card shown already clears [minScore].
+  static PromptConfidence confidenceFor(double score) => score >= 0.6
       ? PromptConfidence.high
-      : score >= 0.25
+      : score >= 0.5
       ? PromptConfidence.medium
       : PromptConfidence.low;
 
