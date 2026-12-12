@@ -18,4 +18,4 @@
 - [x] Set up the Remote Config parameters in the console ([FIREBASE_SETUP.md](FIREBASE_SETUP.md))
 - [ ] AI_DISCLOSURE.md, CONTRIBUTIONS.md and UX_EVALUATION.md filled in honestly
 - [ ] Demo video recorded ([DEMO_SCRIPT.md](DEMO_SCRIPT.md))
-- [ ] Final commit pushed, and CI green on GitHub
+- [x] Final commit pushed, and CI green on GitHub
