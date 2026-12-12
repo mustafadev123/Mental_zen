@@ -38,5 +38,5 @@ This summary is based on the commit history of `main` (`git log main`), plus the
 
 ## Shared work
 
-- **Annotation:** both team members labeled all 150 evaluation entries independently, which gives the Cohen's κ in [evaluation/wellness/report.md](evaluation/wellness/report.md).
+- **Annotation:** Muhammad Mustufa (annotator A) and Praneeth Shankar Ravuri (annotator B) each labeled all 150 evaluation entries independently, which gives the Cohen's κ in [evaluation/wellness/report.md](evaluation/wellness/report.md).
 - **External rater:** Greena, who did not build the analyzers, gave the blind usefulness ratings.
