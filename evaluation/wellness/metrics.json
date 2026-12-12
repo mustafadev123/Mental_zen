@@ -885,5 +885,67 @@
       ]
     }
   },
-  "usefulness": null
+  "usefulness": {
+    "raters": 1,
+    "usefulness": {
+      "analyzerB": {
+        "n": 82,
+        "mean": 2.7927,
+        "sd": 1.1731,
+        "ci95": [
+          2.5388,
+          3.0466
+        ]
+      },
+      "analyzerA": {
+        "n": 32,
+        "mean": 2.5938,
+        "sd": 0.7976,
+        "ci95": [
+          2.3174,
+          2.8701
+        ]
+      },
+      "baseline": {
+        "n": 30,
+        "mean": 2.2333,
+        "sd": 0.4302,
+        "ci95": [
+          2.0794,
+          2.3873
+        ]
+      }
+    },
+    "humanJudgedOverclaim": {
+      "analyzerB": {
+        "k": 42,
+        "n": 82,
+        "value": 0.5122,
+        "ci95": [
+          0.4059,
+          0.6174
+        ]
+      },
+      "analyzerA": {
+        "k": 0,
+        "n": 32,
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.1072
+        ]
+      },
+      "baseline": {
+        "k": 0,
+        "n": 30,
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.1135
+        ]
+      }
+    },
+    "unmatchedRows": 0,
+    "overclaimKappa": null
+  }
 }

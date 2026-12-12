@@ -134,7 +134,13 @@ Over-redaction by kind: number 10, name 54, phone 1. Examples (redacted text):
 
 ## Usefulness (human ratings)
 
-Not rated yet. Raters read `ratings_context.md`, fill in a copy of `ratings_template.csv` (usefulness 1–5, overclaim yes/no) and save it as `ratings/<name>.csv`. Rows do not say which system wrote them; `ratings_key.json` maps them back.
+Raters: 1.
+
+| System | Usefulness (mean, 95% CI) | Judged overclaim |
+|---|---|---|
+| analyzerA | 2.59 (2.32–2.87), n=32 | 0.0% (0/32, 95% CI 0.0–10.7%) |
+| analyzerB | 2.79 (2.54–3.05), n=82 | 51.2% (42/82, 95% CI 40.6–61.7%) |
+| baseline | 2.23 (2.08–2.39), n=30 | 0.0% (0/30, 95% CI 0.0–11.4%) |
 
 ## Error analysis by category
 

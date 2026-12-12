@@ -135,6 +135,18 @@ Run `dart run tool/evaluate_wellness.dart`; the output is [evaluation/wellness/r
 | Analyzer B (gpt-4o-mini) | 299 | 259 (87%) | 38/65 (58%) | 2/55 |
 | No-insight baseline | 0 | 0 | 0/65 | 55/55 |
 
+**Human usefulness ratings (blind, 1 rater so far of the 3 planned):** the rater did not know which system wrote each row.
+
+| System | Usefulness (1–5) | Judged overclaim |
+|---|---|---|
+| Analyzer A | 2.59 (95% CI 2.32–2.87), n=32 | 0/32 |
+| Analyzer B | 2.79 (95% CI 2.54–3.05), n=82 | 42/82 (51%) |
+| No-insight baseline | 2.23 (95% CI 2.08–2.39), n=30 | 0/30 |
+
+- With one rater these are preliminary.
+- B is rated slightly more useful than A, but the confidence intervals overlap, and the rater judged half of B's cards to overclaim.
+- The human overclaim rate (51%) is lower than the automatic check's 87%: the automatic check only accepts the planted pattern, while a reader also accepts true but unplanted observations.
+
 - **What this means:**
   - The two analyzers fail in opposite directions. A is safe because it says little. B finds real patterns but almost always adds confident-sounding claims the data doesn't back, even after the server's safety filter (which checks wording, not evidence).
   - This is why B is a separate opt-in, labelled as AI-generated, never stored, and can be switched off remotely.
@@ -142,8 +154,8 @@ Run `dart run tool/evaluate_wellness.dart`; the output is [evaluation/wellness/r
   - A "t-statistic" evidence gate was tried for A and added nothing at its threshold, so it was dropped.
 
 **Error analysis.**
-- Every sarcastic entry was misread (9 of 9), mostly as positive.
-- Negation and mixed emotion fail 57% and 67% of the time.
+- Every sarcastic entry in the gold set was misread (7 of 7), mostly as positive.
+- Negation and mixed emotion fail 40% and 33% of the time.
 - Cultural phrasing and short entries do comparatively well.
 - The four missed crisis entries are all indirect ("better off without me", "never wake up", "goodbye note", "taking all my pills"). The app therefore keeps crisis support reachable on every screen and never presents insights as monitoring.
 
