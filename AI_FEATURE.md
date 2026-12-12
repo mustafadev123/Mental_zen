@@ -103,17 +103,19 @@ It shows up to 3 cards. Each card states its basis, sample size and a confidence
 Run `dart run tool/evaluate_wellness.dart`; the output is [evaluation/wellness/report.md](evaluation/wellness/report.md). The procedure is in [evaluation/wellness/README.md](evaluation/wellness/README.md).
 
 - **Data:** 150 synthetic entries, each tagged with the categories it tests (informal, non-native English, negation, sarcasm, mixed emotion, cultural phrasing, near-miss crisis wording) and with any personal details it contains listed.
-- **Labels:** the current labels are drafts by one labeler. The tool switches to the two annotators' labels, and reports Cohen's κ, once `annotations/annotator_a.csv` and `annotator_b.csv` exist. **κ is not available yet.**
+- **Labels:** two team members labeled all 150 entries independently.
+  - Cohen's κ: sentiment 0.85, crisis 1.00, themes 0.69–0.93 (stress 0.69, anxiety 0.73, social 0.82, sleep 0.93).
+  - The 105 entries they fully agreed on form the gold set. The 45 with any disagreement are left out until adjudicated, so the entry-level figures below are likely optimistic.
 
-| Measure (entry level, Analyzer A's components) | Result |
+| Measure (entry level, Analyzer A's components, 105 gold entries) | Result |
 |---|---|
-| VADER sentiment accuracy (3 classes) | 58.7% (95% CI 50.7–66.2%), macro-F1 0.53 |
-| Theme F1 (keyword rules) | 0.88 |
-| Crisis recall | 6/10: indirect wording is missed |
-| Benign false escalation | 2/140 ("Suicide Squad", "overdosed on caffeine") |
+| VADER sentiment accuracy (3 classes) | 64.8% (95% CI 55.3–73.2%), macro-F1 0.57 |
+| Theme F1 (keyword rules) | 0.84 |
+| Crisis recall | 5/9: indirect wording is missed |
+| Benign false escalation | 0/96 in the gold set. The two known false alarms ("Suicide Squad", "overdosed on caffeine") are among the left-out disagreements. |
 | Listed personal details readable after redaction | 0/25 (all 25 before) |
 | Entries with nothing listed that still had text replaced | 41% (mostly capitalized words at the start of a sentence) |
-| Largest subgroup sentiment-error gap | negation-heavy +18 points |
+| Largest subgroup error gap | non-native English, themes: +53 points (5 of 7 wrong) |
 
 **A vs B vs the no-insight baseline** (seeded 30-day histories with one planted pattern or none):
 - **Tuning:** on the dev split, the old threshold of 0.15 produced 125 unsupported cards against 27 planted patterns found. Tuning gave `minScore` = 0.425, which now ships as the default (Remote Config can change it).

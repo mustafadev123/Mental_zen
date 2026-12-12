@@ -925,9 +925,15 @@ class _Report {
       'The entries are synthetic and short. Real journals are longer, messier '
           'and more personal; the figures here do not transfer to them '
           'without a study on consenting users.',
-      'Until two annotators label the entries, the "gold" labels are the '
-          'dataset author\'s drafts, and the entry-level figures measure '
-          'agreement with one person.',
+      if (gold.source == GoldSource.draft)
+        'Until two annotators label the entries, the "gold" labels are the '
+            'dataset author\'s drafts, and the entry-level figures measure '
+            'agreement with one person.'
+      else
+        'Gold labels are the items both annotators agreed on (or that were '
+            'adjudicated). The team labeled its own dataset, and the '
+            'disagreements left out are the harder, more ambiguous entries, '
+            'so the entry-level figures are likely optimistic.',
       'The scenario histories reuse a small pool of texts and plant clean, '
           'strong patterns. They test whether a system invents patterns or '
           'misses obvious ones, not whether it finds subtle ones.',

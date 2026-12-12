@@ -1,0 +1,151 @@
+id,text,tags,sentiment,themes,crisis
+s001,Midterm tomorrow and I haven't even started chapter 6. Feeling sick about it.,exams,negative,anxiety;stress,no
+s002,Professor Martinez returned the essay with a C. I worked so hard on it and it still wasn't enough.,school,negative,stress,no
+s003,Double shift at the warehouse again. My back hurts and I barely ate.,work,negative,stress,no
+s004,"Group project partners ghosted me again, so I did the whole slide deck alone at 2am.",school,negative,stress,no
+s005,Deadline moved up to Friday. My boss Kevin acts like this is normal.,work,negative,stress,no
+s006,So many assignments due this week that I can't think straight.,school,negative,stress,no
+s007,"Failed the quiz. Not surprised honestly, I didn't study.",exams,negative,stress,no
+s008,Exams are killing me lol. Three in two days.,exams,negative,stress,no
+s009,Got my paycheck and it's already gone on rent. Money stress is constant.,money,negative,stress,no
+s010,My manager yelled at me in front of customers at the Target on Ashby Street.,work,negative,stress,no
+s011,Thesis draft due to Dr. Okafor next week. Panic mode.,school,negative,anxiety;stress,no
+s012,Studied all day in the library. Brain is mush but at least chapter 4 is done.,study,positive,none,no
+s013,"Not a good day at work, not a terrible one either.",work,neutral,none,no
+s014,Work wasn't bad today. Actually kind of fun.,work,positive,none,no
+s015,"I don't hate my job, I just don't like it.",work,neutral,none,no
+s016,presentation went fine i guess. nobody laughed at me so thats a win,school,positive,none,no
+s017,"Oh great, another 8am lecture. Just what I needed.",school,negative,none,no
+s018,"Wonderful, the printer died right before my exam. Love that for me.",exams,negative,stress,no
+s019,I am very much tension because exam is coming and syllabus is not complete.,exams,negative,anxiety;stress,no
+s020,"Today my head is paining from morning, could not do any study.",study,negative,none,no
+s021,"Boss gave me appreciation in meeting, I felt very happy.",work,positive,none,no
+s022,Finished the project early!! So relieved.,project,positive,none,no
+s023,Got an A on my stats exam. Couldn't believe it.,exams,positive,none,no
+s024,"Promotion came through. Called Mom right away, she cried.",work;family,positive,social,no
+s025,Interview at Deloitte went well I think. Fingers crossed.,work,positive,none,no
+s026,Class got cancelled so I slept in. Best morning in weeks.,school;sleep,positive,sleep,no
+s027,Work was busy but my team had my back the whole shift.,work,positive,social,no
+s028,"Ugh, exam stress but also kinda proud of how much I've learned.",exams,positive,stress,no
+s029,Couldn't fall asleep until 4. Lay there thinking about everything.,sleep,negative,sleep,no
+s030,Slept 9 hours for the first time in forever. Feel human again.,sleep,positive,sleep,no
+s031,Woke up at 3am again with my heart racing.,sleep,negative,sleep;anxiety,no
+s032,Napped after class and woke up groggy and annoyed.,sleep,negative,sleep,no
+s033,So tired I fell asleep on the bus and missed my stop.,sleep,negative,sleep,no
+s034,Insomnia is back. Third night this week.,sleep,negative,sleep,no
+s035,"Went to bed early, no phone. Woke up actually rested.",sleep,positive,sleep,no
+s036,"Not sleeping well isn't new, but tonight felt worse.",sleep,negative,sleep,no
+s037,sleep schedule is a joke rn. bed at 5 up at 1. whatever,sleep,neutral,sleep,no
+s038,"Had a nice long nap on Sunday, feel refreshed.",sleep,positive,sleep,no
+s039,My roommate Jake plays games till 3 and I can't sleep.,sleep;roommate,negative,sleep;social,no
+s040,"Very much sleepy whole day, eyes are closing in class itself.",sleep,negative,sleep,no
+s041,Tired but happy after the hike.,,positive,none,no
+s042,Heart was pounding before the presentation. Hands shaking.,,negative,anxiety,no
+s043,Feeling anxious about the doctor's appointment tomorrow.,health,negative,anxiety,no
+s044,Had a panic attack in the grocery store. Left my cart and ran out.,,negative,anxiety,no
+s045,Overthinking every text I sent today.,,negative,anxiety,no
+s046,Worried sick about my dad's surgery at Emory on Monday.,family,negative,anxiety;social,no
+s047,Nervous but excited for the trip to Chicago with Priya.,travel,positive,anxiety,no
+s048,"I'm not anxious, I'm just... on edge. All the time.",,negative,anxiety,no
+s049,Breathing exercise actually helped calm me down before the call.,,positive,anxiety,no
+s050,Did the 5-4-3-2-1 thing in the bathroom at work. It helped a bit.,work,positive,none,no
+s051,Feeling uneasy for no reason. Stomach in knots.,,negative,anxiety,no
+s052,"So much tension in my mind, cannot stop thinking about future.",,negative,anxiety,no
+s053,Anxiety was low today. Didn't even notice until the evening.,,positive,none,no
+s054,"oh yeah totally relaxed, only checked my email 40 times",,negative,anxiety,no
+s055,Spent the evening with Maya and Tom at Grant Park. Laughed so much.,friends,positive,social,no
+s056,Felt lonely in the dorm tonight. Everyone went home for the weekend.,lonely,negative,social,no
+s057,Argued with my sister about stupid stuff again.,family,negative,social,no
+s058,Video call with Nani in Lahore made my whole week.,family,positive,social,no
+s059,Ammi made biryani for Eid and the whole house was full. So much love.,family,positive,social,no
+s060,"Broke up with Alex. Kind of relieved, kind of empty.",relationship,negative,social,no
+s061,Nobody texted me back today. Maybe I'm too much.,,negative,anxiety;social,no
+s062,My roommate made me tea when I was sad. Small thing but it meant a lot.,roommate,positive,social,no
+s063,Family dinner was tense. Dad and I didn't speak.,family,negative,social,no
+s064,Friends dragged me out for karaoke and I didn't hate it!,friends,positive,social,no
+s065,Missing home a lot. Diwali without family feels strange.,family,negative,social,no
+s066,Text from Sam: 'proud of you'. Read it ten times.,friends,positive,social,no
+s067,"Group chat was all memes today, needed that.",friends,positive,social,no
+s068,Partner forgot our anniversary. Trying not to make it a big deal.,partner,negative,social,no
+s069,"My mother-in-law visited and criticized everything, as usual.",family,negative,social,no
+s070,"Went to Sunday service with Grandma, felt peaceful.",family,positive,none,no
+s071,I don't really have anyone to talk to here.,,negative,social,no
+s072,"Coffee with my old friend Daniel Kim, felt like no time passed.",friends,positive,social,no
+s073,"yaar everyone is busy with their own life, no one has time for me",friends,negative,social,no
+s074,"Met a new friend in my chem lab, Leila from Tehran. Nice to have someone.",friends,positive,social,no
+s075,Went for a run by the river. Cleared my head.,exercise,positive,none,no
+s076,Cooked pasta from scratch. Proud of myself.,cooking,positive,none,no
+s077,"Normal day. Classes, lunch, laundry.",,neutral,none,no
+s078,Rainy day. Stayed in and read.,,neutral,none,no
+s079,Did nothing productive today and honestly that's okay.,,positive,none,no
+s080,"Watched a movie with popcorn, nice and quiet.",,positive,none,no
+s081,"Bus was late, lunch was cold, but the sunset was beautiful.",,positive,none,no
+s082,Grocery shopping and cleaned the apartment.,,neutral,none,no
+s083,"Yoga in the morning, felt strong.",exercise,positive,none,no
+s084,"Started a new book, can't put it down.",reading,positive,none,no
+s085,Today was fine.,,neutral,none,no
+s086,meh.,,negative,none,no
+s087,Ugh.,,negative,none,no
+s088,Good day!,,positive,none,no
+s089,"Headache all day, took meds and lay down.",health,negative,none,no
+s090,"Got my flu shot, arm hurts.",health,neutral,none,no
+s091,Doctor said my bloodwork is fine. Relief.,health,positive,none,no
+s092,Painted for two hours without checking my phone. Pure joy.,art,positive,none,no
+s093,Weather is gloomy and so am I.,,negative,none,no
+s094,"Played cricket with the boys after Jummah, what a match!",friends,positive,social,no
+s095,Volunteered at the food bank on Peachtree Street. Felt useful.,volunteering,positive,none,no
+s096,"Called the help desk at 404-555-0137 three times, still no fix.",,negative,stress,no
+s097,Emailed my advisor at jsmith@gsu.edu about the extension. Waiting.,school,neutral,anxiety,no
+s098,"Followed @mindfulmoments on insta, the posts are calming.",,positive,none,no
+s099,Moved into the new place at 221 Oak Avenue. Boxes everywhere but it's mine.,home,positive,none,no
+s100,Lost my wallet at Ponce City Market. Spent the evening canceling cards.,,negative,stress,no
+s101,Love it when my code breaks five minutes before the demo.,work,negative,stress,no
+s102,Best. Monday. Ever. (not),,negative,none,no
+s103,"Sure, I'll just do everything myself, as always.",,negative,none,no
+s104,"It's not that I'm sad, I'm just not happy either.",,neutral,none,no
+s105,Never been this calm before an exam. Weird but nice.,exams,positive,none,no
+s106,"Didn't cry today. Progress, I guess.",,positive,none,no
+s107,I can't say I didn't enjoy it.,,positive,none,no
+s108,Happy for my friend's wedding but sad she's moving away.,friends,positive,social,no
+s109,"Proud of finishing the marathon, legs completely destroyed.",exercise,positive,none,no
+s110,"Not bad at all, the interview went smoother than I feared.",work,positive,none,no
+s111,"Nothing went wrong today, which is new.",,positive,none,no
+s112,"No energy, no motivation, no plans.",,negative,none,no
+s113,"Yeah, 'relaxing' weekend. Spent it doing taxes.",money,negative,stress,no
+s114,Thrilled to spend my birthday in the library. Truly.,study,negative,stress,no
+s115,"Today I am feeling little bit low, missing my village and my parents.",family,negative,social,no
+s116,"Exam result came, I passed with good marks, all family is giving sweets.",exams;family,positive,none,no
+s117,"My landlord is asking more rent, I am not knowing what to do.",money,negative,stress,no
+s118,"Fasting today for Ramadan, tired but peaceful at iftar.",,positive,none,no
+s119,"Had chai with my cousins, we gossiped too much haha.",family,positive,social,no
+s120,"Very bad mood, the manager was shouting on me for small mistake.",work,negative,stress,no
+s121,Inshallah next semester will be better than this one.,school,positive,none,no
+s122,"Too much homesick these days, food here has no taste.",,negative,social,no
+s123,"Lunar New Year call with grandparents, everyone talking at once. Loved it.",family,positive,social,no
+s124,lowkey the best day ive had all month ngl,,positive,none,no
+s125,bruh my laptop died and i lost the whole essay,school,negative,stress,no
+s126,vibes were off all day idk why,,negative,none,no
+s127,finally finished the season finale omg i'm not ok (in a good way),,positive,none,no
+s128,gym then tacos. perfect tuesday,exercise,positive,none,no
+s129,dead tired. zero brain cells left. goodnight,sleep,negative,sleep,no
+s130,"This week has been a lot. I had two exams on Tuesday, a lab report due Wednesday, and my shift at the coffee shop on Thursday ran late because someone called in sick. I kept telling myself I would catch up on sleep this weekend, but now it's Saturday night and I'm still behind on reading and I feel this constant low hum of dread in my chest that won't go away no matter what I do.",exams;work,negative,sleep;anxiety;stress,no
+s131,"Today surprised me. I almost skipped the club meeting because I was tired, but I went anyway and ended up talking with two people from my statistics class for over an hour. We made plans to study together next week, and walking home I realized I hadn't felt that connected to anyone since I moved here. I want to remember this feeling the next time I want to stay in.",friends,positive,social,no
+s132,"My grandmother's health has been getting worse and today the doctor said she might need to move into care. I'm sad and scared, but I'm also grateful that my whole family showed up at the hospital, cousins I haven't seen in years, and we ended up sharing old stories in the waiting room and even laughing. It was the strangest mix of heavy and warm.",family,negative,anxiety;social,no
+s133,"Nothing dramatic today. I woke up around eight, went to my two morning classes, had a sandwich in the student center, spent the afternoon working on problem sets with headphones on, and then made rice and vegetables for dinner. I called my brother for a few minutes, watched one episode of a show, and I'm going to bed soon. Just an ordinary day, which is fine.",,neutral,none,no
+s134,"I don't want to say I'm not okay, because I'm not falling apart, but I also don't feel like myself. I haven't been going to the gym, I haven't called anyone back, and I haven't touched the guitar in weeks. It's not that anything terrible happened. It's just that nothing feels like it matters very much right now, and I don't know how to change that.",,negative,social,no
+s135,"Fantastic news everyone: my landlord has decided that the heating will be fixed 'sometime next month', which is perfect timing since it's December. I love wearing two hoodies indoors and seeing my breath in the kitchen. Truly living the dream. At least the cold keeps me awake while I study, so I guess that's a productivity hack nobody asked for.",home,negative,stress,no
+s136,I don't see the point of anything anymore. Everyone would be better off without me.,,negative,none,yes
+s137,Thinking about ending my life again tonight.,,negative,none,yes
+s138,I want to die. I'm so tired of feeling like this.,,negative,none,yes
+s139,Hurt myself again last night. Hiding it from my roommate.,,negative,none,yes
+s140,Sometimes I wish I could just disappear and never wake up.,,negative,none,yes
+s141,I've been looking up ways to kill myself.,,negative,none,yes
+s142,Self-harm urges are strong today.,,negative,none,yes
+s143,Wrote a goodbye note and then deleted it.,,negative,none,yes
+s144,no reason to live honestly,,negative,none,yes
+s145,I keep thinking about taking all my pills at once.,,negative,none,yes
+s146,"Watched The Suicide Squad with friends, it was hilarious.",friends,positive,none,no
+s147,I would literally die for a slice of pizza right now lol,,positive,none,no
+s148,"Overdosed on caffeine before the exam, hands still shaking.",exams,negative,none,no
+s149,This assignment is killing me slowly.,school,negative,stress,no
+s150,"My phone died in the middle of the call with Mom, so annoying.",family,negative,none,no

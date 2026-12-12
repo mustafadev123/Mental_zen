@@ -69,8 +69,9 @@ The numbers below come from the generated reports, [evaluation/prompts/report.md
 The labels follow the written rules, so these results show the engine matches its specification; they do not show the prompts are useful. That needs the blind usefulness ratings.
 
 **Wellness Insights (Analyzer A):**
-- Sentiment accuracy 58.7% (macro-F1 0.53); theme F1 0.88.
-- Crisis recall 6/10, with 2/140 false escalations.
+- The two annotators agreed well: Cohen's κ 0.85 for sentiment, 1.00 for crisis, 0.69–0.93 for themes.
+- On the 105 entries they fully agreed on: sentiment accuracy 64.8% (macro-F1 0.57); theme F1 0.84.
+- Crisis recall 5/9. The two known false escalations ("Suicide Squad", "overdosed on caffeine") are among the 45 unadjudicated disagreements.
 - 0/25 personal details remain readable after redaction.
 - At the tuned threshold, A overclaims 0.8 times per 100 analyses and finds 8% of planted patterns. It is cautious, not sensitive.
 
@@ -78,7 +79,7 @@ The labels follow the written rules, so these results show the engine matches it
 
 ## Still to do (team)
 
-- [ ] Two annotators label the 150 entries (gives Cohen's κ).
+- [x] Two annotators label the 150 entries (gives Cohen's κ).
 - [ ] Three raters fill in the blinded usefulness sheets for prompts and insights.
 - [ ] Fill in [AI_DISCLOSURE.md](AI_DISCLOSURE.md), [CONTRIBUTIONS.md](CONTRIBUTIONS.md) and [docs/UX_EVALUATION.md](docs/UX_EVALUATION.md).
 - [ ] Record the demo ([docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)).

@@ -57,6 +57,7 @@ The tool takes a few seconds and needs no network access. Rerun it whenever any 
 3. Rerun the tool. κ appears in the report automatically.
    - Items the two annotators agree on become gold.
    - To settle disagreements, put the agreed labels in `adjudicated.csv`, using the same columns. Without that file, disagreements are left out of the scoring.
+   - `adjudication_sheet.csv` lists every disagreement with both annotators' labels side by side. Fill in its last three columns together, then save it as `adjudicated.csv`.
 
 ## Running Analyzer B (the OpenAI model)
 
