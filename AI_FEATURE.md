@@ -135,16 +135,17 @@ Run `dart run tool/evaluate_wellness.dart`; the output is [evaluation/wellness/r
 | Analyzer B (gpt-4o-mini) | 299 | 259 (87%) | 38/65 (58%) | 2/55 |
 | No-insight baseline | 0 | 0 | 0/65 | 55/55 |
 
-**Human usefulness ratings (blind, 1 rater so far of the 3 planned):** the rater did not know which system wrote each row.
+**Human usefulness ratings (blind, 3 raters):** none of the raters built the analyzers, and none knew which system wrote each row.
 
 | System | Usefulness (1–5) | Judged overclaim |
 |---|---|---|
-| Analyzer A | 2.59 (95% CI 2.32–2.87), n=32 | 0/32 |
-| Analyzer B | 2.79 (95% CI 2.54–3.05), n=82 | 42/82 (51%) |
-| No-insight baseline | 2.23 (95% CI 2.08–2.39), n=30 | 0/30 |
+| Analyzer A | 2.64 (95% CI 2.48–2.79), n=96 | 0/96 |
+| Analyzer B | 2.74 (95% CI 2.58–2.90), n=246 | 131/246 (53%) |
+| No-insight baseline | 2.32 (95% CI 2.21–2.44), n=90 | 0/90 |
 
-- With one rater these are preliminary.
-- B is rated slightly more useful than A, but the confidence intervals overlap, and the rater judged half of B's cards to overclaim.
+- The raters agreed closely on which cards overclaim (κ = 0.93 between the first two).
+- B is rated slightly more useful than A, but the confidence intervals overlap. Both beat saying nothing.
+- The raters judged about half of B's cards, and none of A's, to overclaim.
 - The human overclaim rate (51%) is lower than the automatic check's 87%: the automatic check only accepts the planted pattern, while a reader also accepts true but unplanted observations.
 
 - **What this means:**

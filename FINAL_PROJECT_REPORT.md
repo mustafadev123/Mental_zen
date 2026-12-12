@@ -77,13 +77,13 @@ The labels follow the written rules, so these results show the engine matches it
 
 **Wellness Insights (Analyzer B, gpt-4o-mini):** finds 58% of planted patterns, but 87% of its 299 cards are unsupported (216 overclaims per 100 analyses). It stays quiet on only 2 of 55 histories with no pattern. See [AI_FEATURE.md](AI_FEATURE.md) for what this means for the design.
 
-**Blind usefulness ratings (1 of 3 raters so far):**
-- Mean usefulness on a 1–5 scale: Analyzer B 2.79, Analyzer A 2.59, no-insight baseline 2.23. The intervals for A and B overlap.
-- The rater judged 51% of B's cards and none of A's to overclaim.
+**Blind usefulness ratings (3 raters):**
+- Mean usefulness on a 1–5 scale: Analyzer B 2.74, Analyzer A 2.64, no-insight baseline 2.32. The intervals for A and B overlap.
+- The raters judged 53% of B's cards and none of A's to overclaim (agreement κ = 0.93).
 
 ## Still to do (team)
 
 - [x] Two annotators label the 150 entries (gives Cohen's κ).
-- [ ] Three raters fill in the blinded usefulness sheets for prompts and insights (insights: 1 of 3 done; prompts: 0 of 3).
+- [ ] Three raters fill in the blinded usefulness sheets for prompts and insights (insights: 3 of 3 done; prompts: 0 of 3).
 - [ ] Fill in [AI_DISCLOSURE.md](AI_DISCLOSURE.md), [CONTRIBUTIONS.md](CONTRIBUTIONS.md) and [docs/UX_EVALUATION.md](docs/UX_EVALUATION.md).
 - [ ] Record the demo ([docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)).

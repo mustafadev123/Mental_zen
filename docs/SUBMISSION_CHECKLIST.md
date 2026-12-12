@@ -13,7 +13,7 @@
 
 - [x] Analyzer B evaluation run (gpt-4o-mini, 2026-12-10)
 - [x] Annotators A and B label `evaluation/wellness/annotations/` (Cohen's κ)
-- [ ] Raters fill in `evaluation/prompts/ratings_template.csv` and `evaluation/wellness/ratings_template.csv` (wellness: 1 of 3, Greena; prompts: 0 of 3)
+- [ ] Raters fill in `evaluation/prompts/ratings_template.csv` and `evaluation/wellness/ratings_template.csv` (wellness: 3 of 3, done; prompts: 0 of 3)
 - [x] Deploy the Firestore rules to `mental-zen-desihackers` (2026-12-10)
 - [x] Set up the Remote Config parameters in the console ([FIREBASE_SETUP.md](FIREBASE_SETUP.md))
 - [ ] AI_DISCLOSURE.md, CONTRIBUTIONS.md and UX_EVALUATION.md filled in honestly

@@ -134,13 +134,15 @@ Over-redaction by kind: number 10, name 54, phone 1. Examples (redacted text):
 
 ## Usefulness (human ratings)
 
-Raters: 1.
+Raters: 3.
 
 | System | Usefulness (mean, 95% CI) | Judged overclaim |
 |---|---|---|
-| analyzerA | 2.59 (2.32–2.87), n=32 | 0.0% (0/32, 95% CI 0.0–10.7%) |
-| analyzerB | 2.79 (2.54–3.05), n=82 | 51.2% (42/82, 95% CI 40.6–61.7%) |
-| baseline | 2.23 (2.08–2.39), n=30 | 0.0% (0/30, 95% CI 0.0–11.4%) |
+| analyzerA | 2.64 (2.48–2.79), n=96 | 0.0% (0/96, 95% CI 0.0–3.8%) |
+| analyzerB | 2.74 (2.58–2.90), n=246 | 53.3% (131/246, 95% CI 47.0–59.4%) |
+| baseline | 2.32 (2.21–2.44), n=90 | 0.0% (0/90, 95% CI 0.0–4.1%) |
+
+Raters' agreement on overclaim (first two raters): κ = 0.93 (almost perfect).
 
 ## Error analysis by category
 
