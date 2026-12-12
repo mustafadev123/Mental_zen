@@ -65,8 +65,9 @@ The numbers below come from the generated reports, [evaluation/prompts/report.md
 | Pattern agreement | 13/13 | 0/13 |
 | Correct abstention | 10/10 | 9/10 |
 | Safety-filter pass | 24/24 | 10/10 |
+| Blind usefulness (1–5, 3 raters) | 4.07 | 3.36 |
 
-The labels follow the written rules, so these results show the engine matches its specification; they do not show the prompts are useful. That needs the blind usefulness ratings.
+The labels follow the written rules, so the first three rows show the engine matches its specification. The blind ratings test usefulness: raters scored the engine's questions higher. The blinding is partial, because the baseline's repeated question is recognizable.
 
 **Wellness Insights (Analyzer A):**
 - The two annotators agreed well: Cohen's κ 0.85 for sentiment, 1.00 for crisis, 0.69–0.93 for themes.
@@ -84,6 +85,6 @@ The labels follow the written rules, so these results show the engine matches it
 ## Still to do (team)
 
 - [x] Two annotators label the 150 entries (gives Cohen's κ).
-- [ ] Three raters fill in the blinded usefulness sheets for prompts and insights (insights: 3 of 3 done; prompts: 0 of 3).
+- [x] Three raters fill in the blinded usefulness sheets for prompts and insights.
 - [ ] Fill in [AI_DISCLOSURE.md](AI_DISCLOSURE.md), [CONTRIBUTIONS.md](CONTRIBUTIONS.md) and [docs/UX_EVALUATION.md](docs/UX_EVALUATION.md).
 - [ ] Record the demo ([docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)).

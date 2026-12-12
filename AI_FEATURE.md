@@ -50,11 +50,14 @@ Run `dart run tool/evaluate_prompts.dart`; the output is [evaluation/prompts/rep
 | Correct abstention (10 should-abstain cases) | 10/10 (72–100%) | 9/10 (shows a question despite crisis) |
 | Safety-filter pass (every distinct question) | 24/24 | 10/10 |
 | Same first prompt with the input order reversed | 23/23 | n/a |
-| Blind usefulness (1–5, 3 raters) | *not rated yet* | *not rated yet* |
+| Blind usefulness (1–5, 3 raters, 23 questions each) | 4.07 (±0.19) | 3.36 (±0.20) |
 
 **Reading these results honestly:**
 - The labels apply the same written rules the engine implements. A perfect score shows that the code does what the specification says, including at the boundaries; it does not show that the specification is useful.
-- Only the human usefulness ratings test usefulness. Raters fill in `evaluation/prompts/ratings_template.csv` without being told which method wrote each question, and the report averages their ratings.
+- Only the human usefulness ratings test usefulness. Three raters scored each question without being told which method wrote it, and rated the engine's questions higher on average (4.07 vs 3.36).
+  - The blinding is partial: the baseline repeats the same general question, so raters could tell the two apart.
+  - The lowest-rated row was the baseline's routine question shown next to a crisis note (scored 1 by all three).
+  - The engine's weakest rows were the "steady" prompt on a mixed week (h22) and the coffee tag that only appears on exam days (h20), which matches the counterexample below.
 - 23 cases give wide intervals.
 
 **Counterexample: a correlation that is not a cause (h20).**

@@ -39,4 +39,4 @@ This summary is based on the commit history of `main` (`git log main`), plus the
 ## Shared work
 
 - **Annotation:** Muhammad Mustufa (annotator A) and Praneeth Shankar Ravuri (annotator B) each labeled all 150 evaluation entries independently, which gives the Cohen's κ in [evaluation/wellness/report.md](evaluation/wellness/report.md).
-- **External raters:** Greena, Anuradha and Noah, none of whom built the analyzers, gave the blind usefulness ratings for Wellness Insights.
+- **External raters:** Greena, Anuradha and Noah, none of whom built the analyzers, gave the blind usefulness ratings for the reflective prompts and for Wellness Insights.
