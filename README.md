@@ -19,6 +19,19 @@ Mental Zen is not a medical device and does not diagnose. Crisis support (988 Su
 
 The AI features are explained, with their evaluations, in [AI_FEATURE.md](AI_FEATURE.md). The design is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## Screenshots
+
+Taken on a Samsung phone against the Firebase emulators. All data is synthetic (a seeded demo account, "Alex").
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/03-onboarding-passphrase.png" width="200" alt="Onboarding: recovery passphrase"> | <img src="docs/screenshots/10-today-reflective-prompt.png" width="200" alt="Today: reflective prompt"> | <img src="docs/screenshots/12-checkin-sheet.png" width="200" alt="Mood check-in sheet"> | <img src="docs/screenshots/14-journal-list.png" width="200" alt="Journal list"> |
+| Onboarding: recovery passphrase | Today: reflective prompt | Mood check-in with tags and an encrypted note | Journal |
+| <img src="docs/screenshots/16-insights-week.png" width="200" alt="Insights: weekly mood chart"> | <img src="docs/screenshots/19-insights-patterns.png" width="200" alt="Insights: mood by tag and patterns"> | <img src="docs/screenshots/24-wellness-on-device-cards.png" width="200" alt="Wellness Insights: on-device cards"> | <img src="docs/screenshots/25-wellness-ai-model-cards.png" width="200" alt="Wellness Insights: AI model cards"> |
+| Insights: weekly mood chart | Mood by tag and patterns | Wellness Insights (on device) | Wellness Insights (AI model, redacted) |
+| <img src="docs/screenshots/30-crisis-support.png" width="200" alt="Crisis support"> | <img src="docs/screenshots/33-reminders-delivery-log.png" width="200" alt="Reminders and delivery log"> | <img src="docs/screenshots/34-privacy-ai-controls.png" width="200" alt="Privacy: AI controls"> | <img src="docs/screenshots/35-privacy-security-data.png" width="200" alt="Privacy: security and data"> |
+| Crisis support | Reminders: "Why did I get this?" | Privacy: per-feature AI consent | Security, export and delete all |
+
 ## Requirements
 
 - Flutter 3.47.4 (Dart 3.13)
