@@ -19,6 +19,53 @@ Mental Zen is not a medical device and does not diagnose. Crisis support (988 Su
 
 The AI features are explained, with their evaluations, in [AI_FEATURE.md](AI_FEATURE.md). The design is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## System diagram
+
+How a request flows end to end, from the screens through on-device logic to Firebase and back. Journal text is encrypted before it leaves the phone; only redacted text reaches the language model, and only after a separate opt-in.
+
+```mermaid
+flowchart TB
+  USER(["User"])
+
+  subgraph PHONE["Flutter app on the phone"]
+    UI["Screens<br/>Sign-in · Onboarding · Today · Journal<br/>Insights · Resources · Reminders · Privacy"]
+    STATE["Riverpod providers<br/>state and actions"]
+    LOGIC["On-device logic, pure Dart<br/>reflective prompt engine · Wellness Analyzer A<br/>crisis check and safety filter · redactor<br/>AES-256-GCM encryption and key vault"]
+    DATA["Data adapters<br/>Firestore · Functions · FCM · secure storage"]
+    UI --> STATE
+    STATE --> LOGIC
+    STATE --> DATA
+  end
+
+  subgraph FIREBASE["Firebase"]
+    AUTH["Authentication<br/>email and Google"]
+    FS[("Cloud Firestore<br/>users/{uid}: moods, entries, insights,<br/>settings, reminderLog<br/>owner-only rules")]
+    FA["Function: analyzeWellnessEntries<br/>consent, PII and crisis re-check, output filter"]
+    FD["Function: deleteMyAccount<br/>idempotent cascade delete"]
+    FR["Function: sendReminders<br/>scheduled, quiet hours, daily cap"]
+    FCM["Cloud Messaging"]
+    RC["Remote Config<br/>AI kill switch"]
+    OBS["Analytics and Crashlytics<br/>no user text"]
+  end
+
+  OAI["OpenAI gpt-4o-mini<br/>strict JSON schema"]
+
+  USER --> UI
+  DATA -->|"sign in"| AUTH
+  DATA -->|"ciphertext, scores, tags"| FS
+  DATA <-->|"redacted entries, opt-in / filtered cards, never stored"| FA
+  FA -->|"read consent"| FS
+  FA <-->|"redacted text / cards"| OAI
+  DATA -->|"delete all data"| FD
+  FD --> FS
+  FD --> AUTH
+  FR -->|"read settings, write log"| FS
+  FR -->|"push, no content"| FCM
+  FCM -->|"reminder"| DATA
+  RC -.->|"kill switch"| STATE
+  DATA -.->|"8 events, scrubbed crashes"| OBS
+```
+
 ## Screenshots
 
 Taken on a Samsung phone against the Firebase emulators. All data is synthetic (a seeded demo account, "Alex").
@@ -72,7 +119,7 @@ See [TESTING.md](TESTING.md) for what each suite covers.
 - [AI_FEATURE.md](AI_FEATURE.md): the prompt engine and Wellness Insights, with their evaluations
 - [TESTING.md](TESTING.md): the test suites and CI
 - [FINAL_PROJECT_REPORT.md](FINAL_PROJECT_REPORT.md): what was built, what changed and what is left
-- [docs/](docs/): Firebase setup, demo script and checklists
+- [docs/](docs/): Firebase setup, demo script, presentation plan and checklists
 
 ## Team
 
